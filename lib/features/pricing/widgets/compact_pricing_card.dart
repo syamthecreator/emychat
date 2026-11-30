@@ -394,11 +394,11 @@ class _FeatureItem extends StatelessWidget {
               color: isEnabled
                   ? (isHighlighted
                         ? (isDark
-                              ? AppColors.arcticBlue.withValues(alpha: 0.2)
-                              : const Color(0xFFE0E7FF))
+                              ? AppColors.electricLime.withValues(alpha: 0.2)
+                              : AppColors.sageTeal.withValues(alpha: 0.16))
                         : (isDark
                               ? AppColors.darkCardMuted
-                              : const Color(0xFFF1F5F9)))
+                              : AppColors.lightCardMuted))
                   : Colors.transparent,
               borderRadius: BorderRadius.circular(3),
             ),

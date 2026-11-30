@@ -1,56 +1,69 @@
 import 'package:flutter/material.dart';
 
-/// EmyChat Design System — Ultra Premium Midnight Sapphire Palette
-/// Sophisticated Midnight Navy, Deep Sapphire, Arctic Blue, Silver & Crisp White
+/// EmyChat Design System — Forest Obsidian, Soft Mint Alabaster, Electric Lime & Sage Teal
+/// Inspired by modern high-contrast Light & Dark UI palettes:
+/// - Electric Lime Accent: #A7F432
+/// - Deep Forest Obsidian: #0F1F16
+/// - Soft Mint Alabaster:  #EAF3E7
+/// - Sage Teal Secondary:  #3B8F7B
 abstract final class AppColors {
   // ═══════════════════════════════════════════════════════════════════════════
-  // 1. MIDNIGHT SAPPHIRE DARK THEME TOKENS (PRIMARY CANVAS)
+  // 1. FOREST OBSIDIAN DARK THEME TOKENS
   // ═══════════════════════════════════════════════════════════════════════════
-  static const Color midnightNavy = Color(0xFF060B14); // Deepest abyss canvas
-  static const Color deepNavy = Color(0xFF080F1D);     // Main background
-  static const Color darkBackground = Color(0xFF080F1D);
-  static const Color darkSidebar = Color(0xFF060B14);
-  static const Color darkCard = Color(0xFF0E1A30);     // Deep Sapphire card surface
-  static const Color darkCardMuted = Color(0xFF142442);// Elevated card / hover
-  static const Color darkBorder = Color(0xFF1E335A);   // Subtle sapphire border
-  static const Color darkBorderSubtle = Color(0xFF16274A);
-  static const Color darkDivider = Color(0xFF172847);
-  static const Color darkInput = Color(0xFF0B1528);
-  static const Color darkInputBorder = Color(0xFF223A63);
+  static const Color forestAbyss = Color(0xFF0A160F);      // Deepest forest canvas
+  static const Color forestObsidian = Color(0xFF0F1F16);   // Primary dark background
+  static const Color darkBackground = forestObsidian;
+  static const Color darkSidebar = forestAbyss;
+  static const Color darkCard = Color(0xFF152A1E);         // Elevated forest card
+  static const Color darkCardMuted = Color(0xFF1D3829);    // Hover / muted card
+  static const Color darkBorder = Color(0xFF284836);       // Crisp forest border
+  static const Color darkBorderSubtle = Color(0xFF1E3729);
+  static const Color darkDivider = Color(0xFF1E3729);
+  static const Color darkInput = Color(0xFF11241A);
+  static const Color darkInputBorder = Color(0xFF2B4D3A);
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // 2. ARCTIC SILVER LIGHT THEME TOKENS
+  // 2. SOFT MINT ALABASTER LIGHT THEME TOKENS
   // ═══════════════════════════════════════════════════════════════════════════
-  static const Color lightBackground = Color(0xFFF8FAFC); // Crisp soft silver ice
-  static const Color lightSidebar = Color(0xFFFFFFFF);
+  static const Color mintAlabaster = Color(0xFFEAF3E7);    // Primary light background
+  static const Color lightBackground = mintAlabaster;
+  static const Color lightSidebar = Color(0xFFF6FBF4);
   static const Color lightCard = Color(0xFFFFFFFF);
-  static const Color lightCardMuted = Color(0xFFF1F5F9);
-  static const Color lightBorder = Color(0xFFE2E8F0);
-  static const Color lightBorderSubtle = Color(0xFFEDF2F7);
+  static const Color lightCardMuted = Color(0xFFDCEAD8);
+  static const Color lightBorder = Color(0xFFC3D9BE);
+  static const Color lightBorderSubtle = Color(0xFFD5E6D1);
   static const Color lightInput = Color(0xFFFFFFFF);
-  static const Color lightInputBorder = Color(0xFFCBD5E1);
+  static const Color lightInputBorder = Color(0xFFB7D1B2);
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // 3. BRAND ACCENTS (ARCTIC BLUE & SAPPHIRE)
+  // 3. BRAND ACCENTS (ELECTRIC LIME & SAGE TEAL)
   // ═══════════════════════════════════════════════════════════════════════════
-  static const Color arcticBlue = Color(0xFF38BDF8);      // Electric Arctic Blue
-  static const Color arcticBlueLight = Color(0xFF7DD3FC);
-  static const Color sapphireBlue = Color(0xFF2563EB);    // Vibrant Sapphire
-  static const Color deepSapphire = Color(0xFF0E1A30);
-  static const Color royalSapphire = Color(0xFF1D4ED8);
-  static const Color silver = Color(0xFF94A3B8);
+  static const Color electricLime = Color(0xFFA7F432);     // Primary brand accent
+  static const Color electricLimeSoft = Color(0xFFC3FA6E);
+  static const Color sageTeal = Color(0xFF3B8F7B);         // Secondary brand accent
+  static const Color sageTealDark = Color(0xFF2B6F5F);
+  static const Color deepForest = Color(0xFF152A1E);
+  static const Color silver = Color(0xFF9CB5A5);           // Muted sage-silver
   static const Color crispWhite = Color(0xFFFFFFFF);
 
-  // Default Semantic Bindings (Dark-default application)
-  static const Color primary = Color(0xFF38BDF8);         // Arctic Blue accent
-  static const Color onPrimary = Color(0xFF060B14);
-  static const Color secondary = Color(0xFF1E335A);
-  static const Color onSecondary = Color(0xFFF8FAFC);
-  static const Color accent = Color(0xFF38BDF8);
-  static const Color accentPrimary = Color(0xFF38BDF8);
-  static const Color accentLime = Color(0xFF38BDF8);      // Alias for Arctic Blue
-  static const Color accentMint = Color(0xFF38BDF8);      // Alias for Arctic Blue
-  static const Color mint = Color(0xFF38BDF8);
+  // Semantic aliases (preserving existing token names across the codebase)
+  static const Color midnightNavy = forestAbyss;
+  static const Color deepNavy = forestObsidian;
+  static const Color arcticBlue = electricLime;
+  static const Color arcticBlueLight = electricLimeSoft;
+  static const Color sapphireBlue = sageTeal;
+  static const Color deepSapphire = deepForest;
+  static const Color royalSapphire = sageTealDark;
+
+  static const Color primary = electricLime;
+  static const Color onPrimary = forestObsidian;
+  static const Color secondary = sageTeal;
+  static const Color onSecondary = crispWhite;
+  static const Color accent = electricLime;
+  static const Color accentPrimary = electricLime;
+  static const Color accentLime = electricLime;
+  static const Color accentMint = sageTeal;
+  static const Color mint = electricLime;
 
   static const Color background = darkBackground;
   static const Color surface = darkCard;
@@ -66,87 +79,127 @@ abstract final class AppColors {
   // ═══════════════════════════════════════════════════════════════════════════
   // 4. TYPOGRAPHY COLORS
   // ═══════════════════════════════════════════════════════════════════════════
-  static const Color textPrimary = Color(0xFFF8FAFC);      // Crisp White-Silver
-  static const Color textSecondary = Color(0xFF94A3B8);    // Silver Slate
-  static const Color textMuted = Color(0xFF64748B);        // Deep Silver
-  static const Color lightTextPrimary = Color(0xFF0F172A); // Midnight Navy text
-  static const Color lightTextSecondary = Color(0xFF475569);
-  static const Color lightTextMuted = Color(0xFF94A3B8);
+  static const Color textPrimary = Color(0xFFEAF3E7);      // Soft Mint Alabaster text
+  static const Color textSecondary = Color(0xFF9CB5A5);    // Muted Sage
+  static const Color textMuted = Color(0xFF6B8575);        // Deep Sage
+  static const Color lightTextPrimary = Color(0xFF0F1F16); // Forest Obsidian text
+  static const Color lightTextSecondary = Color(0xFF365242);
+  static const Color lightTextMuted = Color(0xFF658070);
 
   // ═══════════════════════════════════════════════════════════════════════════
   // 5. BORDERS & INPUTS
   // ═══════════════════════════════════════════════════════════════════════════
   static const Color border = darkBorder;
   static const Color borderSubtle = darkBorderSubtle;
-  static const Color borderGlow = Color(0xFF38BDF8);
+  static const Color borderGlow = electricLime;
   static const Color divider = darkDivider;
 
   static const Color input = darkInput;
   static const Color inputFill = darkInput;
   static const Color inputBorder = darkInputBorder;
-  static const Color inputFocused = Color(0xFF38BDF8);
+  static const Color inputFocused = electricLime;
 
   // ═══════════════════════════════════════════════════════════════════════════
   // 6. FUNCTIONAL & CHANNEL ACCENTS
   // ═══════════════════════════════════════════════════════════════════════════
   static const Color error = Color(0xFFEF4444);
   static const Color onError = Colors.white;
-  static const Color success = Color(0xFF10B981);
-  static const Color onSuccess = Color(0xFF060B14);
+  static const Color success = Color(0xFF22C55E);
+  static const Color onSuccess = forestObsidian;
   static const Color warning = Color(0xFFF59E0B);
   static const Color onWarning = Colors.black;
-  static const Color info = Color(0xFF38BDF8);
+  static const Color info = sageTeal;
 
   static const Color waColor = Color(0xFF25D366);
   static const Color whatsapp = Color(0xFF25D366);
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // 7. ULTRA PREMIUM MIDNIGHT SAPPHIRE GRADIENTS
+  // 7. THEME-AWARE CONTEXT HELPERS
+  // ═══════════════════════════════════════════════════════════════════════════
+  static bool isDark(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  static Color bg(BuildContext context) =>
+      Theme.of(context).scaffoldBackgroundColor;
+
+  static Color cardOf(BuildContext context) =>
+      Theme.of(context).colorScheme.surface;
+
+  static Color cardMutedOf(BuildContext context) =>
+      Theme.of(context).colorScheme.surfaceContainerHighest;
+
+  static Color borderOf(BuildContext context) =>
+      Theme.of(context).colorScheme.outline;
+
+  static Color inputOf(BuildContext context) =>
+      isDark(context) ? darkInput : lightInput;
+
+  static Color textOf(BuildContext context) =>
+      Theme.of(context).colorScheme.onSurface;
+
+  static Color textSecondaryOf(BuildContext context) =>
+      isDark(context) ? textSecondary : lightTextSecondary;
+
+  static Color textMutedOf(BuildContext context) =>
+      isDark(context) ? textMuted : lightTextMuted;
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // 8. FOREST & LIME GRADIENTS
   // ═══════════════════════════════════════════════════════════════════════════
 
-  /// Midnight Sapphire Hero Gradient
+  /// Deep Forest Obsidian Hero Gradient
   static const LinearGradient heroGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [
-      Color(0xFF060B14),
-      Color(0xFF0B172E),
-      Color(0xFF0E1F3D),
+      Color(0xFF0A160F),
+      Color(0xFF0F1F16),
+      Color(0xFF183325),
     ],
   );
 
-  /// Controlled Sapphire-to-Arctic-Blue CTA Gradient
+  /// Electric Lime to Soft Lime CTA Gradient (high-contrast dark text #0F1F16)
   static const LinearGradient ctaGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [
-      Color(0xFF2563EB),
-      Color(0xFF0EA5E9),
+      Color(0xFFA7F432),
+      Color(0xFF8BE01F),
     ],
   );
 
-  /// Soft Silver-Blue Light Gradient
+  /// Sage Teal Accent Gradient (crisp white text)
+  static const LinearGradient sageGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [
+      Color(0xFF3B8F7B),
+      Color(0xFF2B6F5F),
+    ],
+  );
+
+  /// Soft Mint Alabaster Light Gradient
   static const LinearGradient softSilverBlueGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
     colors: [
-      Color(0xFFF8FAFC),
-      Color(0xFFEDF4FC),
-      Color(0xFFE2EDFB),
+      Color(0xFFF6FBF4),
+      Color(0xFFEAF3E7),
+      Color(0xFFDCEAD8),
     ],
   );
 
-  /// Deep Ocean Dark Feature Gradient
+  /// Deep Forest Feature Gradient
   static const LinearGradient deepOceanGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
     colors: [
-      Color(0xFF070D18),
-      Color(0xFF0C1931),
+      Color(0xFF0A160F),
+      Color(0xFF13271C),
     ],
   );
 
-  /// Subtle Radial Sapphire Illumination
+  /// Subtle Radial Emerald/Lime Illumination
   static RadialGradient sapphireRadialGlow({
     Alignment center = Alignment.topCenter,
     double radius = 1.0,
@@ -156,8 +209,8 @@ abstract final class AppColors {
       center: center,
       radius: radius,
       colors: [
-        const Color(0xFF1D4ED8).withValues(alpha: opacity),
-        const Color(0xFF0EA5E9).withValues(alpha: opacity * 0.4),
+        sageTeal.withValues(alpha: opacity),
+        electricLime.withValues(alpha: opacity * 0.35),
         Colors.transparent,
       ],
       stops: const [0.0, 0.55, 1.0],
@@ -167,7 +220,7 @@ abstract final class AppColors {
   // Gradient aliases
   static const LinearGradient darkGradient = ctaGradient;
   static const LinearGradient primaryGradient = ctaGradient;
-  static const LinearGradient sapphireGradient = ctaGradient;
+  static const LinearGradient sapphireGradient = sageGradient;
   static const LinearGradient neonLaserGradient = ctaGradient;
 
   /// Dynamic status color mapping
@@ -196,18 +249,18 @@ abstract final class AppColors {
   }
 
   // Backward-compatibility palette aliases
-  static const Color paletteMidnightAbyss = midnightNavy;
-  static const Color paletteNeonCyan = arcticBlue;
+  static const Color paletteMidnightAbyss = forestAbyss;
+  static const Color paletteNeonCyan = electricLime;
   static const Color paletteHydroSlate = darkCard;
   static const Color paletteSpecularIce = silver;
   static const Color paletteCyberNavy = darkCardMuted;
-  static const Color paletteLaserGlow = arcticBlue;
-  static const Color paletteObsidian = midnightNavy;
-  static const Color paletteCobalt = sapphireBlue;
+  static const Color paletteLaserGlow = electricLime;
+  static const Color paletteObsidian = forestAbyss;
+  static const Color paletteCobalt = sageTeal;
   static const Color paletteCharcoal = darkCard;
   static const Color paletteSteel = silver;
   static const Color paletteOrange = warning;
-  static const Color paletteSatinViolet = sapphireBlue;
+  static const Color paletteSatinViolet = sageTeal;
   static const Color paletteSlateViolet = darkCardMuted;
   static const Color paletteLuminousLilac = silver;
   static const Color paletteMineralStone = darkCardMuted;

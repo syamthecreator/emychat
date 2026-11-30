@@ -142,6 +142,8 @@ class AppButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isEnabled = onPressed != null && !isLoading;
+    final cs = Theme.of(context).colorScheme;
+    final isDark = AppColors.isDark(context);
 
     Color backgroundColor;
     Color textColor;
@@ -149,41 +151,45 @@ class AppButton extends StatelessWidget {
 
     switch (variant) {
       case AppButtonVariant.primary:
-        backgroundColor = isEnabled ? AppColors.sapphireBlue : AppColors.surfaceMuted;
-        textColor = Colors.white;
+        backgroundColor = isEnabled
+            ? cs.primary
+            : cs.surfaceContainerHighest;
+        textColor = isEnabled ? cs.onPrimary : AppColors.textMutedOf(context);
         border = null;
         break;
 
       case AppButtonVariant.secondary:
-        backgroundColor = AppColors.surface;
-        textColor = isEnabled ? AppColors.textPrimary : AppColors.textMuted;
-        border = Border.all(color: AppColors.border, width: 1);
+        backgroundColor = cs.surface;
+        textColor = isEnabled ? cs.onSurface : AppColors.textMutedOf(context);
+        border = Border.all(color: cs.outline, width: 1);
         break;
 
       case AppButtonVariant.outline:
         backgroundColor = Colors.transparent;
-        textColor = isEnabled ? AppColors.textPrimary : AppColors.textMuted;
-        border = Border.all(color: AppColors.border, width: 1);
+        textColor = isEnabled ? cs.onSurface : AppColors.textMutedOf(context);
+        border = Border.all(color: cs.outline, width: 1);
         break;
 
       case AppButtonVariant.ghost:
         backgroundColor = Colors.transparent;
-        textColor = isEnabled ? AppColors.textSecondary : AppColors.textMuted;
+        textColor = isEnabled
+            ? AppColors.textSecondaryOf(context)
+            : AppColors.textMutedOf(context);
         border = null;
         break;
 
       case AppButtonVariant.danger:
-        backgroundColor = AppColors.error.withValues(alpha: 0.12);
-        textColor = isEnabled ? AppColors.error : AppColors.textMuted;
+        backgroundColor = cs.error.withValues(alpha: 0.12);
+        textColor = isEnabled ? cs.error : AppColors.textMutedOf(context);
         border = Border.all(
-          color: AppColors.error.withValues(alpha: 0.25),
+          color: cs.error.withValues(alpha: 0.25),
           width: 1,
         );
         break;
 
       case AppButtonVariant.mint:
-        backgroundColor = AppColors.mint;
-        textColor = const Color(0xFF090C0B);
+        backgroundColor = cs.secondary;
+        textColor = cs.onSecondary;
         border = null;
         break;
     }
@@ -236,8 +242,8 @@ class AppButton extends StatelessWidget {
           onTap: isEnabled ? onPressed : null,
           borderRadius: BorderRadius.circular(8),
           hoverColor: variant == AppButtonVariant.primary
-              ? Colors.white.withValues(alpha: 0.12)
-              : AppColors.surfaceMuted,
+              ? (isDark ? Colors.white : Colors.black).withValues(alpha: 0.1)
+              : cs.surfaceContainerHighest,
           child: Container(
             padding: _padding,
             decoration: BoxDecoration(

@@ -125,6 +125,7 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
   }
 
   Widget _buildFloatingTrigger(EmyProvider emy) {
+    final cs = Theme.of(context).colorScheme;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -135,23 +136,23 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
               margin: const EdgeInsets.only(right: 10),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
               decoration: BoxDecoration(
-                color: AppColors.card,
+                color: cs.surface,
                 borderRadius: BorderRadius.circular(999),
                 border: Border.all(
-                  color: AppColors.arcticBlue.withValues(alpha: 0.45),
+                  color: cs.primary.withValues(alpha: 0.55),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.35),
+                    color: Colors.black.withValues(alpha: 0.28),
                     blurRadius: 16,
                     offset: const Offset(0, 6),
                   ),
                 ],
               ),
-              child: const Text(
+              child: Text(
                 'Chat with Emy',
                 style: TextStyle(
-                  color: AppColors.textPrimary,
+                  color: cs.onSurface,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   letterSpacing: -0.1,
@@ -170,23 +171,16 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
               height: 58,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    AppColors.arcticBlue,
-                    AppColors.sapphireBlue,
-                  ],
-                ),
+                gradient: AppColors.ctaGradient,
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.sapphireBlue.withValues(alpha: 0.45),
+                    color: AppColors.electricLime.withValues(alpha: 0.35),
                     blurRadius: 18,
                     offset: const Offset(0, 6),
                   ),
                 ],
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.25),
+                  color: AppColors.forestObsidian.withValues(alpha: 0.2),
                   width: 1.5,
                 ),
               ),
@@ -194,7 +188,7 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
                 emy.isOpen
                     ? RemixIcons.close_line
                     : RemixIcons.sparkling_2_fill,
-                color: Colors.white,
+                color: AppColors.forestObsidian,
                 size: 26,
               ),
             ),
@@ -213,16 +207,21 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
   }) {
     final messages = emy.messages;
 
+    final cs = Theme.of(context).colorScheme;
+    final headerBg = AppColors.isDark(context)
+        ? AppColors.forestAbyss
+        : AppColors.lightSidebar;
+
     return Container(
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: cs.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: cs.outline),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.45),
+            color: Colors.black.withValues(alpha: 0.35),
             blurRadius: 32,
             offset: const Offset(0, 12),
           ),
@@ -233,10 +232,10 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
           // Header
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-            decoration: const BoxDecoration(
-              color: AppColors.deepNavy,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
-              border: Border(bottom: BorderSide(color: AppColors.borderSubtle)),
+            decoration: BoxDecoration(
+              color: headerBg,
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+              border: Border(bottom: BorderSide(color: cs.outlineVariant)),
             ),
             child: Row(
               children: [
@@ -245,13 +244,11 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
                   height: 36,
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: LinearGradient(
-                      colors: [AppColors.arcticBlue, AppColors.sapphireBlue],
-                    ),
+                    gradient: AppColors.ctaGradient,
                   ),
                   child: const Icon(
                     RemixIcons.sparkling_2_fill,
-                    color: Colors.white,
+                    color: AppColors.forestObsidian,
                     size: 18,
                   ),
                 ),
@@ -262,10 +259,10 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
                     children: [
                       Row(
                         children: [
-                          const Text(
+                          Text(
                             'Emy',
                             style: TextStyle(
-                              color: AppColors.textPrimary,
+                              color: cs.onSurface,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -281,10 +278,10 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
                           ),
                         ],
                       ),
-                      const Text(
+                      Text(
                         'EmyChat AI Support Assistant',
                         style: TextStyle(
-                          color: AppColors.textSecondary,
+                          color: cs.onSurfaceVariant,
                           fontSize: 11.5,
                         ),
                       ),
@@ -293,20 +290,20 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
                 ),
                 if (emy.hasUserMessages)
                   IconButton(
-                    icon: const Icon(
+                    icon: Icon(
                       RemixIcons.delete_bin_6_line,
                       size: 18,
-                      color: AppColors.textSecondary,
+                      color: cs.onSurfaceVariant,
                     ),
                     tooltip: 'Clear chat',
                     onPressed: () =>
                         emy.clearChat(isAuthenticated: isAuthenticated),
                   ),
                 IconButton(
-                  icon: const Icon(
+                  icon: Icon(
                     RemixIcons.close_line,
                     size: 20,
-                    color: AppColors.textSecondary,
+                    color: cs.onSurfaceVariant,
                   ),
                   tooltip: 'Minimize',
                   onPressed: emy.closeChat,
@@ -346,10 +343,10 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
           // Input Bar
           Container(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-            decoration: const BoxDecoration(
-              color: AppColors.deepNavy,
-              borderRadius: BorderRadius.vertical(bottom: Radius.circular(18)),
-              border: Border(top: BorderSide(color: AppColors.borderSubtle)),
+            decoration: BoxDecoration(
+              color: headerBg,
+              borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
+              border: Border(top: BorderSide(color: cs.outlineVariant)),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -357,9 +354,9 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
                 Expanded(
                   child: Container(
                     decoration: BoxDecoration(
-                      color: AppColors.inputFill,
+                      color: AppColors.inputOf(context),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.inputBorder),
+                      border: Border.all(color: cs.outline),
                     ),
                     child: TextField(
                       controller: _inputController,
@@ -367,18 +364,21 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
                       maxLines: 4,
                       textInputAction: TextInputAction.send,
                       onSubmitted: (_) => _handleSend(),
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
+                      style: TextStyle(
+                        color: cs.onSurface,
                         fontSize: 13.5,
                       ),
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         hintText: 'Ask Emy about EmyChat or your docs...',
                         hintStyle: TextStyle(
-                          color: AppColors.textMuted,
+                          color: AppColors.textMutedOf(context),
                           fontSize: 13,
                         ),
                         border: InputBorder.none,
-                        contentPadding: EdgeInsets.symmetric(
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        filled: false,
+                        contentPadding: const EdgeInsets.symmetric(
                           horizontal: 12,
                           vertical: 10,
                         ),
@@ -395,19 +395,19 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
                     onPressed: emy.isSending ? null : () => _handleSend(),
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.zero,
-                      backgroundColor: AppColors.sapphireBlue,
-                      foregroundColor: Colors.white,
+                      backgroundColor: cs.primary,
+                      foregroundColor: cs.onPrimary,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(11),
                       ),
                     ),
                     child: emy.isSending
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 16,
                             height: 16,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Colors.white,
+                              color: cs.onPrimary,
                             ),
                           )
                         : const Icon(RemixIcons.send_plane_2_fill, size: 18),
@@ -430,6 +430,7 @@ class _MessageBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isUser = message.isUser;
+    final cs = Theme.of(context).colorScheme;
 
     return Align(
       alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
@@ -438,16 +439,12 @@ class _MessageBubble extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 300),
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
         decoration: BoxDecoration(
-          gradient: isUser
-              ? const LinearGradient(
-                  colors: [AppColors.sapphireBlue, AppColors.royalSapphire],
-                )
-              : null,
+          gradient: isUser ? AppColors.sageGradient : null,
           color: isUser
               ? null
               : message.isError
-                  ? AppColors.error.withValues(alpha: 0.14)
-                  : AppColors.darkCardMuted,
+                  ? cs.error.withValues(alpha: 0.14)
+                  : cs.surfaceContainerHighest,
           borderRadius: BorderRadius.only(
             topLeft: const Radius.circular(14),
             topRight: const Radius.circular(14),
@@ -458,8 +455,8 @@ class _MessageBubble extends StatelessWidget {
               ? null
               : Border.all(
                   color: message.isError
-                      ? AppColors.error.withValues(alpha: 0.4)
-                      : AppColors.borderSubtle,
+                      ? cs.error.withValues(alpha: 0.4)
+                      : cs.outlineVariant,
                 ),
         ),
         child: Column(
@@ -471,8 +468,8 @@ class _MessageBubble extends StatelessWidget {
                 color: isUser
                     ? Colors.white
                     : message.isError
-                        ? AppColors.error
-                        : AppColors.textPrimary,
+                        ? cs.error
+                        : cs.onSurface,
                 fontSize: 13.2,
                 height: 1.42,
               ),
@@ -490,25 +487,25 @@ class _MessageBubble extends StatelessWidget {
                           vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.sapphireBlue.withValues(alpha: 0.16),
+                          color: cs.secondary.withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(6),
                           border: Border.all(
-                            color: AppColors.arcticBlue.withValues(alpha: 0.3),
+                            color: cs.secondary.withValues(alpha: 0.35),
                           ),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(
+                            Icon(
                               RemixIcons.file_text_line,
                               size: 11,
-                              color: AppColors.arcticBlue,
+                              color: cs.secondary,
                             ),
                             const SizedBox(width: 4),
                             Text(
                               src,
-                              style: const TextStyle(
-                                color: AppColors.arcticBlueLight,
+                              style: TextStyle(
+                                color: cs.onSurface,
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -540,6 +537,7 @@ class _QuickPrompts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(top: 4, bottom: 8),
       child: Wrap(
@@ -550,13 +548,13 @@ class _QuickPrompts extends StatelessWidget {
               (prompt) => ActionChip(
                 label: Text(
                   prompt,
-                  style: const TextStyle(
-                    color: AppColors.arcticBlueLight,
+                  style: TextStyle(
+                    color: cs.onSurface,
                     fontSize: 11.5,
                   ),
                 ),
-                backgroundColor: AppColors.inputFill,
-                side: const BorderSide(color: AppColors.border),
+                backgroundColor: AppColors.inputOf(context),
+                side: BorderSide(color: cs.outline),
                 onPressed: () => onSelect(prompt),
               ),
             )
@@ -594,20 +592,21 @@ class _TypingIndicatorBubbleState extends State<_TypingIndicatorBubble>
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Align(
       alignment: Alignment.centerLeft,
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: AppColors.darkCardMuted,
+          color: cs.surfaceContainerHighest,
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(14),
             topRight: Radius.circular(14),
             bottomLeft: Radius.circular(4),
             bottomRight: Radius.circular(14),
           ),
-          border: Border.all(color: AppColors.borderSubtle),
+          border: Border.all(color: cs.outlineVariant),
         ),
         child: AnimatedBuilder(
           animation: _controller,
@@ -622,7 +621,7 @@ class _TypingIndicatorBubbleState extends State<_TypingIndicatorBubble>
                   height: 7,
                   margin: EdgeInsets.only(right: i < 2 ? 5 : 0),
                   decoration: BoxDecoration(
-                    color: AppColors.arcticBlue.withValues(
+                    color: cs.secondary.withValues(
                       alpha: opacity.clamp(0.25, 1.0),
                     ),
                     shape: BoxShape.circle,

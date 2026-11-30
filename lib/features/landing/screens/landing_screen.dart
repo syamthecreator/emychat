@@ -674,7 +674,7 @@ class _LandingViewState extends State<_LandingView> {
 
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? AppColors.midnightNavy : const Color(0xFFF8FAFC),
+        color: isDark ? AppColors.midnightNavy : AppColors.lightSidebar,
         border: Border.symmetric(
           horizontal: BorderSide(
             color: isDark ? AppColors.darkBorderSubtle : AppColors.lightBorder,
@@ -927,7 +927,7 @@ class _LandingViewState extends State<_LandingView> {
                                     ? AppColors.arcticBlue.withValues(
                                         alpha: 0.12,
                                       )
-                                    : const Color(0xFFEFF6FF),
+                                    : AppColors.lightCardMuted,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Icon(
