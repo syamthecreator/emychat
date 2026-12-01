@@ -15,7 +15,7 @@ class ContactsScreen extends StatelessWidget {
     final filtered = contactsProvider.filteredContacts;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.bg(context),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
         child: Center(

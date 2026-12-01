@@ -37,7 +37,7 @@ class OnboardingCompleteScreen extends StatelessWidget {
     final sub = subController.activeSubscription;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.bg(context),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(

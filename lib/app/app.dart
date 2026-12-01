@@ -157,6 +157,8 @@ class EmeyChat extends StatelessWidget {
             themeMode: themeProvider.themeMode,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
+            themeAnimationDuration: const Duration(milliseconds: 280),
+            themeAnimationCurve: Curves.easeOutCubic,
             initialRoute: AppRouter.landing,
             onGenerateRoute: AppRouter.generateRoute,
             builder: (context, child) {

@@ -174,13 +174,13 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
                 gradient: AppColors.ctaGradient,
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.electricLime.withValues(alpha: 0.35),
+                    color: AppColors.forestGreen.withValues(alpha: 0.32),
                     blurRadius: 18,
                     offset: const Offset(0, 6),
                   ),
                 ],
                 border: Border.all(
-                  color: AppColors.forestObsidian.withValues(alpha: 0.2),
+                  color: Colors.white.withValues(alpha: 0.25),
                   width: 1.5,
                 ),
               ),
@@ -188,7 +188,7 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
                 emy.isOpen
                     ? RemixIcons.close_line
                     : RemixIcons.sparkling_2_fill,
-                color: AppColors.forestObsidian,
+                color: Colors.white,
                 size: 26,
               ),
             ),
@@ -209,7 +209,7 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
 
     final cs = Theme.of(context).colorScheme;
     final headerBg = AppColors.isDark(context)
-        ? AppColors.forestAbyss
+        ? AppColors.pineAbyss
         : AppColors.lightSidebar;
 
     return Container(
@@ -248,7 +248,7 @@ class _EmyFloatingAssistantState extends State<EmyFloatingAssistant> {
                   ),
                   child: const Icon(
                     RemixIcons.sparkling_2_fill,
-                    color: AppColors.forestObsidian,
+                    color: Colors.white,
                     size: 18,
                   ),
                 ),

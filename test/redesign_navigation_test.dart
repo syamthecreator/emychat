@@ -170,14 +170,13 @@ void main() {
         );
         await tester.pump();
 
-        expect(find.textContaining('Overview —'), findsOneWidget);
-        expect(find.text('Live Production'), findsOneWidget);
+        expect(find.textContaining('Overview'), findsWidgets);
         expect(find.text('Open Inbox'), findsOneWidget);
-        expect(find.text('Total Contacts'), findsOneWidget);
-        expect(find.text('Open Chats'), findsOneWidget);
+        expect(find.text('Total Conversations'), findsOneWidget);
         expect(find.text('Active Automations'), findsOneWidget);
-        expect(find.text('Connected Channels'), findsOneWidget);
-        expect(find.text('Onboarding Checklist'), findsOneWidget);
+        expect(find.text('Customer Habits'), findsOneWidget);
+        expect(find.text('Product Statistic'), findsOneWidget);
+        expect(find.text('Customer Growth'), findsOneWidget);
       },
     );
 

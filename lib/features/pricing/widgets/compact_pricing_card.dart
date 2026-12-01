@@ -394,8 +394,8 @@ class _FeatureItem extends StatelessWidget {
               color: isEnabled
                   ? (isHighlighted
                         ? (isDark
-                              ? AppColors.electricLime.withValues(alpha: 0.2)
-                              : AppColors.sageTeal.withValues(alpha: 0.16))
+                              ? AppColors.vividEmerald.withValues(alpha: 0.2)
+                              : AppColors.forestGreen.withValues(alpha: 0.14))
                         : (isDark
                               ? AppColors.darkCardMuted
                               : AppColors.lightCardMuted))

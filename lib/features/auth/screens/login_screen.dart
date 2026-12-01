@@ -24,8 +24,8 @@ class AuthScreen extends StatefulWidget {
 
 class _AuthScreenState extends State<AuthScreen> {
   // Pre-filled with requested default credentials for immediate one-tap login
-  final _usernameCtrl = TextEditingController(text: "user@emychat.com");
-  final _passwordCtrl = TextEditingController(text: "emychat123");
+  final _usernameCtrl = TextEditingController(text: "syamthecreator");
+  final _passwordCtrl = TextEditingController(text: "1234567890");
 
   final _otpCtrl = TextEditingController();
   final _newPasswordCtrl = TextEditingController();
@@ -41,10 +41,8 @@ class _AuthScreenState extends State<AuthScreen> {
         await wsController.loadWorkspaces(userId: auth.userId);
         if (!mounted) return;
         if (wsController.hasWorkspace) {
-          Navigator.of(context).pushNamedAndRemoveUntil(
-            AppRouter.dashboard,
-            (route) => false,
-          );
+          Navigator.of(context)
+              .pushNamedAndRemoveUntil(AppRouter.dashboard, (route) => false);
         } else {
           Navigator.of(context)
               .pushReplacementNamed(AppRouter.workspaceOnboarding);
@@ -80,10 +78,8 @@ class _AuthScreenState extends State<AuthScreen> {
       if (!mounted) return;
 
       if (wsController.hasWorkspace) {
-        Navigator.of(context).pushNamedAndRemoveUntil(
-          AppRouter.dashboard,
-          (route) => false,
-        );
+        Navigator.of(context)
+            .pushNamedAndRemoveUntil(AppRouter.dashboard, (route) => false);
       } else {
         Navigator.of(context)
             .pushReplacementNamed(AppRouter.workspaceOnboarding);

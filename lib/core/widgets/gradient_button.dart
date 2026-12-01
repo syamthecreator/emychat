@@ -16,7 +16,7 @@ class GradientButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
-            color: AppColors.electricLime.withValues(alpha: 0.28),
+            color: AppColors.forestGreen.withValues(alpha: 0.28),
             blurRadius: 12,
             offset: const Offset(0, 3),
           ),
@@ -28,7 +28,7 @@ class GradientButton extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(8),
-          hoverColor: Colors.white.withValues(alpha: 0.18),
+          hoverColor: Colors.white.withValues(alpha: 0.15),
           splashColor: Colors.white.withValues(alpha: 0.25),
           child: Container(
             height: 38,
@@ -38,7 +38,7 @@ class GradientButton extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 if (icon != null) ...[
-                  Icon(icon, size: 16, color: AppColors.forestObsidian),
+                  Icon(icon, size: 16, color: Colors.white),
                   const SizedBox(width: 8),
                 ],
                 Text(
@@ -46,7 +46,7 @@ class GradientButton extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: AppColors.forestObsidian,
+                    color: Colors.white,
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.1,

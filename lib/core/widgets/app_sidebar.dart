@@ -47,9 +47,9 @@ class AppSidebar extends StatelessWidget {
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeOut,
       width: collapsed ? collapsedWidth : expandedWidth,
-      decoration: const BoxDecoration(
-        color: AppColors.navBar,
-        border: Border(right: BorderSide(color: AppColors.border, width: 1)),
+      decoration: BoxDecoration(
+        color: AppColors.sidebarOf(context),
+        border: Border(right: BorderSide(color: AppColors.borderSubtleOf(context), width: 1)),
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -66,7 +66,7 @@ class AppSidebar extends StatelessWidget {
                   onToggle: onToggle,
                 ),
 
-                const Divider(color: AppColors.borderSubtle, height: 1),
+                Divider(color: AppColors.borderSubtleOf(context), height: 1),
 
                 // Grouped Navigation
                 Expanded(
@@ -141,7 +141,7 @@ class AppSidebar extends StatelessWidget {
                   ),
                 ),
 
-                const Divider(color: AppColors.borderSubtle, height: 1),
+                Divider(color: AppColors.borderSubtleOf(context), height: 1),
 
                 // Bottom: Workspace tier & Logout
                 Padding(
@@ -161,20 +161,22 @@ class AppSidebar extends StatelessWidget {
                             vertical: 8,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.surface,
+                            color: AppColors.cardOf(context),
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: AppColors.borderSubtle),
+                            border: Border.all(color: AppColors.borderSubtleOf(context)),
                           ),
                           child: Row(
                             children: [
                               CircleAvatar(
                                 radius: 13,
-                                backgroundColor: AppColors.sapphireBlue
-                                    .withValues(alpha: 0.2),
+                                backgroundColor: AppColors.forestGreen
+                                    .withValues(alpha: 0.16),
                                 child: Text(
                                   userInitials,
-                                  style: const TextStyle(
-                                    color: AppColors.arcticBlue,
+                                  style: TextStyle(
+                                    color: AppColors.isDark(context)
+                                        ? AppColors.vividEmerald
+                                        : AppColors.forestGreen,
                                     fontSize: 11,
                                     fontWeight: FontWeight.w700,
                                   ),
@@ -188,8 +190,8 @@ class AppSidebar extends StatelessWidget {
                                   children: [
                                     Text(
                                       userName,
-                                      style: const TextStyle(
-                                        color: AppColors.textPrimary,
+                                      style: TextStyle(
+                                        color: AppColors.textOf(context),
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -200,8 +202,8 @@ class AppSidebar extends StatelessWidget {
                                       userEmail.isNotEmpty
                                           ? userEmail
                                           : 'Online Session',
-                                      style: const TextStyle(
-                                        color: AppColors.textMuted,
+                                      style: TextStyle(
+                                        color: AppColors.textMutedOf(context),
                                         fontSize: 10,
                                       ),
                                       maxLines: 1,
@@ -220,23 +222,23 @@ class AppSidebar extends StatelessWidget {
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.surfaceMuted,
+                            color: AppColors.cardMutedOf(context),
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: AppColors.borderSubtle),
+                            border: Border.all(color: AppColors.borderSubtleOf(context)),
                           ),
-                          child: const Row(
+                          child: Row(
                             children: [
-                              StatusBadge(
+                              const StatusBadge(
                                 label: 'PRO',
                                 type: StatusType.highlight,
                                 isSmall: true,
                               ),
-                              SizedBox(width: 8),
+                              const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   'Meta Cloud API',
                                   style: TextStyle(
-                                    color: AppColors.textSecondary,
+                                    color: AppColors.textSecondaryOf(context),
                                     fontSize: 11,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -270,7 +272,7 @@ class AppSidebar extends StatelessWidget {
                         icon: RemixIcons.logout_box_r_line,
                         label: 'Log out',
                         compact: compact,
-                        color: AppColors.textMuted,
+                        color: AppColors.textMutedOf(context),
                         onTap: onLogout,
                       ),
                     ],
@@ -312,22 +314,22 @@ class _Brand extends StatelessWidget {
               child: InkWell(
                 onTap: onToggle,
                 borderRadius: BorderRadius.circular(8),
-                child: _buildLogo(),
+                child: _buildLogo(context),
               ),
             )
           : Row(
               children: [
-                _buildLogo(),
+                _buildLogo(context),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text(
+                      Text(
                         'EmyChat',
                         style: TextStyle(
-                          color: AppColors.textPrimary,
+                          color: AppColors.textOf(context),
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.2,
@@ -335,8 +337,8 @@ class _Brand extends StatelessWidget {
                       ),
                       Text(
                         workspaceName,
-                        style: const TextStyle(
-                          color: AppColors.textMuted,
+                        style: TextStyle(
+                          color: AppColors.textMutedOf(context),
                           fontSize: 11,
                         ),
                         overflow: TextOverflow.ellipsis,
@@ -347,10 +349,10 @@ class _Brand extends StatelessWidget {
                 Tooltip(
                   message: 'Collapse sidebar',
                   child: IconButton(
-                    icon: const Icon(
+                    icon: Icon(
                       RemixIcons.side_bar_line,
                       size: 16,
-                      color: AppColors.textMuted,
+                      color: AppColors.textMutedOf(context),
                     ),
                     onPressed: onToggle,
                     splashRadius: 16,
@@ -361,15 +363,15 @@ class _Brand extends StatelessWidget {
     );
   }
 
-  Widget _buildLogo() {
+  Widget _buildLogo(BuildContext context) {
     return Container(
       width: 32,
       height: 32,
       padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.cardOf(context),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Image.asset(AssetConstants.aLogo, fit: BoxFit.contain),
     );
@@ -391,8 +393,8 @@ class _GroupLabel extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(10, 8, 10, 6),
       child: Text(
         text,
-        style: const TextStyle(
-          color: AppColors.textMuted,
+        style: TextStyle(
+          color: AppColors.textMutedOf(context),
           fontSize: 10,
           fontWeight: FontWeight.w700,
           letterSpacing: 0.8,
@@ -423,28 +425,31 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     final foregroundColor = active
-        ? AppColors.textPrimary
-        : AppColors.textSecondary;
-    final iconColor = active ? AppColors.accentPrimary : AppColors.textMuted;
+        ? (AppColors.isDark(context) ? cs.onSurface : AppColors.forestGreen)
+        : AppColors.textSecondaryOf(context);
+    final iconColor = active
+        ? cs.primary
+        : AppColors.textMutedOf(context);
 
     Widget item = Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),
-        hoverColor: AppColors.surfaceMuted,
+        hoverColor: AppColors.cardMutedOf(context),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 140),
           margin: const EdgeInsets.symmetric(vertical: 1.5),
           height: 38,
           padding: EdgeInsets.symmetric(horizontal: compact ? 0 : 10),
           decoration: BoxDecoration(
-            color: active ? AppColors.surfaceMuted : Colors.transparent,
+            color: active ? AppColors.cardMutedOf(context) : Colors.transparent,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
               color: active
-                  ? AppColors.arcticBlue.withValues(alpha: 0.35)
+                  ? cs.primary.withValues(alpha: 0.35)
                   : Colors.transparent,
               width: 1,
             ),
@@ -476,13 +481,13 @@ class _NavItem extends StatelessWidget {
                       vertical: 1.5,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.accentPrimary.withValues(alpha: 0.18),
+                      color: AppColors.vividEmerald.withValues(alpha: 0.16),
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
                       badge!,
-                      style: const TextStyle(
-                        color: AppColors.accentPrimary,
+                      style: TextStyle(
+                        color: cs.primary,
                         fontSize: 10.5,
                         fontWeight: FontWeight.w700,
                       ),

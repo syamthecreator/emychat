@@ -68,17 +68,18 @@ class _CompanyDocumentsSectionState extends State<CompanyDocumentsSection> {
   }
 
   Future<void> _confirmDelete(EmyDocument doc) async {
+    final cs = Theme.of(context).colorScheme;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.card,
-        title: const Text(
+        backgroundColor: cs.surface,
+        title: Text(
           'Delete Document',
-          style: TextStyle(color: AppColors.textPrimary, fontSize: 16),
+          style: TextStyle(color: cs.onSurface, fontSize: 16),
         ),
         content: Text(
           'Remove "${doc.fileName}" from your private Emy AI knowledge base?',
-          style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+          style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13),
         ),
         actions: [
           TextButton(
@@ -123,10 +124,13 @@ class _CompanyDocumentsSectionState extends State<CompanyDocumentsSection> {
                 onPressed: emy.isUploadingDoc ? null : _pickAndUpload,
               ),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Text(
                   'Supported: PDF, DOCX, TXT, MD, CSV',
-                  style: TextStyle(color: AppColors.textMuted, fontSize: 12),
+                  style: TextStyle(
+                    color: AppColors.textMutedOf(context),
+                    fontSize: 12,
+                  ),
                 ),
               ),
             ],
@@ -212,23 +216,23 @@ class _CompanyDocumentsSectionState extends State<CompanyDocumentsSection> {
               width: double.infinity,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppColors.background.withValues(alpha: 0.5),
+                color: AppColors.cardMutedOf(context),
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.borderSubtle),
+                border: Border.all(color: AppColors.borderSubtleOf(context)),
               ),
-              child: const Row(
+              child: Row(
                 children: [
                   Icon(
                     RemixIcons.file_text_line,
                     size: 20,
-                    color: AppColors.textMuted,
+                    color: AppColors.textMutedOf(context),
                   ),
-                  SizedBox(width: 10),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       'No company documents uploaded yet. Upload a PDF or DOCX to train Emy on your company information.',
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppColors.textSecondaryOf(context),
                         fontSize: 12.5,
                       ),
                     ),
@@ -244,15 +248,16 @@ class _CompanyDocumentsSectionState extends State<CompanyDocumentsSection> {
               separatorBuilder: (_, _) => const SizedBox(height: 8),
               itemBuilder: (context, index) {
                 final doc = emy.documents[index];
+                final cs = Theme.of(context).colorScheme;
                 return Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.inputFill,
+                    color: AppColors.inputOf(context),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: AppColors.borderSubtle),
+                    border: Border.all(color: AppColors.borderSubtleOf(context)),
                   ),
                   child: Row(
                     children: [
@@ -260,13 +265,13 @@ class _CompanyDocumentsSectionState extends State<CompanyDocumentsSection> {
                         width: 34,
                         height: 34,
                         decoration: BoxDecoration(
-                          color: AppColors.sapphireBlue.withValues(alpha: 0.16),
+                          color: cs.primary.withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           RemixIcons.file_text_fill,
                           size: 17,
-                          color: AppColors.arcticBlue,
+                          color: cs.primary,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -278,8 +283,8 @@ class _CompanyDocumentsSectionState extends State<CompanyDocumentsSection> {
                               doc.fileName,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: AppColors.textPrimary,
+                              style: TextStyle(
+                                color: AppColors.textOf(context),
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -287,8 +292,8 @@ class _CompanyDocumentsSectionState extends State<CompanyDocumentsSection> {
                             const SizedBox(height: 2),
                             Text(
                               '${doc.formattedSize} • ${doc.chunkCount} chunks',
-                              style: const TextStyle(
-                                color: AppColors.textMuted,
+                              style: TextStyle(
+                                color: AppColors.textMutedOf(context),
                                 fontSize: 11.5,
                               ),
                             ),
@@ -305,10 +310,10 @@ class _CompanyDocumentsSectionState extends State<CompanyDocumentsSection> {
                       ),
                       const SizedBox(width: 6),
                       IconButton(
-                        icon: const Icon(
+                        icon: Icon(
                           RemixIcons.delete_bin_line,
                           size: 16,
-                          color: AppColors.textMuted,
+                          color: AppColors.textMutedOf(context),
                         ),
                         tooltip: 'Delete document',
                         onPressed: () => _confirmDelete(doc),

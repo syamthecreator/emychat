@@ -34,10 +34,10 @@ class AppTopBar extends StatelessWidget {
             children: [
               if (showMobileMenu) ...[
                 IconButton(
-                  icon: const Icon(
+                  icon: Icon(
                     RemixIcons.menu_line,
                     size: 20,
-                    color: AppColors.textPrimary,
+                    color: AppColors.textOf(context),
                   ),
                   onPressed: onMenuTap,
                   splashRadius: 20,
@@ -54,8 +54,8 @@ class AppTopBar extends StatelessWidget {
                       destination.label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
+                      style: TextStyle(
+                        color: AppColors.textOf(context),
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                         letterSpacing: -0.3,
@@ -66,8 +66,8 @@ class AppTopBar extends StatelessWidget {
                       destination.blurb,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.textMuted,
+                      style: TextStyle(
+                        color: AppColors.textMutedOf(context),
                         fontSize: 12,
                       ),
                     ),
@@ -84,23 +84,31 @@ class AppTopBar extends StatelessWidget {
                 builder: (context) {
                   final themeProvider = context.watch<ThemeProvider>();
                   final isDark = themeProvider.isDarkMode(context);
-                  return InkWell(
-                    onTap: () => themeProvider.toggleTheme(),
-                    borderRadius: BorderRadius.circular(8),
-                    child: Container(
-                      width: 38,
-                      height: 38,
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AppColors.border),
-                      ),
-                      child: Icon(
-                        isDark ? RemixIcons.sun_line : RemixIcons.moon_line,
-                        size: 16,
-                        color: isDark
-                            ? AppColors.arcticBlue
-                            : AppColors.sapphireBlue,
+                  return Tooltip(
+                    message: isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode',
+                    child: InkWell(
+                      onTap: () => themeProvider.toggleTheme(),
+                      borderRadius: BorderRadius.circular(10),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 220),
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(
+                          color: AppColors.cardOf(context),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: AppColors.borderOf(context)),
+                        ),
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 200),
+                          child: Icon(
+                            isDark ? RemixIcons.sun_line : RemixIcons.moon_line,
+                            key: ValueKey(isDark),
+                            size: 17,
+                            color: isDark
+                                ? AppColors.vividEmerald
+                                : AppColors.forestGreen,
+                          ),
+                        ),
                       ),
                     ),
                   );
@@ -121,32 +129,36 @@ class _SearchBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Container(
       height: 38,
       padding: const EdgeInsets.symmetric(horizontal: 10),
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.border),
+        color: AppColors.cardOf(context),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             RemixIcons.search_line,
             size: 15,
-            color: AppColors.textMuted,
+            color: AppColors.textMutedOf(context),
           ),
           const SizedBox(width: 8),
-          const Expanded(
+          Expanded(
             child: TextField(
-              style: TextStyle(color: AppColors.textPrimary, fontSize: 13),
-              cursorColor: AppColors.accentPrimary,
+              style: TextStyle(color: cs.onSurface, fontSize: 13),
+              cursorColor: cs.primary,
               decoration: InputDecoration(
                 isCollapsed: true,
+                filled: false,
                 border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
                 hintText: 'Search conversations or rules...',
                 hintStyle: TextStyle(
-                  color: AppColors.textMuted,
+                  color: AppColors.textMutedOf(context),
                   fontSize: 12.5,
                 ),
               ),
@@ -155,14 +167,14 @@ class _SearchBox extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
             decoration: BoxDecoration(
-              color: AppColors.surfaceMuted,
+              color: AppColors.cardMutedOf(context),
               borderRadius: BorderRadius.circular(4),
-              border: Border.all(color: AppColors.borderSubtle),
+              border: Border.all(color: AppColors.borderSubtleOf(context)),
             ),
-            child: const Text(
+            child: Text(
               '⌘K',
               style: TextStyle(
-                color: AppColors.textMuted,
+                color: AppColors.textMutedOf(context),
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
               ),
@@ -192,14 +204,14 @@ class _BellButton extends StatelessWidget {
               width: 38,
               height: 38,
               decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: AppColors.border),
+                color: AppColors.cardOf(context),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: AppColors.borderOf(context)),
               ),
-              child: const Icon(
+              child: Icon(
                 RemixIcons.notification_3_line,
                 size: 17,
-                color: AppColors.textSecondary,
+                color: AppColors.textSecondaryOf(context),
               ),
             ),
             if (count > 0)
@@ -210,7 +222,7 @@ class _BellButton extends StatelessWidget {
                   width: 7,
                   height: 7,
                   decoration: const BoxDecoration(
-                    color: AppColors.accentPrimary,
+                    color: AppColors.vividEmerald,
                     shape: BoxShape.circle,
                   ),
                 ),

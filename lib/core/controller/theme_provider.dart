@@ -9,10 +9,10 @@ class ThemeProvider extends ChangeNotifier {
     _loadFromPrefs();
   }
 
-  static const String _prefKey = 'emychat_theme_mode';
+  static const String _prefKey = 'emychat_theme_mode_v2';
   SharedPreferences? _prefs;
 
-  ThemeMode _themeMode = ThemeMode.dark;
+  ThemeMode _themeMode = ThemeMode.light;
 
   ThemeMode get themeMode => _themeMode;
 

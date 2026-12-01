@@ -18,17 +18,17 @@ class SettingsSectionWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.cardOf(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderSubtleOf(context)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
+            style: TextStyle(
+              color: AppColors.textOf(context),
               fontSize: 15,
               fontWeight: FontWeight.w700,
             ),
@@ -36,10 +36,13 @@ class SettingsSectionWidget extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             description,
-            style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
+            style: TextStyle(
+              color: AppColors.textMutedOf(context),
+              fontSize: 12,
+            ),
           ),
           const SizedBox(height: 16),
-          const Divider(color: AppColors.borderSubtle, height: 1),
+          Divider(color: AppColors.borderSubtleOf(context), height: 1),
           const SizedBox(height: 16),
           child,
         ],

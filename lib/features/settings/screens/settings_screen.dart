@@ -1,12 +1,13 @@
-import 'package:emychat/features/auth/providers/auth_provider.dart';
-import 'package:emychat/features/workspace/providers/workspace_provider.dart';
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:remixicon/remixicon.dart';
 import 'package:emychat/app/theme/app_colors.dart';
 import 'package:emychat/core/controller/theme_provider.dart';
 import 'package:emychat/core/widgets/app_button.dart';
 import 'package:emychat/core/widgets/status_badge.dart';
+import 'package:emychat/features/auth/providers/auth_provider.dart';
+import 'package:emychat/features/workspace/providers/workspace_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'package:remixicon/remixicon.dart';
 
 import '../providers/settings_provider.dart';
 import '../widgets/company_documents_section.dart';
@@ -28,9 +29,10 @@ class SettingsScreen extends StatelessWidget {
     final userName = auth?.userName ??
         (userEmail.isNotEmpty ? userEmail.split('@').first : 'User');
     final userId = auth?.userId ?? 'acc_active_user';
+    final cs = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.bg(context),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
         child: Center(
@@ -40,20 +42,20 @@ class SettingsScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Header
-                const Text(
+                Text(
                   'Workspace Settings',
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColors.textOf(context),
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.4,
                   ),
                 ),
                 const SizedBox(height: 3),
-                const Text(
+                Text(
                   'Manage organization details, webhooks, and channel security credentials.',
                   style: TextStyle(
-                    color: AppColors.textSecondary,
+                    color: AppColors.textSecondaryOf(context),
                     fontSize: 13,
                   ),
                 ),
@@ -71,14 +73,14 @@ class SettingsScreen extends StatelessWidget {
                         children: [
                           CircleAvatar(
                             radius: 18,
-                            backgroundColor: AppColors.sapphireBlue
-                                .withValues(alpha: 0.2),
+                            backgroundColor:
+                                cs.primary.withValues(alpha: 0.14),
                             child: Text(
                               userName.isNotEmpty
                                   ? userName[0].toUpperCase()
                                   : 'U',
-                              style: const TextStyle(
-                                color: AppColors.arcticBlue,
+                              style: TextStyle(
+                                color: cs.primary,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -91,8 +93,8 @@ class SettingsScreen extends StatelessWidget {
                               children: [
                                 Text(
                                   userName,
-                                  style: const TextStyle(
-                                    color: AppColors.textPrimary,
+                                  style: TextStyle(
+                                    color: AppColors.textOf(context),
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -102,8 +104,8 @@ class SettingsScreen extends StatelessWidget {
                                   userEmail.isNotEmpty
                                       ? userEmail
                                       : 'Active Session',
-                                  style: const TextStyle(
-                                    color: AppColors.textMuted,
+                                  style: TextStyle(
+                                    color: AppColors.textMutedOf(context),
                                     fontSize: 12,
                                   ),
                                 ),
@@ -124,16 +126,18 @@ class SettingsScreen extends StatelessWidget {
                           vertical: 7,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.surfaceMuted,
+                          color: AppColors.cardMutedOf(context),
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AppColors.borderSubtle),
+                          border: Border.all(
+                            color: AppColors.borderSubtleOf(context),
+                          ),
                         ),
                         child: Row(
                           children: [
-                            const Text(
+                            Text(
                               'User ID: ',
                               style: TextStyle(
-                                color: AppColors.textMuted,
+                                color: AppColors.textMutedOf(context),
                                 fontSize: 11,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -141,8 +145,8 @@ class SettingsScreen extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 userId,
-                                style: const TextStyle(
-                                  color: AppColors.textSecondary,
+                                style: TextStyle(
+                                  color: AppColors.textSecondaryOf(context),
                                   fontSize: 11,
                                   fontFamily: 'monospace',
                                 ),
@@ -165,10 +169,10 @@ class SettingsScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Workspace Name',
                         style: TextStyle(
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryOf(context),
                           fontSize: 12.5,
                           fontWeight: FontWeight.w500,
                         ),
@@ -178,18 +182,21 @@ class SettingsScreen extends StatelessWidget {
                         height: 42,
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         decoration: BoxDecoration(
-                          color: AppColors.inputFill,
+                          color: AppColors.inputOf(context),
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AppColors.inputBorder),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
                         child: TextField(
                           controller: settingsProvider.nameController,
-                          style: const TextStyle(
-                            color: AppColors.textPrimary,
+                          style: TextStyle(
+                            color: AppColors.textOf(context),
                             fontSize: 13.5,
                           ),
                           decoration: const InputDecoration(
+                            filled: false,
                             border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
                             isDense: true,
                             contentPadding: EdgeInsets.only(top: 10),
                           ),
@@ -216,7 +223,8 @@ class SettingsScreen extends StatelessWidget {
                 // Appearance & Theme Section
                 SettingsSectionWidget(
                   title: 'Interface Appearance & Theme',
-                  description: 'Switch between Ultra Premium Midnight Sapphire, Arctic Silver, or follow your OS preference.',
+                  description:
+                      'Switch between Executive Light, Deep Pine Dark, or follow your OS preference.',
                   child: Builder(
                     builder: (context) {
                       final themeProvider = context.watch<ThemeProvider>();
@@ -232,22 +240,22 @@ class SettingsScreen extends StatelessWidget {
                         return Expanded(
                           child: InkWell(
                             onTap: () => themeProvider.setThemeMode(targetMode),
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(10),
                             child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 140),
+                              duration: const Duration(milliseconds: 160),
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 14,
                                 vertical: 12,
                               ),
                               decoration: BoxDecoration(
                                 color: isSelected
-                                    ? AppColors.surfaceMuted
-                                    : AppColors.surface,
-                                borderRadius: BorderRadius.circular(8),
+                                    ? AppColors.cardMutedOf(context)
+                                    : AppColors.cardOf(context),
+                                borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                   color: isSelected
-                                      ? AppColors.arcticBlue
-                                      : AppColors.border,
+                                      ? cs.primary
+                                      : AppColors.borderOf(context),
                                   width: isSelected ? 1.5 : 1,
                                 ),
                               ),
@@ -257,8 +265,8 @@ class SettingsScreen extends StatelessWidget {
                                     icon,
                                     size: 18,
                                     color: isSelected
-                                        ? AppColors.arcticBlue
-                                        : AppColors.textMuted,
+                                        ? cs.primary
+                                        : AppColors.textMutedOf(context),
                                   ),
                                   const SizedBox(width: 10),
                                   Expanded(
@@ -271,8 +279,10 @@ class SettingsScreen extends StatelessWidget {
                                           title,
                                           style: TextStyle(
                                             color: isSelected
-                                                ? AppColors.textPrimary
-                                                : AppColors.textSecondary,
+                                                ? AppColors.textOf(context)
+                                                : AppColors.textSecondaryOf(
+                                                    context,
+                                                  ),
                                             fontSize: 13,
                                             fontWeight: isSelected
                                                 ? FontWeight.w700
@@ -281,8 +291,10 @@ class SettingsScreen extends StatelessWidget {
                                         ),
                                         Text(
                                           subtitle,
-                                          style: const TextStyle(
-                                            color: AppColors.textMuted,
+                                          style: TextStyle(
+                                            color: AppColors.textMutedOf(
+                                              context,
+                                            ),
                                             fontSize: 11,
                                           ),
                                         ),
@@ -290,10 +302,10 @@ class SettingsScreen extends StatelessWidget {
                                     ),
                                   ),
                                   if (isSelected)
-                                    const Icon(
+                                    Icon(
                                       RemixIcons.checkbox_circle_fill,
                                       size: 16,
-                                      color: AppColors.arcticBlue,
+                                      color: cs.primary,
                                     ),
                                 ],
                               ),
@@ -309,14 +321,14 @@ class SettingsScreen extends StatelessWidget {
                             return Column(
                               children: [
                                 themeOption(
-                                  title: 'Midnight Sapphire',
+                                  title: 'Deep Pine Dark',
                                   subtitle: 'Dark Theme',
                                   icon: RemixIcons.moon_line,
                                   targetMode: ThemeMode.dark,
                                 ),
                                 const SizedBox(height: 8),
                                 themeOption(
-                                  title: 'Arctic Silver',
+                                  title: 'Executive Light',
                                   subtitle: 'Light Theme',
                                   icon: RemixIcons.sun_line,
                                   targetMode: ThemeMode.light,
@@ -334,14 +346,14 @@ class SettingsScreen extends StatelessWidget {
                           return Row(
                             children: [
                               themeOption(
-                                title: 'Midnight Sapphire',
+                                title: 'Deep Pine Dark',
                                 subtitle: 'Dark Theme',
                                 icon: RemixIcons.moon_line,
                                 targetMode: ThemeMode.dark,
                               ),
                               const SizedBox(width: 10),
                               themeOption(
-                                title: 'Arctic Silver',
+                                title: 'Executive Light',
                                 subtitle: 'Light Theme',
                                 icon: RemixIcons.sun_line,
                                 targetMode: ThemeMode.light,
@@ -369,14 +381,15 @@ class SettingsScreen extends StatelessWidget {
                 // Webhook Settings
                 SettingsSectionWidget(
                   title: 'WhatsApp Automation Webhook',
-                  description: 'Endpoint receiving inbound events for WhatsApp automations.',
+                  description:
+                      'Endpoint receiving inbound events for WhatsApp automations.',
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Inbound Event URL',
                         style: TextStyle(
-                          color: AppColors.textSecondary,
+                          color: AppColors.textSecondaryOf(context),
                           fontSize: 12.5,
                           fontWeight: FontWeight.w500,
                         ),
@@ -386,9 +399,9 @@ class SettingsScreen extends StatelessWidget {
                         height: 42,
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         decoration: BoxDecoration(
-                          color: AppColors.inputFill,
+                          color: AppColors.inputOf(context),
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AppColors.inputBorder),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
                         child: Row(
                           children: [
@@ -396,43 +409,59 @@ class SettingsScreen extends StatelessWidget {
                               child: TextField(
                                 controller: settingsProvider.webhookController,
                                 readOnly: true,
-                                style: const TextStyle(
-                                  color: AppColors.textPrimary,
+                                style: TextStyle(
+                                  color: AppColors.textOf(context),
                                   fontSize: 13,
                                   fontFamily: 'monospace',
                                 ),
                                 decoration: const InputDecoration(
+                                  filled: false,
                                   border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
                                   isDense: true,
                                 ),
                               ),
                             ),
                             IconButton(
-                              icon: const Icon(
+                              icon: Icon(
                                 RemixIcons.file_copy_line,
                                 size: 16,
-                                color: AppColors.textMuted,
+                                color: AppColors.textMutedOf(context),
                               ),
-                              onPressed: () {},
+                              onPressed: () {
+                                Clipboard.setData(
+                                  ClipboardData(
+                                    text: settingsProvider.webhookController.text,
+                                  ),
+                                );
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Webhook URL copied'),
+                                  ),
+                                );
+                              },
                               tooltip: 'Copy URL',
                             ),
                           ],
                         ),
                       ),
                       const SizedBox(height: 10),
-                      const Row(
+                      Row(
                         children: [
-                          StatusBadge(
+                          const StatusBadge(
                             label: 'Verification Active',
                             type: StatusType.active,
                             isSmall: true,
                           ),
-                          SizedBox(width: 8),
-                          Text(
-                            'Token hash validated with Meta App Dashboard.',
-                            style: TextStyle(
-                              color: AppColors.textMuted,
-                              fontSize: 11.5,
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Token hash validated with Meta App Dashboard.',
+                              style: TextStyle(
+                                color: AppColors.textMutedOf(context),
+                                fontSize: 11.5,
+                              ),
                             ),
                           ),
                         ],

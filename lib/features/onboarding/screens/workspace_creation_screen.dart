@@ -81,7 +81,7 @@ class _WorkspaceCreationView extends StatelessWidget {
     final selectedPlan = pricing.selectedPlan;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.bg(context),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(

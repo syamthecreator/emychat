@@ -181,11 +181,11 @@ class _AppShellState extends State<AppShell> {
                               horizontal: 20,
                               vertical: 6,
                             ),
-                            decoration: const BoxDecoration(
-                              color: AppColors.background,
+                            decoration: BoxDecoration(
+                              color: AppColors.sidebarOf(context),
                               border: Border(
                                 bottom: BorderSide(
-                                  color: AppColors.borderSubtle,
+                                  color: AppColors.borderSubtleOf(context),
                                   width: 1,
                                 ),
                               ),
