@@ -7,7 +7,6 @@ class StudioCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(18),
     this.onTap,
-    this.gradient,
     this.hoverable = false,
     this.radius = 12,
   });
@@ -15,7 +14,6 @@ class StudioCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
   final VoidCallback? onTap;
-  final Gradient? gradient;
   final bool hoverable;
   final double radius;
 
@@ -30,17 +28,21 @@ class StudioCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(radius),
-        hoverColor: isInteractive ? AppColors.surfaceMuted : Colors.transparent,
+        hoverColor: isInteractive
+            ? AppColors.cardMutedOf(context)
+            : Colors.transparent,
         splashColor: onTap != null
-            ? AppColors.primary.withValues(alpha: .06)
+            ? AppColors.primaryOf(context).withValues(alpha: .06)
             : Colors.transparent,
         child: Ink(
           padding: padding,
           decoration: BoxDecoration(
-            color: gradient == null ? AppColors.surface : null,
-            gradient: gradient,
+            color: AppColors.cardOf(context),
             borderRadius: BorderRadius.circular(radius),
-            border: Border.all(color: AppColors.border, width: 1),
+            border: Border.all(
+              color: AppColors.borderSubtleOf(context),
+              width: 1,
+            ),
           ),
           child: child,
         ),

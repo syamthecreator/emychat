@@ -27,9 +27,9 @@ class ChannelVolumeCardWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.cardOf(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,16 +52,16 @@ class ChannelVolumeCardWidget extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
+                      style: TextStyle(
+                        color: AppColors.textOf(context),
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     Text(
                       totalVolume,
-                      style: const TextStyle(
-                        color: AppColors.textMuted,
+                      style: TextStyle(
+                        color: AppColors.textMutedOf(context),
                         fontSize: 11.5,
                       ),
                     ),
@@ -76,14 +76,14 @@ class ChannelVolumeCardWidget extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          const Divider(color: AppColors.borderSubtle, height: 1),
+          Divider(color: AppColors.borderSubtleOf(context), height: 1),
           const SizedBox(height: 14),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildDetailItem('Inbound', inbound),
-              _buildDetailItem('Outbound', outbound),
-              _buildDetailItem('Avg Latency', avgResponse),
+              _buildDetailItem(context, 'Inbound', inbound),
+              _buildDetailItem(context, 'Outbound', outbound),
+              _buildDetailItem(context, 'Avg Latency', avgResponse),
             ],
           ),
         ],
@@ -91,19 +91,19 @@ class ChannelVolumeCardWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildDetailItem(String label, String value) {
+  Widget _buildDetailItem(BuildContext context, String label, String value) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
-          style: const TextStyle(color: AppColors.textMuted, fontSize: 11),
+          style: TextStyle(color: AppColors.textMutedOf(context), fontSize: 11),
         ),
         const SizedBox(height: 2),
         Text(
           value,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
+          style: TextStyle(
+            color: AppColors.textOf(context),
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),

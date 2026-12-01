@@ -28,14 +28,14 @@ class ContactsScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             'Contacts & Leads',
                             style: TextStyle(
-                              color: AppColors.textPrimary,
+                              color: AppColors.textOf(context),
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
                               letterSpacing: -0.4,
@@ -45,7 +45,7 @@ class ContactsScreen extends StatelessWidget {
                           Text(
                             'Unified directory of contacts acquired across WhatsApp.',
                             style: TextStyle(
-                              color: AppColors.textSecondary,
+                              color: AppColors.textSecondaryOf(context),
                               fontSize: 13,
                             ),
                           ),
@@ -67,9 +67,9 @@ class ContactsScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
+                    color: AppColors.cardOf(context),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: AppColors.borderOf(context)),
                   ),
                   child: LayoutBuilder(
                     builder: (context, constraints) {
@@ -78,13 +78,14 @@ class ContactsScreen extends StatelessWidget {
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            _buildSearchField(contactsProvider),
+                            _buildSearchField(context, contactsProvider),
                             const SizedBox(height: 10),
                             Row(
                               children: [
-                                _buildFilterPill(contactsProvider, 'All', 'all'),
+                                _buildFilterPill(context, contactsProvider, 'All', 'all'),
                                 const SizedBox(width: 6),
                                 _buildFilterPill(
+                                  context,
                                   contactsProvider,
                                   'WhatsApp',
                                   'whatsapp',
@@ -97,11 +98,12 @@ class ContactsScreen extends StatelessWidget {
 
                       return Row(
                         children: [
-                          Expanded(child: _buildSearchField(contactsProvider)),
+                          Expanded(child: _buildSearchField(context, contactsProvider)),
                           const SizedBox(width: 12),
-                          _buildFilterPill(contactsProvider, 'All', 'all'),
+                          _buildFilterPill(context, contactsProvider, 'All', 'all'),
                           const SizedBox(width: 6),
                           _buildFilterPill(
+                            context,
                             contactsProvider,
                             'WhatsApp',
                             'whatsapp',
@@ -116,9 +118,9 @@ class ContactsScreen extends StatelessWidget {
                 // Table
                 Container(
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
+                    color: AppColors.cardOf(context),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: AppColors.borderOf(context)),
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12),
@@ -139,15 +141,15 @@ class ContactsScreen extends StatelessWidget {
                                     horizontal: 16,
                                     vertical: 11,
                                   ),
-                                  color: AppColors.surfaceMuted,
-                                  child: const Row(
+                                  color: AppColors.cardMutedOf(context),
+                                  child: Row(
                                     children: [
                                       Expanded(
                                         flex: 3,
                                         child: Text(
                                           'CONTACT',
                                           style: TextStyle(
-                                            color: AppColors.textMuted,
+                                            color: AppColors.textMutedOf(context),
                                             fontSize: 11,
                                             fontWeight: FontWeight.w600,
                                             letterSpacing: 0.5,
@@ -159,7 +161,7 @@ class ContactsScreen extends StatelessWidget {
                                         child: Text(
                                           'CHANNEL',
                                           style: TextStyle(
-                                            color: AppColors.textMuted,
+                                            color: AppColors.textMutedOf(context),
                                             fontSize: 11,
                                             fontWeight: FontWeight.w600,
                                             letterSpacing: 0.5,
@@ -171,7 +173,7 @@ class ContactsScreen extends StatelessWidget {
                                         child: Text(
                                           'LAST ACTIVE',
                                           style: TextStyle(
-                                            color: AppColors.textMuted,
+                                            color: AppColors.textMutedOf(context),
                                             fontSize: 11,
                                             fontWeight: FontWeight.w600,
                                             letterSpacing: 0.5,
@@ -183,7 +185,7 @@ class ContactsScreen extends StatelessWidget {
                                         child: Text(
                                           'STATUS',
                                           style: TextStyle(
-                                            color: AppColors.textMuted,
+                                            color: AppColors.textMutedOf(context),
                                             fontSize: 11,
                                             fontWeight: FontWeight.w600,
                                             letterSpacing: 0.5,
@@ -208,23 +210,23 @@ class ContactsScreen extends StatelessWidget {
                                         Icon(
                                           RemixIcons.contacts_line,
                                           size: 36,
-                                          color: AppColors.textMuted
+                                          color: AppColors.textMutedOf(context)
                                               .withValues(alpha: 0.5),
                                         ),
                                         const SizedBox(height: 10),
-                                        const Text(
+                                        Text(
                                           'No contacts found',
                                           style: TextStyle(
-                                            color: AppColors.textPrimary,
+                                            color: AppColors.textOf(context),
                                             fontSize: 14,
                                             fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         const SizedBox(height: 4),
-                                        const Text(
+                                        Text(
                                           'Connect your WhatsApp channel or start chatting to sync contacts automatically.',
                                           style: TextStyle(
-                                            color: AppColors.textMuted,
+                                            color: AppColors.textMutedOf(context),
                                             fontSize: 12,
                                           ),
                                           textAlign: TextAlign.center,
@@ -235,8 +237,8 @@ class ContactsScreen extends StatelessWidget {
                                 else
                                   for (int i = 0; i < filtered.length; i++) ...[
                                     if (i > 0)
-                                      const Divider(
-                                        color: AppColors.borderSubtle,
+                                      Divider(
+                                        color: AppColors.borderSubtleOf(context),
                                         height: 1,
                                       ),
                                     ContactRowItem(contact: filtered[i]),
@@ -257,33 +259,33 @@ class ContactsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSearchField(ContactsProvider provider) {
+  Widget _buildSearchField(BuildContext context, ContactsProvider provider) {
     return Container(
       height: 38,
       padding: const EdgeInsets.symmetric(horizontal: 10),
       decoration: BoxDecoration(
-        color: AppColors.inputFill,
+        color: AppColors.inputOf(context),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.inputBorder),
+        border: Border.all(color: AppColors.inputBorderOf(context)),
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             RemixIcons.search_line,
-            color: AppColors.textMuted,
+            color: AppColors.textMutedOf(context),
             size: 16,
           ),
           const SizedBox(width: 8),
           Expanded(
             child: TextField(
               onChanged: provider.setSearchQuery,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
+              style: TextStyle(
+                color: AppColors.textOf(context),
                 fontSize: 13,
               ),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: 'Search by name or handle...',
-                hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 13),
+                hintStyle: TextStyle(color: AppColors.textMutedOf(context), fontSize: 13),
                 border: InputBorder.none,
                 isDense: true,
                 contentPadding: EdgeInsets.zero,
@@ -296,6 +298,7 @@ class ContactsScreen extends StatelessWidget {
   }
 
   Widget _buildFilterPill(
+    BuildContext context,
     ContactsProvider provider,
     String title,
     String key,
@@ -307,16 +310,16 @@ class ContactsScreen extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.surfaceMuted : Colors.transparent,
+          color: isSelected ? AppColors.cardMutedOf(context) : Colors.transparent,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: isSelected ? AppColors.border : Colors.transparent,
+            color: isSelected ? AppColors.borderOf(context) : Colors.transparent,
           ),
         ),
         child: Text(
           title,
           style: TextStyle(
-            color: isSelected ? AppColors.textPrimary : AppColors.textSecondary,
+            color: isSelected ? AppColors.textOf(context) : AppColors.textSecondaryOf(context),
             fontSize: 12,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
           ),

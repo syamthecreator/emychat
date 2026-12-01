@@ -63,8 +63,8 @@ class _InboxScreenState extends State<InboxScreen> {
 
   Widget _buildInboxContent(BuildContext context, InboxController controller) {
     if (controller.isLoadingConversations && controller.conversations.isEmpty) {
-      return const Center(
-        child: CircularProgressIndicator(color: AppColors.primary),
+      return Center(
+        child: CircularProgressIndicator(color: AppColors.primaryOf(context)),
       );
     }
 
@@ -89,7 +89,7 @@ class _InboxScreenState extends State<InboxScreen> {
               child: _buildConversationList(context, controller, conversations),
             ),
 
-            Container(width: 1, color: AppColors.border),
+            Container(width: 1, color: AppColors.borderOf(context)),
 
             // Middle: Active live message thread
             Expanded(
@@ -104,7 +104,7 @@ class _InboxScreenState extends State<InboxScreen> {
 
             // Right: Contact info & CRM details
             if (showInfo && conversation != null) ...[
-              Container(width: 1, color: AppColors.border),
+              Container(width: 1, color: AppColors.borderOf(context)),
               SizedBox(
                 width: 290,
                 child: _ContactDetailsSidebar(
@@ -135,9 +135,9 @@ class _InboxScreenState extends State<InboxScreen> {
             children: [
               TextField(
                 onChanged: controller.updateSearch,
-                style: AppTextStyles.t(13.5),
-                cursorColor: AppColors.primary,
-                decoration: AppInputDecorations.dec(
+                style: AppTextStyles.of(context, 13.5),
+                cursorColor: AppColors.primaryOf(context),
+                decoration: AppInputDecorations.of(context, 
                   'Search conversations, contacts...',
                   icon: RemixIcons.search_line,
                 ),
@@ -191,9 +191,9 @@ class _InboxScreenState extends State<InboxScreen> {
                   ),
                   const Spacer(),
                   IconButton(
-                    icon: const Icon(RemixIcons.refresh_line, size: 16),
+                    icon: Icon(RemixIcons.refresh_line, size: 16),
                     tooltip: 'Refresh conversations',
-                    color: AppColors.textSecondary,
+                    color: AppColors.textSecondaryOf(context),
                     onPressed: () {
                       controller.loadConversations();
                       controller.loadStats();
@@ -205,7 +205,7 @@ class _InboxScreenState extends State<InboxScreen> {
           ),
         ),
 
-        Container(height: 1, color: AppColors.border),
+        Container(height: 1, color: AppColors.borderOf(context)),
 
         // Conversation items
         Expanded(
@@ -246,7 +246,7 @@ class _InboxScreenState extends State<InboxScreen> {
             const SizedBox(height: 12),
             Text(
               'No conversations found',
-              style: AppTextStyles.t(15, w: FontWeight.w700),
+              style: AppTextStyles.of(context, 15, w: FontWeight.w700),
             ),
             const SizedBox(height: 6),
             Text(
@@ -256,7 +256,7 @@ class _InboxScreenState extends State<InboxScreen> {
                   ? 'No unread messages right now.'
                   : 'New WhatsApp messages will automatically appear here.',
               textAlign: TextAlign.center,
-              style: AppTextStyles.t(12, c: AppColors.textMuted),
+              style: AppTextStyles.of(context, 12, c: AppColors.textMutedOf(context)),
             ),
             if (controller.searchQuery.isNotEmpty ||
                 controller.statusFilter != 'all') ...[
@@ -287,19 +287,19 @@ class _InboxScreenState extends State<InboxScreen> {
             const SizedBox(height: 12),
             Text(
               'Unable to load conversations',
-              style: AppTextStyles.t(16, w: FontWeight.w700),
+              style: AppTextStyles.of(context, 16, w: FontWeight.w700),
             ),
             const SizedBox(height: 8),
             Text(
               controller.errorMessage ?? 'Please check your connection.',
               textAlign: TextAlign.center,
-              style: AppTextStyles.t(12, c: AppColors.textMuted),
+              style: AppTextStyles.of(context, 12, c: AppColors.textMutedOf(context)),
             ),
             const SizedBox(height: 16),
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: AppColors.onPrimary,
+                backgroundColor: AppColors.primaryOf(context),
+                foregroundColor: AppColors.onPrimaryOf(context),
               ),
               onPressed: () {
                 controller.loadConversations();
@@ -323,20 +323,20 @@ class _InboxScreenState extends State<InboxScreen> {
           children: [
             Container(
               padding: const EdgeInsets.all(18),
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceVariant,
+              decoration: BoxDecoration(
+                color: AppColors.cardMutedOf(context),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 RemixIcons.chat_smile_2_line,
                 size: 42,
-                color: AppColors.primary,
+                color: AppColors.primaryOf(context),
               ),
             ),
             const SizedBox(height: 16),
             Text(
               emptyList ? 'No Conversations Yet' : 'Select a conversation',
-              style: AppTextStyles.t(17, w: FontWeight.w700),
+              style: AppTextStyles.of(context, 17, w: FontWeight.w700),
             ),
             const SizedBox(height: 8),
             Text(
@@ -344,7 +344,7 @@ class _InboxScreenState extends State<InboxScreen> {
                   ? 'When users message your connected WhatsApp number, live chats will appear here.'
                   : 'Choose a conversation from the left to read and reply in real time.',
               textAlign: TextAlign.center,
-              style: AppTextStyles.t(13, c: AppColors.textMuted),
+              style: AppTextStyles.of(context, 13, c: AppColors.textMutedOf(context)),
             ),
           ],
         ),
@@ -373,7 +373,7 @@ class _ChannelFilterPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final activeColor = color ?? AppColors.primary;
+    final activeColor = color ?? AppColors.primaryOf(context);
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(6),
@@ -385,7 +385,7 @@ class _ChannelFilterPill extends StatelessWidget {
               : Colors.transparent,
           borderRadius: BorderRadius.circular(6),
           border: Border.all(
-            color: active ? activeColor : AppColors.border,
+            color: active ? activeColor : AppColors.borderOf(context),
             width: active ? 1.2 : 0.8,
           ),
         ),
@@ -396,16 +396,16 @@ class _ChannelFilterPill extends StatelessWidget {
               Icon(
                 icon,
                 size: 12,
-                color: active ? activeColor : AppColors.textMuted,
+                color: active ? activeColor : AppColors.textMutedOf(context),
               ),
               const SizedBox(width: 4),
             ],
             Text(
               label,
-              style: AppTextStyles.t(
+              style: AppTextStyles.of(context, 
                 11.5,
                 w: active ? FontWeight.w600 : FontWeight.w500,
-                c: active ? activeColor : AppColors.textSecondary,
+                c: active ? activeColor : AppColors.textSecondaryOf(context),
               ),
             ),
           ],
@@ -440,11 +440,11 @@ class _FilterTab extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
           color: active
-              ? AppColors.primary.withValues(alpha: 0.15)
+              ? AppColors.primaryOf(context).withValues(alpha: 0.15)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(6),
           border: Border.all(
-            color: active ? AppColors.primary : AppColors.border,
+            color: active ? AppColors.primaryOf(context) : AppColors.borderOf(context),
           ),
         ),
         child: Row(
@@ -452,10 +452,10 @@ class _FilterTab extends StatelessWidget {
           children: [
             Text(
               label,
-              style: AppTextStyles.t(
+              style: AppTextStyles.of(context, 
                 12,
                 w: active ? FontWeight.w600 : FontWeight.w500,
-                c: active ? AppColors.primary : AppColors.textSecondary,
+                c: active ? AppColors.primaryOf(context) : AppColors.textSecondaryOf(context),
               ),
             ),
             if (count != null && count! > 0) ...[
@@ -463,15 +463,15 @@ class _FilterTab extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                 decoration: BoxDecoration(
-                  color: AppColors.primary,
+                  color: AppColors.primaryOf(context),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
                   '$count',
-                  style: AppTextStyles.t(
+                  style: AppTextStyles.of(context, 
                     10,
                     w: FontWeight.w800,
-                    c: AppColors.onPrimary,
+                    c: AppColors.onPrimaryOf(context),
                   ),
                 ),
               ),
@@ -510,13 +510,13 @@ class _ConversationTile extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: active ? AppColors.primary.withValues(alpha: 0.08) : null,
+          color: active ? AppColors.primaryOf(context).withValues(alpha: 0.08) : null,
           border: Border(
             left: BorderSide(
-              color: active ? AppColors.primary : Colors.transparent,
+              color: active ? AppColors.primaryOf(context) : Colors.transparent,
               width: 3,
             ),
-            bottom: const BorderSide(color: AppColors.border, width: 0.5),
+            bottom: BorderSide(color: AppColors.borderOf(context), width: 0.5),
           ),
         ),
         child: Row(
@@ -537,9 +537,9 @@ class _ConversationTile extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(2.5),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: AppColors.cardOf(context),
                       shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: AppColors.borderOf(context)),
                     ),
                     child: const Icon(
                       RemixIcons.whatsapp_fill,
@@ -561,10 +561,10 @@ class _ConversationTile extends StatelessWidget {
                   Row(
                     children: [
                       if (conversation.isPinned) ...[
-                        const Icon(
+                        Icon(
                           RemixIcons.pushpin_fill,
                           size: 11,
-                          color: AppColors.primary,
+                          color: AppColors.primaryOf(context),
                         ),
                         const SizedBox(width: 4),
                       ],
@@ -573,21 +573,21 @@ class _ConversationTile extends StatelessWidget {
                           conversation.contactName,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.t(
+                          style: AppTextStyles.of(context, 
                             13.5,
                             w: showUnread ? FontWeight.w700 : FontWeight.w600,
-                            c: AppColors.textPrimary,
+                            c: AppColors.textOf(context),
                           ),
                         ),
                       ),
                       if (conversation.lastMessageAt != null)
                         Text(
                           _formatTime(conversation.lastMessageAt!),
-                          style: AppTextStyles.t(
+                          style: AppTextStyles.of(context, 
                             11,
                             c: showUnread
-                                ? AppColors.primary
-                                : AppColors.textMuted,
+                                ? AppColors.primaryOf(context)
+                                : AppColors.textMutedOf(context),
                           ),
                         ),
                     ],
@@ -600,11 +600,11 @@ class _ConversationTile extends StatelessWidget {
                           conversation.preview,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.t(
+                          style: AppTextStyles.of(context, 
                             12,
                             c: showUnread
-                                ? AppColors.textPrimary
-                                : AppColors.textSecondary,
+                                ? AppColors.textOf(context)
+                                : AppColors.textSecondaryOf(context),
                             w: showUnread ? FontWeight.w600 : FontWeight.normal,
                           ),
                         ),
@@ -617,15 +617,15 @@ class _ConversationTile extends StatelessWidget {
                             vertical: 1.5,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.primary,
+                            color: AppColors.primaryOf(context),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
                             '${conversation.unreadCount}',
-                            style: AppTextStyles.t(
+                            style: AppTextStyles.of(context, 
                               10,
                               w: FontWeight.w800,
-                              c: AppColors.onPrimary,
+                              c: AppColors.onPrimaryOf(context),
                             ),
                           ),
                         ),
@@ -780,7 +780,7 @@ class _MessagePanelState extends State<_MessagePanel> {
                             conversation.contactName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.t(14.5, w: FontWeight.w700),
+                            style: AppTextStyles.of(context, 14.5, w: FontWeight.w700),
                           ),
                         ),
                         if (conversation.username != null &&
@@ -806,11 +806,11 @@ class _MessagePanelState extends State<_MessagePanel> {
                               children: [
                                 Text(
                                   conversation.handle,
-                                  style: AppTextStyles.t(
+                                  style: AppTextStyles.of(context, 
                                     12,
                                     c: conversation.isWhatsApp
                                         ? AppColors.waColor
-                                        : AppColors.primary,
+                                        : AppColors.primaryOf(context),
                                   ),
                                 ),
                                 const SizedBox(width: 3),
@@ -819,7 +819,7 @@ class _MessagePanelState extends State<_MessagePanel> {
                                   size: 11,
                                   color: conversation.isWhatsApp
                                       ? AppColors.waColor
-                                      : AppColors.primary,
+                                      : AppColors.primaryOf(context),
                                 ),
                               ],
                             ),
@@ -840,7 +840,7 @@ class _MessagePanelState extends State<_MessagePanel> {
                           conversation.channelUsername != null
                               ? 'Via ${conversation.channelUsername}'
                               : 'WhatsApp Linked Device',
-                          style: AppTextStyles.t(11.5, c: AppColors.textMuted),
+                          style: AppTextStyles.of(context, 11.5, c: AppColors.textMutedOf(context)),
                         ),
                       ],
                     ),
@@ -866,8 +866,8 @@ class _MessagePanelState extends State<_MessagePanel> {
                       : RemixIcons.pushpin_line,
                   size: 18,
                   color: conversation.isPinned
-                      ? AppColors.primary
-                      : AppColors.textMuted,
+                      ? AppColors.primaryOf(context)
+                      : AppColors.textMutedOf(context),
                 ),
                 tooltip: conversation.isPinned ? 'Unpin' : 'Pin conversation',
                 onPressed: () => widget.controller.togglePin(conversation.id),
@@ -880,7 +880,7 @@ class _MessagePanelState extends State<_MessagePanel> {
                       ? RemixIcons.inbox_unarchive_line
                       : RemixIcons.inbox_archive_line,
                   size: 18,
-                  color: AppColors.textMuted,
+                  color: AppColors.textMutedOf(context),
                 ),
                 tooltip: conversation.isArchived ? 'Unarchive' : 'Archive',
                 onPressed: () =>
@@ -889,10 +889,10 @@ class _MessagePanelState extends State<_MessagePanel> {
 
               // Refresh thread button
               IconButton(
-                icon: const Icon(
+                icon: Icon(
                   RemixIcons.refresh_line,
                   size: 18,
-                  color: AppColors.textMuted,
+                  color: AppColors.textMutedOf(context),
                 ),
                 tooltip: 'Refresh messages',
                 onPressed: () =>
@@ -902,33 +902,33 @@ class _MessagePanelState extends State<_MessagePanel> {
           ),
         ),
 
-        Container(height: 1, color: AppColors.border),
+        Container(height: 1, color: AppColors.borderOf(context)),
 
         // Message bubbles list
         Expanded(
           child: widget.controller.isLoadingMessages && messages.isEmpty
-              ? const Center(
-                  child: CircularProgressIndicator(color: AppColors.primary),
+              ? Center(
+                  child: CircularProgressIndicator(color: AppColors.primaryOf(context)),
                 )
               : messages.isEmpty
               ? Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
+                      Icon(
                         RemixIcons.chat_voice_line,
                         size: 36,
-                        color: AppColors.textMuted,
+                        color: AppColors.textMutedOf(context),
                       ),
                       const SizedBox(height: 10),
                       Text(
                         'No messages yet',
-                        style: AppTextStyles.t(14, w: FontWeight.w600),
+                        style: AppTextStyles.of(context, 14, w: FontWeight.w600),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         'Send a WhatsApp message below to start the conversation.',
-                        style: AppTextStyles.t(12, c: AppColors.textMuted),
+                        style: AppTextStyles.of(context, 12, c: AppColors.textMutedOf(context)),
                       ),
                     ],
                   ),
@@ -963,21 +963,21 @@ class _MessagePanelState extends State<_MessagePanel> {
         if (widget.controller.isUploading)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            color: AppColors.surfaceVariant,
+            color: AppColors.cardMutedOf(context),
             child: Row(
               children: [
-                const SizedBox(
+                SizedBox(
                   width: 14,
                   height: 14,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: AppColors.primary,
+                    color: AppColors.primaryOf(context),
                   ),
                 ),
                 const SizedBox(width: 10),
                 Text(
                   'Uploading media attachment...',
-                  style: AppTextStyles.t(12, c: AppColors.textSecondary),
+                  style: AppTextStyles.of(context, 12, c: AppColors.textSecondaryOf(context)),
                 ),
               ],
             ),
@@ -991,23 +991,23 @@ class _MessagePanelState extends State<_MessagePanel> {
             children: [
               // Media attachment button
               PopupMenuButton<String>(
-                icon: const Icon(
+                icon: Icon(
                   RemixIcons.attachment_2,
                   size: 20,
-                  color: AppColors.textSecondary,
+                  color: AppColors.textSecondaryOf(context),
                 ),
                 tooltip: 'Attach media',
-                color: AppColors.surface,
+                color: AppColors.cardOf(context),
                 onSelected: (val) => _pickAndUploadMedia(type: val),
                 itemBuilder: (context) => [
-                  const PopupMenuItem(
+                  PopupMenuItem(
                     value: 'image',
                     child: Row(
                       children: [
                         Icon(
                           RemixIcons.image_line,
                           size: 18,
-                          color: AppColors.primary,
+                          color: AppColors.primaryOf(context),
                         ),
                         SizedBox(width: 10),
                         Text('Send Photo / Image'),
@@ -1042,14 +1042,14 @@ class _MessagePanelState extends State<_MessagePanel> {
                       ],
                     ),
                   ),
-                  const PopupMenuItem(
+                  PopupMenuItem(
                     value: 'file',
                     child: Row(
                       children: [
                         Icon(
                           RemixIcons.file_text_line,
                           size: 18,
-                          color: AppColors.accent,
+                          color: AppColors.primaryOf(context),
                         ),
                         SizedBox(width: 10),
                         Text('Send Document / File'),
@@ -1068,11 +1068,11 @@ class _MessagePanelState extends State<_MessagePanel> {
                   onChanged: _onTextChanged,
                   maxLines: 4,
                   minLines: 1,
-                  style: AppTextStyles.t(13.5),
-                  cursorColor: AppColors.primary,
+                  style: AppTextStyles.of(context, 13.5),
+                  cursorColor: AppColors.primaryOf(context),
                   onSubmitted: (_) => _sendMessage(),
                   decoration:
-                      AppInputDecorations.dec(
+                      AppInputDecorations.of(context, 
                         'Type a WhatsApp reply... (Enter to send)',
                       ).copyWith(
                         contentPadding: const EdgeInsets.symmetric(
@@ -1088,8 +1088,8 @@ class _MessagePanelState extends State<_MessagePanel> {
               // Send button
               IconButton(
                 style: IconButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: AppColors.onPrimary,
+                  backgroundColor: AppColors.primaryOf(context),
+                  foregroundColor: AppColors.onPrimaryOf(context),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -1097,12 +1097,12 @@ class _MessagePanelState extends State<_MessagePanel> {
                 ),
                 onPressed: widget.controller.isSending ? null : _sendMessage,
                 icon: widget.controller.isSending
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 18,
                         height: 18,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: AppColors.onPrimary,
+                          color: AppColors.onPrimaryOf(context),
                         ),
                       )
                     : const Icon(RemixIcons.send_plane_2_fill, size: 18),
@@ -1128,16 +1128,16 @@ class _ReplyingToBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: const BoxDecoration(
-        color: AppColors.surfaceVariant,
+      decoration: BoxDecoration(
+        color: AppColors.cardMutedOf(context),
         border: Border(
-          top: BorderSide(color: AppColors.border),
-          left: BorderSide(color: AppColors.primary, width: 3),
+          top: BorderSide(color: AppColors.borderOf(context)),
+          left: BorderSide(color: AppColors.primaryOf(context), width: 3),
         ),
       ),
       child: Row(
         children: [
-          const Icon(RemixIcons.reply_line, size: 16, color: AppColors.primary),
+          Icon(RemixIcons.reply_line, size: 16, color: AppColors.primaryOf(context)),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -1145,24 +1145,24 @@ class _ReplyingToBanner extends StatelessWidget {
               children: [
                 Text(
                   'Replying to ${message.isInbound ? "Customer" : "You"}',
-                  style: AppTextStyles.t(
+                  style: AppTextStyles.of(context, 
                     11.5,
                     w: FontWeight.w600,
-                    c: AppColors.primary,
+                    c: AppColors.primaryOf(context),
                   ),
                 ),
                 Text(
                   message.displayText,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.t(12, c: AppColors.textSecondary),
+                  style: AppTextStyles.of(context, 12, c: AppColors.textSecondaryOf(context)),
                 ),
               ],
             ),
           ),
           IconButton(
-            icon: const Icon(RemixIcons.close_line, size: 16),
-            color: AppColors.textMuted,
+            icon: Icon(RemixIcons.close_line, size: 16),
+            color: AppColors.textMutedOf(context),
             onPressed: onCancel,
           ),
         ],
@@ -1200,8 +1200,8 @@ class _MessageBubble extends StatelessWidget {
         children: [
           if (mine)
             IconButton(
-              icon: const Icon(RemixIcons.reply_line, size: 14),
-              color: AppColors.textMuted.withValues(alpha: 0.5),
+              icon: Icon(RemixIcons.reply_line, size: 14),
+              color: AppColors.textMutedOf(context).withValues(alpha: 0.5),
               tooltip: 'Quote reply',
               onPressed: onReply,
             ),
@@ -1213,10 +1213,10 @@ class _MessageBubble extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: mine && !bot ? AppColors.darkGradient : null,
                 color: bot
-                    ? AppColors.paletteCyberNavy
+                    ? AppColors.cardMutedOf(context)
                     : mine
                     ? null
-                    : AppColors.surfaceVariant,
+                    : AppColors.cardMutedOf(context),
                 borderRadius: BorderRadius.only(
                   topLeft: const Radius.circular(16),
                   topRight: const Radius.circular(16),
@@ -1225,7 +1225,7 @@ class _MessageBubble extends StatelessWidget {
                 ),
                 border: bot
                     ? Border.all(
-                        color: AppColors.primary.withValues(alpha: 0.3),
+                        color: AppColors.primaryOf(context).withValues(alpha: 0.3),
                       )
                     : null,
               ),
@@ -1239,18 +1239,18 @@ class _MessageBubble extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             RemixIcons.robot_2_line,
                             size: 13,
-                            color: AppColors.accent,
+                            color: AppColors.primaryOf(context),
                           ),
                           const SizedBox(width: 4),
                           Text(
                             'Automation Bot',
-                            style: AppTextStyles.t(
+                            style: AppTextStyles.of(context, 
                               11,
                               w: FontWeight.w700,
-                              c: AppColors.accent,
+                              c: AppColors.primaryOf(context),
                             ),
                           ),
                         ],
@@ -1263,15 +1263,21 @@ class _MessageBubble extends StatelessWidget {
                       margin: const EdgeInsets.only(bottom: 6),
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.2),
+                        color: mine && !bot
+                            ? Colors.black.withValues(alpha: 0.2)
+                            : AppColors.cardOf(context).withValues(alpha: 0.65),
                         borderRadius: BorderRadius.circular(6),
-                        border: const Border(
-                          left: BorderSide(color: AppColors.primary, width: 2),
+                        border: Border(
+                          left: BorderSide(color: AppColors.primaryOf(context), width: 2),
                         ),
                       ),
                       child: Text(
                         'Quoted message',
-                        style: AppTextStyles.t(11, c: Colors.white70),
+                        style: AppTextStyles.of(
+                          context,
+                          11,
+                          c: mine && !bot ? Colors.white70 : AppColors.textSecondaryOf(context),
+                        ),
                       ),
                     ),
 
@@ -1283,9 +1289,9 @@ class _MessageBubble extends StatelessWidget {
                   if (message.text != null && message.text!.isNotEmpty)
                     SelectableText(
                       message.text!,
-                      style: AppTextStyles.t(
+                      style: AppTextStyles.of(context, 
                         13.5,
-                        c: mine && !bot ? Colors.white : AppColors.textPrimary,
+                        c: mine && !bot ? Colors.white : AppColors.textOf(context),
                         h: 1.4,
                       ),
                     ),
@@ -1305,11 +1311,11 @@ class _MessageBubble extends StatelessWidget {
                     children: [
                       Text(
                         _formatTime(message.sentAt),
-                        style: AppTextStyles.t(
+                        style: AppTextStyles.of(context, 
                           10.5,
                           c: mine && !bot
                               ? Colors.white.withValues(alpha: 0.75)
-                              : AppColors.textMuted,
+                              : AppColors.textMutedOf(context),
                         ),
                       ),
                       if (mine) ...[
@@ -1320,7 +1326,7 @@ class _MessageBubble extends StatelessWidget {
                               : RemixIcons.check_line,
                           size: 13,
                           color: message.isRead
-                              ? AppColors.onPrimary
+                              ? AppColors.onPrimaryOf(context)
                               : Colors.white70,
                         ),
                       ],
@@ -1333,8 +1339,8 @@ class _MessageBubble extends StatelessWidget {
 
           if (!mine)
             IconButton(
-              icon: const Icon(RemixIcons.reply_line, size: 14),
-              color: AppColors.textMuted.withValues(alpha: 0.5),
+              icon: Icon(RemixIcons.reply_line, size: 14),
+              color: AppColors.textMutedOf(context).withValues(alpha: 0.5),
               tooltip: 'Quote reply',
               onPressed: onReply,
             ),
@@ -1382,15 +1388,16 @@ class _MediaRenderer extends StatelessWidget {
                   return Container(
                     height: 180,
                     color: Colors.black26,
-                    child: const Center(
+                    child: Center(
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: AppColors.primary,
+                        color: AppColors.primaryOf(context),
                       ),
                     ),
                   );
                 },
-                errorBuilder: (context, error, stackTrace) => _mediaFallback(
+                errorBuilder: (errorContext, error, stackTrace) => _mediaFallback(
+                  errorContext,
                   RemixIcons.image_line,
                   'Photo attachment',
                   url,
@@ -1435,14 +1442,14 @@ class _MediaRenderer extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.all(10),
-              decoration: const BoxDecoration(
-                color: AppColors.primary,
+              decoration: BoxDecoration(
+                color: AppColors.primaryOf(context),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 RemixIcons.play_fill,
                 size: 18,
-                color: AppColors.onPrimary,
+                color: AppColors.onPrimaryOf(context),
               ),
             ),
             const SizedBox(width: 12),
@@ -1452,18 +1459,18 @@ class _MediaRenderer extends StatelessWidget {
                 children: [
                   Text(
                     'Video Attachment',
-                    style: AppTextStyles.t(13, w: FontWeight.w600),
+                    style: AppTextStyles.of(context, 13, w: FontWeight.w600),
                   ),
                   Text(
                     'Click to play in player',
-                    style: AppTextStyles.t(11, c: AppColors.textMuted),
+                    style: AppTextStyles.of(context, 11, c: AppColors.textMutedOf(context)),
                   ),
                 ],
               ),
             ),
             IconButton(
-              icon: const Icon(RemixIcons.external_link_line, size: 16),
-              color: AppColors.primary,
+              icon: Icon(RemixIcons.external_link_line, size: 16),
+              color: AppColors.primaryOf(context),
               onPressed: () => openBrowserUrl(url),
             ),
           ],
@@ -1477,10 +1484,15 @@ class _MediaRenderer extends StatelessWidget {
     }
 
     // Fallback file attachment
-    return _mediaFallback(RemixIcons.file_line, 'Attachment', url);
+    return _mediaFallback(context, RemixIcons.file_line, 'Attachment', url);
   }
 
-  Widget _mediaFallback(IconData icon, String title, String url) {
+  Widget _mediaFallback(
+    BuildContext context,
+    IconData icon,
+    String title,
+    String url,
+  ) {
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.all(10),
@@ -1491,17 +1503,17 @@ class _MediaRenderer extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 18, color: AppColors.primary),
+          Icon(icon, size: 18, color: AppColors.primaryOf(context)),
           const SizedBox(width: 8),
           Flexible(
             child: Text(
               title,
-              style: AppTextStyles.t(12.5, w: FontWeight.w600),
+              style: AppTextStyles.of(context, 12.5, w: FontWeight.w600),
             ),
           ),
           IconButton(
-            icon: const Icon(RemixIcons.download_line, size: 16),
-            color: AppColors.primary,
+            icon: Icon(RemixIcons.download_line, size: 16),
+            color: AppColors.primaryOf(context),
             onPressed: () => openBrowserUrl(url),
           ),
         ],
@@ -1537,8 +1549,8 @@ class _AudioMessagePlayer extends StatelessWidget {
         children: [
           IconButton(
             style: IconButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              foregroundColor: AppColors.onPrimary,
+              backgroundColor: AppColors.primaryOf(context),
+              foregroundColor: AppColors.onPrimaryOf(context),
               padding: const EdgeInsets.all(8),
             ),
             icon: Icon(
@@ -1548,17 +1560,17 @@ class _AudioMessagePlayer extends StatelessWidget {
             onPressed: () => controller.toggleAudioPlayback(url),
           ),
           const SizedBox(width: 10),
-          const Icon(
+          Icon(
             RemixIcons.voiceprint_line,
             size: 20,
-            color: AppColors.primary,
+            color: AppColors.primaryOf(context),
           ),
           const SizedBox(width: 8),
-          Text('Voice Note', style: AppTextStyles.t(12.5, w: FontWeight.w600)),
+          Text('Voice Note', style: AppTextStyles.of(context, 12.5, w: FontWeight.w600)),
           const SizedBox(width: 8),
           IconButton(
-            icon: const Icon(RemixIcons.external_link_line, size: 14),
-            color: AppColors.textMuted,
+            icon: Icon(RemixIcons.external_link_line, size: 14),
+            color: AppColors.textMutedOf(context),
             onPressed: () => openBrowserUrl(url),
           ),
         ],
@@ -1589,16 +1601,16 @@ class _QuickRepliesPills extends StatelessWidget {
           return Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.15),
+              color: AppColors.primaryOf(context).withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.primary),
+              border: Border.all(color: AppColors.primaryOf(context)),
             ),
             child: Text(
               title,
-              style: AppTextStyles.t(
+              style: AppTextStyles.of(context, 
                 11.5,
                 w: FontWeight.w600,
-                c: AppColors.primary,
+                c: AppColors.primaryOf(context),
               ),
             ),
           );
@@ -1672,10 +1684,10 @@ class _ContactDetailsSidebarState extends State<_ContactDetailsSidebar> {
     showDialog(
       context: context,
       builder: (dialogCtx) => AlertDialog(
-        backgroundColor: AppColors.dialog,
+        backgroundColor: AppColors.cardOf(context),
         title: Text(
           'Add CRM Tag',
-          style: AppTextStyles.t(16, w: FontWeight.w700),
+          style: AppTextStyles.of(context, 16, w: FontWeight.w700),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1684,15 +1696,15 @@ class _ContactDetailsSidebarState extends State<_ContactDetailsSidebar> {
             TextField(
               controller: _tagInputController,
               autofocus: true,
-              style: AppTextStyles.t(14),
-              decoration: AppInputDecorations.dec(
+              style: AppTextStyles.of(context, 14),
+              decoration: AppInputDecorations.of(context, 
                 'Tag name (e.g. VIP, Lead, Sale)',
               ),
             ),
             const SizedBox(height: 12),
             Text(
               'Quick suggestions:',
-              style: AppTextStyles.t(12, c: AppColors.textMuted),
+              style: AppTextStyles.of(context, 12, c: AppColors.textMutedOf(context)),
             ),
             const SizedBox(height: 6),
             Wrap(
@@ -1700,8 +1712,8 @@ class _ContactDetailsSidebarState extends State<_ContactDetailsSidebar> {
               children: ['VIP', 'Lead', 'Customer', 'Follow-up', 'Closed']
                   .map(
                     (tag) => ActionChip(
-                      label: Text(tag, style: AppTextStyles.t(11)),
-                      backgroundColor: AppColors.surfaceVariant,
+                      label: Text(tag, style: AppTextStyles.of(context, 11)),
+                      backgroundColor: AppColors.cardMutedOf(context),
                       onPressed: () {
                         widget.controller.addTag(widget.conversation.id, tag);
                         Navigator.of(dialogCtx).pop();
@@ -1719,8 +1731,8 @@ class _ContactDetailsSidebarState extends State<_ContactDetailsSidebar> {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              foregroundColor: AppColors.onPrimary,
+              backgroundColor: AppColors.primaryOf(context),
+              foregroundColor: AppColors.onPrimaryOf(context),
             ),
             onPressed: () {
               final newTag = _tagInputController.text.trim();
@@ -1760,14 +1772,14 @@ class _ContactDetailsSidebarState extends State<_ContactDetailsSidebar> {
             child: Text(
               conv.contactName,
               textAlign: TextAlign.center,
-              style: AppTextStyles.t(15.5, w: FontWeight.w700),
+              style: AppTextStyles.of(context, 15.5, w: FontWeight.w700),
             ),
           ),
           const SizedBox(height: 2),
           Center(
             child: Text(
               conv.handle,
-              style: AppTextStyles.t(12, c: AppColors.textMuted),
+              style: AppTextStyles.of(context, 12, c: AppColors.textMutedOf(context)),
             ),
           ),
 
@@ -1801,7 +1813,7 @@ class _ContactDetailsSidebarState extends State<_ContactDetailsSidebar> {
             ),
 
           const SizedBox(height: 18),
-          Container(height: 1, color: AppColors.border),
+          Container(height: 1, color: AppColors.borderOf(context)),
           const SizedBox(height: 14),
 
           // Conversation Meta
@@ -1820,30 +1832,30 @@ class _ContactDetailsSidebarState extends State<_ContactDetailsSidebar> {
             ),
 
           const SizedBox(height: 18),
-          Container(height: 1, color: AppColors.border),
+          Container(height: 1, color: AppColors.borderOf(context)),
           const SizedBox(height: 14),
 
           // CRM Tags Header
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('CRM Tags', style: AppTextStyles.t(13, w: FontWeight.w700)),
+              Text('CRM Tags', style: AppTextStyles.of(context, 13, w: FontWeight.w700)),
               InkWell(
                 onTap: _showAddTagDialog,
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       RemixIcons.add_line,
                       size: 14,
-                      color: AppColors.primary,
+                      color: AppColors.primaryOf(context),
                     ),
                     const SizedBox(width: 4),
                     Text(
                       'Add',
-                      style: AppTextStyles.t(
+                      style: AppTextStyles.of(context, 
                         12,
                         w: FontWeight.w600,
-                        c: AppColors.primary,
+                        c: AppColors.primaryOf(context),
                       ),
                     ),
                   ],
@@ -1858,7 +1870,7 @@ class _ContactDetailsSidebarState extends State<_ContactDetailsSidebar> {
           if (conv.tags.isEmpty)
             Text(
               'No tags assigned yet. Click +Add to categorize.',
-              style: AppTextStyles.t(11.5, c: AppColors.textMuted),
+              style: AppTextStyles.of(context, 11.5, c: AppColors.textMutedOf(context)),
             )
           else
             Wrap(
@@ -1866,33 +1878,33 @@ class _ContactDetailsSidebarState extends State<_ContactDetailsSidebar> {
               runSpacing: 6,
               children: conv.tags.map((tag) {
                 return Chip(
-                  label: Text(tag, style: AppTextStyles.t(11.5)),
-                  backgroundColor: AppColors.surfaceVariant,
-                  deleteIcon: const Icon(RemixIcons.close_line, size: 12),
+                  label: Text(tag, style: AppTextStyles.of(context, 11.5)),
+                  backgroundColor: AppColors.cardMutedOf(context),
+                  deleteIcon: Icon(RemixIcons.close_line, size: 12),
                   onDeleted: () => widget.controller.removeTag(conv.id, tag),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
-                    side: const BorderSide(color: AppColors.border),
+                    side: BorderSide(color: AppColors.borderOf(context)),
                   ),
                 );
               }).toList(),
             ),
 
           const SizedBox(height: 18),
-          Container(height: 1, color: AppColors.border),
+          Container(height: 1, color: AppColors.borderOf(context)),
           const SizedBox(height: 14),
 
           // Internal Notes
           Text(
             'Internal Staff Notes',
-            style: AppTextStyles.t(13, w: FontWeight.w700),
+            style: AppTextStyles.of(context, 13, w: FontWeight.w700),
           ),
           const SizedBox(height: 6),
           TextField(
             controller: _notesController,
             maxLines: 4,
-            style: AppTextStyles.t(12.5),
-            decoration: AppInputDecorations.dec(
+            style: AppTextStyles.of(context, 12.5),
+            decoration: AppInputDecorations.of(context, 
               'Record customer background, preferences, follow-up dates...',
             ).copyWith(contentPadding: const EdgeInsets.all(10)),
           ),
@@ -1901,8 +1913,8 @@ class _ContactDetailsSidebarState extends State<_ContactDetailsSidebar> {
             alignment: Alignment.centerRight,
             child: ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: AppColors.onPrimary,
+                backgroundColor: AppColors.primaryOf(context),
+                foregroundColor: AppColors.onPrimaryOf(context),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,
                   vertical: 8,
@@ -1910,12 +1922,12 @@ class _ContactDetailsSidebarState extends State<_ContactDetailsSidebar> {
               ),
               onPressed: widget.controller.isSavingNotes ? null : _saveNotes,
               icon: widget.controller.isSavingNotes
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 12,
                       height: 12,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: AppColors.onPrimary,
+                        color: AppColors.onPrimaryOf(context),
                       ),
                     )
                   : const Icon(RemixIcons.save_line, size: 14),
@@ -1933,12 +1945,12 @@ class _ContactDetailsSidebarState extends State<_ContactDetailsSidebar> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: AppTextStyles.t(12, c: AppColors.textMuted)),
+          Text(label, style: AppTextStyles.of(context, 12, c: AppColors.textMutedOf(context))),
           Flexible(
             child: Text(
               value,
               textAlign: TextAlign.right,
-              style: AppTextStyles.t(12, w: FontWeight.w600),
+              style: AppTextStyles.of(context, 12, w: FontWeight.w600),
             ),
           ),
         ],
@@ -1973,21 +1985,21 @@ class _ContactAvatar extends StatelessWidget {
           width: size,
           height: size,
           fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) =>
-              _buildFallbackSilhouette(),
+          errorBuilder: (errorContext, error, stackTrace) =>
+              _buildFallbackSilhouette(errorContext),
         ),
       );
     }
-    return _buildFallbackSilhouette();
+    return _buildFallbackSilhouette(context);
   }
 
-  Widget _buildFallbackSilhouette() {
+  Widget _buildFallbackSilhouette(BuildContext context) {
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: const Color(0xFF162032),
+        color: AppColors.cardOf(context),
         border: Border.all(
           color: isWhatsApp
               ? const Color(0xFF25D366).withValues(alpha: 0.35)

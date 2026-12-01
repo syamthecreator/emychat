@@ -26,12 +26,12 @@ class LogoutConfirmDialog extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: AppColors.cardOf(context),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppColors.border, width: 1.2),
+            border: Border.all(color: AppColors.borderOf(context), width: 1.2),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.6),
+                color: AppColors.shadowOf(context, darkAlpha: 0.6, lightAlpha: 0.14),
                 blurRadius: 32,
                 offset: const Offset(0, 12),
               ),
@@ -64,10 +64,10 @@ class LogoutConfirmDialog extends StatelessWidget {
                   ),
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(false),
-                    icon: const Icon(
+                    icon: Icon(
                       RemixIcons.close_line,
                       size: 20,
-                      color: AppColors.textMuted,
+                      color: AppColors.textMutedOf(context),
                     ),
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
@@ -81,10 +81,11 @@ class LogoutConfirmDialog extends StatelessWidget {
               // Title
               Text(
                 'Log out of EmyChat?',
-                style: AppTextStyles.t(
+                style: AppTextStyles.of(
+                  context,
                   18,
                   w: FontWeight.w700,
-                  c: AppColors.textPrimary,
+                  c: AppColors.textOf(context),
                 ),
               ),
 
@@ -93,10 +94,11 @@ class LogoutConfirmDialog extends StatelessWidget {
               // Subtitle
               Text(
                 'Are you sure you want to log out? Your WhatsApp background automations will continue operating normally.',
-                style: AppTextStyles.t(
+                style: AppTextStyles.of(
+                  context,
                   13.5,
                   w: FontWeight.w400,
-                  c: AppColors.textSecondary,
+                  c: AppColors.textSecondaryOf(context),
                   h: 1.5,
                 ),
               ),

@@ -145,7 +145,7 @@ class _AppShellState extends State<AppShell> {
             drawer: isMobile
                 ? Drawer(
                     backgroundColor:
-                        Theme.of(context).cardTheme.color ?? AppColors.navBar,
+                        AppColors.sidebarOf(context),
                     child: SafeArea(
                       child: AppSidebar(
                         collapsed: false,
@@ -245,10 +245,11 @@ class _NotificationPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const items = [
+    final primary = AppColors.primaryOf(context);
+    final items = [
       (
         RemixIcons.checkbox_circle_line,
-        AppColors.mint,
+        AppColors.success,
         'WhatsApp Session Active',
         'Inbound webhooks receiving events at 99.4% SLA',
         '2m',
@@ -262,7 +263,7 @@ class _NotificationPanel extends StatelessWidget {
       ),
       (
         RemixIcons.chat_3_line,
-        AppColors.accentPrimary,
+        primary,
         '3 unread conversations',
         'Awaiting human agent reply in unified inbox',
         '3h',
@@ -284,12 +285,12 @@ class _NotificationPanel extends StatelessWidget {
         width: 340,
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: AppColors.cardOf(context),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: AppColors.borderOf(context)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.4),
+              color: AppColors.shadowOf(context, darkAlpha: 0.4, lightAlpha: 0.12),
               blurRadius: 24,
               offset: const Offset(0, 12),
             ),
@@ -298,15 +299,15 @@ class _NotificationPanel extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(10, 8, 10, 8),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
               child: Row(
                 children: [
                   Expanded(
                     child: Text(
                       'Notifications',
                       style: TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColors.textOf(context),
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),
@@ -315,7 +316,7 @@ class _NotificationPanel extends StatelessWidget {
                   Text(
                     'Mark all read',
                     style: TextStyle(
-                      color: AppColors.accentPrimary,
+                      color: primary,
                       fontSize: 11.5,
                       fontWeight: FontWeight.w600,
                     ),
@@ -323,7 +324,7 @@ class _NotificationPanel extends StatelessWidget {
                 ],
               ),
             ),
-            const Divider(color: AppColors.borderSubtle, height: 1),
+            Divider(color: AppColors.borderSubtleOf(context), height: 1),
             const SizedBox(height: 4),
             for (final (icon, color, title, body, time) in items)
               Padding(
@@ -350,16 +351,16 @@ class _NotificationPanel extends StatelessWidget {
                             children: [
                               Text(
                                 title,
-                                style: const TextStyle(
-                                  color: AppColors.textPrimary,
+                                style: TextStyle(
+                                  color: AppColors.textOf(context),
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                               Text(
                                 time,
-                                style: const TextStyle(
-                                  color: AppColors.textMuted,
+                                style: TextStyle(
+                                  color: AppColors.textMutedOf(context),
                                   fontSize: 10.5,
                                 ),
                               ),
@@ -368,8 +369,8 @@ class _NotificationPanel extends StatelessWidget {
                           const SizedBox(height: 2),
                           Text(
                             body,
-                            style: const TextStyle(
-                              color: AppColors.textSecondary,
+                            style: TextStyle(
+                              color: AppColors.textSecondaryOf(context),
                               fontSize: 11.5,
                             ),
                           ),

@@ -33,13 +33,13 @@ class BillingScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Column(
+                    Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           'Billing & Subscription',
                           style: TextStyle(
-                            color: AppColors.textPrimary,
+                            color: AppColors.textOf(context),
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
                             letterSpacing: -0.4,
@@ -49,7 +49,7 @@ class BillingScreen extends StatelessWidget {
                         Text(
                           'Manage your subscription tier, billing period, and platform resource limits.',
                           style: TextStyle(
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                             fontSize: 13,
                           ),
                         ),
@@ -75,9 +75,9 @@ class BillingScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
+                    color: AppColors.cardOf(context),
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: AppColors.borderOf(context)),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -90,8 +90,8 @@ class BillingScreen extends StatelessWidget {
                               children: [
                                 Text(
                                   planName,
-                                  style: const TextStyle(
-                                    color: AppColors.textPrimary,
+                                  style: TextStyle(
+                                    color: AppColors.textOf(context),
                                     fontSize: 18,
                                     fontWeight: FontWeight.w700,
                                   ),
@@ -105,10 +105,10 @@ class BillingScreen extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 4),
-                            const Text(
+                            Text(
                               'Renews automatically on Dec 15, 2026 via card on file.',
                               style: TextStyle(
-                                color: AppColors.textSecondary,
+                                color: AppColors.textSecondaryOf(context),
                                 fontSize: 12.5,
                               ),
                             ),
@@ -120,17 +120,17 @@ class BillingScreen extends StatelessWidget {
                         children: [
                           Text(
                             '$planPrice / month',
-                            style: const TextStyle(
-                              color: AppColors.textPrimary,
+                            style: TextStyle(
+                              color: AppColors.textOf(context),
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
                               letterSpacing: -0.5,
                             ),
                           ),
-                          const Text(
+                          Text(
                             'Billed monthly, cancel anytime',
                             style: TextStyle(
-                              color: AppColors.textMuted,
+                              color: AppColors.textMutedOf(context),
                               fontSize: 11,
                             ),
                           ),
@@ -142,10 +142,10 @@ class BillingScreen extends StatelessWidget {
                 const SizedBox(height: 20),
 
                 // Resource Usage Meters
-                const Text(
+                Text(
                   'Resource Entitlements & Usage',
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColors.textOf(context),
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
@@ -217,10 +217,10 @@ class BillingScreen extends StatelessWidget {
                 const SizedBox(height: 24),
 
                 // Invoices Table
-                const Text(
+                Text(
                   'Recent Invoices',
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColors.textOf(context),
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
@@ -229,9 +229,9 @@ class BillingScreen extends StatelessWidget {
 
                 Container(
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
+                    color: AppColors.cardOf(context),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: AppColors.borderOf(context)),
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12),
@@ -242,15 +242,15 @@ class BillingScreen extends StatelessWidget {
                             horizontal: 16,
                             vertical: 11,
                           ),
-                          color: AppColors.surfaceMuted,
-                          child: const Row(
+                          color: AppColors.cardMutedOf(context),
+                          child: Row(
                             children: [
                               Expanded(
                                 flex: 3,
                                 child: Text(
                                   'INVOICE ID',
                                   style: TextStyle(
-                                    color: AppColors.textMuted,
+                                    color: AppColors.textMutedOf(context),
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -261,7 +261,7 @@ class BillingScreen extends StatelessWidget {
                                 child: Text(
                                   'DATE',
                                   style: TextStyle(
-                                    color: AppColors.textMuted,
+                                    color: AppColors.textMutedOf(context),
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -272,7 +272,7 @@ class BillingScreen extends StatelessWidget {
                                 child: Text(
                                   'AMOUNT',
                                   style: TextStyle(
-                                    color: AppColors.textMuted,
+                                    color: AppColors.textMutedOf(context),
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -283,7 +283,7 @@ class BillingScreen extends StatelessWidget {
                                 child: Text(
                                   'STATUS',
                                   style: TextStyle(
-                                    color: AppColors.textMuted,
+                                    color: AppColors.textMutedOf(context),
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -294,13 +294,15 @@ class BillingScreen extends StatelessWidget {
                           ),
                         ),
                         _buildInvoiceRow(
+                          context,
                           'INV-2026-1102',
                           'Nov 15, 2026',
                           '\$79.00',
                           'Paid',
                         ),
-                        const Divider(color: AppColors.borderSubtle, height: 1),
+                        Divider(color: AppColors.borderSubtleOf(context), height: 1),
                         _buildInvoiceRow(
+                          context,
                           'INV-2026-1014',
                           'Oct 15, 2026',
                           '\$79.00',
@@ -319,6 +321,7 @@ class BillingScreen extends StatelessWidget {
   }
 
   Widget _buildInvoiceRow(
+    BuildContext context,
     String id,
     String date,
     String amount,
@@ -332,8 +335,8 @@ class BillingScreen extends StatelessWidget {
             flex: 3,
             child: Text(
               id,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
+              style: TextStyle(
+                color: AppColors.textOf(context),
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),
@@ -343,8 +346,8 @@ class BillingScreen extends StatelessWidget {
             flex: 2,
             child: Text(
               date,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
+              style: TextStyle(
+                color: AppColors.textSecondaryOf(context),
                 fontSize: 12.5,
               ),
             ),
@@ -353,8 +356,8 @@ class BillingScreen extends StatelessWidget {
             flex: 2,
             child: Text(
               amount,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
+              style: TextStyle(
+                color: AppColors.textOf(context),
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),
@@ -372,9 +375,9 @@ class BillingScreen extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: const Icon(
+            icon: Icon(
               RemixIcons.download_line,
-              color: AppColors.textMuted,
+              color: AppColors.textMutedOf(context),
               size: 16,
             ),
             onPressed: () {},

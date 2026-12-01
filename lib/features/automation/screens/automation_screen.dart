@@ -275,10 +275,10 @@ class _AutomationsScreenState extends State<AutomationsScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.card,
+        backgroundColor: AppColors.cardOf(context),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.borderOf(context)),
         ),
         title: Row(
           children: [
@@ -291,21 +291,30 @@ class _AutomationsScreenState extends State<AutomationsScreen> {
             Expanded(
               child: Text(
                 'Delete automation',
-                style: AppTextStyles.t(18, w: FontWeight.w700),
+                style: AppTextStyles.of(context, 18, w: FontWeight.w700),
               ),
             ),
           ],
         ),
         content: Text(
           'Delete "${automation.name}"? Its flow will stop running and this cannot be undone.',
-          style: AppTextStyles.t(14, c: AppColors.textSecondary, h: 1.5),
+          style: AppTextStyles.of(
+            context,
+            14,
+            c: AppColors.textSecondaryOf(context),
+            h: 1.5,
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
             child: Text(
               'Cancel',
-              style: AppTextStyles.t(14, c: AppColors.textSecondary),
+              style: AppTextStyles.of(
+                context,
+                14,
+                c: AppColors.textSecondaryOf(context),
+              ),
             ),
           ),
           GradientButton(
@@ -337,11 +346,11 @@ class _AutomationsScreenState extends State<AutomationsScreen> {
     showDialog(
       context: context,
       builder: (ctx) => Dialog(
-        backgroundColor: AppColors.card,
+        backgroundColor: AppColors.cardOf(context),
         insetPadding: const EdgeInsets.all(24),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.borderOf(context)),
         ),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560, maxHeight: 640),
@@ -353,9 +362,9 @@ class _AutomationsScreenState extends State<AutomationsScreen> {
               children: [
                 Row(
                   children: [
-                    const StudioIconBox(
+                    StudioIconBox(
                       RemixIcons.magic_line,
-                      AppColors.accent,
+                      AppColors.primaryOf(context),
                       size: 40,
                     ),
                     const SizedBox(width: 12),
@@ -365,14 +374,19 @@ class _AutomationsScreenState extends State<AutomationsScreen> {
                         children: [
                           Text(
                             'Ready-made recipes',
-                            style: AppTextStyles.t(18, w: FontWeight.w700),
+                            style: AppTextStyles.of(
+                              context,
+                              18,
+                              w: FontWeight.w700,
+                            ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             'Start from a proven flow and edit anything.',
-                            style: AppTextStyles.t(
+                            style: AppTextStyles.of(
+                              context,
                               12.5,
-                              c: AppColors.textMuted,
+                              c: AppColors.textMutedOf(context),
                             ),
                           ),
                         ],
@@ -380,9 +394,9 @@ class _AutomationsScreenState extends State<AutomationsScreen> {
                     ),
                     IconButton(
                       onPressed: () => Navigator.of(ctx).pop(),
-                      icon: const Icon(
+                      icon: Icon(
                         RemixIcons.close_line,
-                        color: AppColors.textSecondary,
+                        color: AppColors.textSecondaryOf(context),
                       ),
                     ),
                   ],
@@ -425,10 +439,12 @@ class _AutomationsScreenState extends State<AutomationsScreen> {
         }
 
         if (provider.isLoading && provider.items.isEmpty) {
-          return const Center(
+          return Center(
             child: Padding(
               padding: EdgeInsets.all(60),
-              child: CircularProgressIndicator(color: AppColors.primary),
+              child: CircularProgressIndicator(
+                color: AppColors.primaryOf(context),
+              ),
             ),
           );
         }
@@ -477,7 +493,7 @@ class _AutomationsScreenState extends State<AutomationsScreen> {
                   label: 'Total automations',
                   value: '${provider.totalCount}',
                   subtitle: 'All created workflows',
-                  accent: AppColors.primary,
+                  accent: AppColors.primaryOf(context),
                 ),
                 _StatCard(
                   icon: RemixIcons.checkbox_circle_line,
@@ -498,7 +514,7 @@ class _AutomationsScreenState extends State<AutomationsScreen> {
                   label: 'Messages triggered',
                   value: '$totalSent',
                   subtitle: 'Automated conversations',
-                  accent: AppColors.primary,
+                  accent: AppColors.primaryOf(context),
                 ),
               ],
             ),
@@ -518,14 +534,19 @@ class _AutomationsScreenState extends State<AutomationsScreen> {
                           children: [
                             Text(
                               'Your automations',
-                              style: AppTextStyles.t(17, w: FontWeight.w700),
+                              style: AppTextStyles.of(
+                                context,
+                                17,
+                                w: FontWeight.w700,
+                              ),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               'Manage all your WhatsApp workflows.',
-                              style: AppTextStyles.t(
+                              style: AppTextStyles.of(
+                                context,
                                 12.5,
-                                c: AppColors.textMuted,
+                                c: AppColors.textMutedOf(context),
                               ),
                             ),
                           ],
@@ -535,8 +556,9 @@ class _AutomationsScreenState extends State<AutomationsScreen> {
                           width: wide ? 260 : double.infinity,
                           child: TextField(
                             controller: provider.searchController,
-                            style: AppTextStyles.t(13.5),
-                            decoration: AppInputDecorations.dec(
+                            style: AppTextStyles.of(context, 13.5),
+                            decoration: AppInputDecorations.of(
+                              context,
                               'Search name or keyword...',
                               icon: RemixIcons.search_line,
                             ),
@@ -574,7 +596,7 @@ class _AutomationsScreenState extends State<AutomationsScreen> {
                       onChanged: provider.changeFilter,
                     ),
                   ),
-                  const Divider(height: 1, color: AppColors.border),
+                  Divider(height: 1, color: AppColors.borderOf(context)),
                   if (items.isEmpty)
                     _EmptyState(
                       onCreate: () => _openBuilder(),
@@ -641,15 +663,7 @@ class _AutomationHeroBanner extends StatelessWidget {
     return StudioCard(
       hoverable: false,
       padding: const EdgeInsets.all(26),
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          AppColors.primary.withValues(alpha: .14),
-          const Color(0xFF0E1726),
-          const Color(0xFF070C15),
-        ],
-      ),
+
       child: LayoutBuilder(
         builder: (context, c) {
           final isWide = c.maxWidth > 880;
@@ -666,7 +680,7 @@ class _AutomationHeroBanner extends StatelessWidget {
                         : 'No Active Automations',
                     color: activeCount > 0
                         ? AppColors.success
-                        : AppColors.textMuted,
+                        : AppColors.textMutedOf(context),
                     icon: RemixIcons.flashlight_line,
                   ),
                   const StudioPill(
@@ -679,14 +693,20 @@ class _AutomationHeroBanner extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 'Automation Studio',
-                style: AppTextStyles.t(28, w: FontWeight.w700, ls: -.8),
+                style: AppTextStyles.of(
+                  context,
+                  28,
+                  w: FontWeight.w700,
+                  ls: -.8,
+                ),
               ),
               const SizedBox(height: 8),
               Text(
                 'Build WhatsApp conversation flows that reply to messages and keywords instantly, qualify leads, and hand over to your team when it matters.',
-                style: AppTextStyles.t(
+                style: AppTextStyles.of(
+                  context,
                   14.5,
-                  c: AppColors.textSecondary,
+                  c: AppColors.textSecondaryOf(context),
                   h: 1.5,
                 ),
               ),
@@ -714,9 +734,15 @@ class _AutomationHeroBanner extends StatelessWidget {
             width: 320,
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .03),
+              color: AppColors.isDark(context)
+                  ? Colors.white.withValues(alpha: .03)
+                  : AppColors.cardMutedOf(context),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.white.withValues(alpha: .08)),
+              border: Border.all(
+                color: AppColors.isDark(context)
+                    ? Colors.white.withValues(alpha: .08)
+                    : AppColors.borderSubtleOf(context),
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -726,7 +752,7 @@ class _AutomationHeroBanner extends StatelessWidget {
                   children: [
                     Text(
                       'Flow Engine',
-                      style: AppTextStyles.t(14, w: FontWeight.w700),
+                      style: AppTextStyles.of(context, 14, w: FontWeight.w700),
                     ),
                     Container(
                       width: 8,
@@ -752,16 +778,16 @@ class _AutomationHeroBanner extends StatelessWidget {
                   value: '$totalCount flows',
                 ),
                 const SizedBox(height: 10),
-                const _MiniStatusRow(
+                _MiniStatusRow(
                   icon: RemixIcons.flashlight_line,
-                  color: AppColors.primary,
+                  color: AppColors.primaryOf(context),
                   label: 'Triggers',
                   value: '3 available',
                 ),
                 const SizedBox(height: 10),
-                const _MiniStatusRow(
+                _MiniStatusRow(
                   icon: RemixIcons.shield_check_line,
-                  color: AppColors.accent,
+                  color: AppColors.primaryOf(context),
                   label: 'Policy',
                   value: 'Anti-Ban Protected',
                 ),
@@ -807,14 +833,21 @@ class _MiniStatusRow extends StatelessWidget {
       children: [
         Icon(icon, size: 16, color: color),
         const SizedBox(width: 8),
-        Text(label, style: AppTextStyles.t(12.5, c: AppColors.textSecondary)),
+        Text(
+          label,
+          style: AppTextStyles.of(
+            context,
+            12.5,
+            c: AppColors.textSecondaryOf(context),
+          ),
+        ),
         const Spacer(),
         Flexible(
           child: Text(
             value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.t(12.5, w: FontWeight.w600),
+            style: AppTextStyles.of(context, 12.5, w: FontWeight.w600),
           ),
         ),
       ],
@@ -851,11 +884,24 @@ class _StatCard extends StatelessWidget {
         children: [
           StudioIconBox(icon, accent, size: 40),
           const SizedBox(height: 18),
-          Text(value, style: AppTextStyles.t(30, w: FontWeight.w700, ls: -1)),
+          Text(
+            value,
+            style: AppTextStyles.of(context, 30, w: FontWeight.w700, ls: -1),
+          ),
           const SizedBox(height: 4),
-          Text(label, style: AppTextStyles.t(13.5, w: FontWeight.w600)),
+          Text(
+            label,
+            style: AppTextStyles.of(context, 13.5, w: FontWeight.w600),
+          ),
           const SizedBox(height: 3),
-          Text(subtitle, style: AppTextStyles.t(12, c: AppColors.textMuted)),
+          Text(
+            subtitle,
+            style: AppTextStyles.of(
+              context,
+              12,
+              c: AppColors.textMutedOf(context),
+            ),
+          ),
         ],
       ),
     );
@@ -889,31 +935,36 @@ class _EmptyState extends StatelessWidget {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      AppColors.primary.withValues(alpha: .22),
-                      AppColors.primary.withValues(alpha: .06),
+                      AppColors.primaryOf(context).withValues(alpha: .22),
+                      AppColors.primaryOf(context).withValues(alpha: .06),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(22),
                   border: Border.all(
-                    color: AppColors.primary.withValues(alpha: .25),
+                    color: AppColors.primaryOf(context).withValues(alpha: .25),
                   ),
                 ),
-                child: const Icon(
+                child: Icon(
                   RemixIcons.git_branch_line,
                   size: 34,
-                  color: AppColors.primary,
+                  color: AppColors.primaryOf(context),
                 ),
               ),
               const SizedBox(height: 22),
               Text(
                 'No automations yet',
-                style: AppTextStyles.t(20, w: FontWeight.w700),
+                style: AppTextStyles.of(context, 20, w: FontWeight.w700),
               ),
               const SizedBox(height: 9),
               Text(
                 'Create your first WhatsApp automation to automatically respond to messages, keywords, and welcome flows.',
                 textAlign: TextAlign.center,
-                style: AppTextStyles.t(14, c: AppColors.textSecondary, h: 1.6),
+                style: AppTextStyles.of(
+                  context,
+                  14,
+                  c: AppColors.textSecondaryOf(context),
+                  h: 1.6,
+                ),
               ),
               const SizedBox(height: 24),
               Wrap(
@@ -951,15 +1002,19 @@ class _NoResults extends StatelessWidget {
       child: Center(
         child: Column(
           children: [
-            const Icon(
+            Icon(
               RemixIcons.search_line,
               size: 28,
-              color: AppColors.textMuted,
+              color: AppColors.textMutedOf(context),
             ),
             const SizedBox(height: 12),
             Text(
               'No automations match your filters',
-              style: AppTextStyles.t(14, c: AppColors.textSecondary),
+              style: AppTextStyles.of(
+                context,
+                14,
+                c: AppColors.textSecondaryOf(context),
+              ),
             ),
           ],
         ),
@@ -999,15 +1054,7 @@ class _AutomationCard extends StatelessWidget {
 
     return StudioCard(
       hoverable: true,
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          primaryColor.withValues(alpha: .10),
-          const Color(0xFF0E1726),
-          const Color(0xFF070C15),
-        ],
-      ),
+
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1026,7 +1073,11 @@ class _AutomationCard extends StatelessWidget {
                             a.name.isEmpty ? 'Untitled automation' : a.name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.t(16.5, w: FontWeight.w700),
+                            style: AppTextStyles.of(
+                              context,
+                              16.5,
+                              w: FontWeight.w700,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -1045,35 +1096,46 @@ class _AutomationCard extends StatelessWidget {
                     const SizedBox(height: 3),
                     Text(
                       channelLabel,
-                      style: AppTextStyles.t(12.5, c: AppColors.textMuted),
+                      style: AppTextStyles.of(
+                        context,
+                        12.5,
+                        c: AppColors.textMutedOf(context),
+                      ),
                     ),
                   ],
                 ),
               ),
               PopupMenuButton<String>(
-                color: AppColors.card,
+                color: AppColors.cardOf(context),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
-                  side: const BorderSide(color: AppColors.border),
+                  side: BorderSide(color: AppColors.borderOf(context)),
                 ),
-                icon: const Icon(
+                icon: Icon(
                   RemixIcons.more_2_fill,
                   size: 18,
-                  color: AppColors.textMuted,
+                  color: AppColors.textMutedOf(context),
                 ),
                 onSelected: (v) {
                   if (v == 'edit') onEdit();
                   if (v == 'duplicate') onDuplicate();
                   if (v == 'delete') onDelete();
                 },
-                itemBuilder: (_) => [
-                  _menuItem('edit', RemixIcons.edit_line, 'Edit flow'),
+                itemBuilder: (menuContext) => [
                   _menuItem(
+                    menuContext,
+                    'edit',
+                    RemixIcons.edit_line,
+                    'Edit flow',
+                  ),
+                  _menuItem(
+                    menuContext,
                     'duplicate',
                     RemixIcons.file_copy_line,
                     'Duplicate',
                   ),
                   _menuItem(
+                    menuContext,
                     'delete',
                     RemixIcons.delete_bin_line,
                     'Delete',
@@ -1090,16 +1152,20 @@ class _AutomationCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: AppColors.surfaceVariant.withValues(alpha: .45),
+              color: AppColors.cardMutedOf(context).withValues(alpha: .45),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: AppColors.borderOf(context)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Flow',
-                  style: AppTextStyles.t(11.5, c: AppColors.textMuted),
+                  style: AppTextStyles.of(
+                    context,
+                    11.5,
+                    c: AppColors.textMutedOf(context),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 Wrap(
@@ -1112,10 +1178,10 @@ class _AutomationCard extends StatelessWidget {
                         .take(5)
                         .expand(
                           (s) => [
-                            const Icon(
+                            Icon(
                               RemixIcons.arrow_right_s_line,
                               size: 16,
-                              color: AppColors.textMuted,
+                              color: AppColors.textMutedOf(context),
                             ),
                             _FlowNode(icon: s.type.icon, color: s.type.color),
                           ],
@@ -1123,21 +1189,26 @@ class _AutomationCard extends StatelessWidget {
                     if (a.steps.length > 5)
                       Text(
                         '+${a.steps.length - 5}',
-                        style: AppTextStyles.t(
+                        style: AppTextStyles.of(
+                          context,
                           12,
                           w: FontWeight.w600,
-                          c: AppColors.textSecondary,
+                          c: AppColors.textSecondaryOf(context),
                         ),
                       ),
                   ],
                 ),
                 if (a.trigger.usesKeywords && a.keywords.isNotEmpty) ...[
                   const SizedBox(height: 14),
-                  Container(height: 1, color: AppColors.border),
+                  Container(height: 1, color: AppColors.borderOf(context)),
                   const SizedBox(height: 12),
                   Text(
                     a.exactMatch ? 'Exact keywords' : 'Keywords (contains)',
-                    style: AppTextStyles.t(11.5, c: AppColors.textMuted),
+                    style: AppTextStyles.of(
+                      context,
+                      11.5,
+                      c: AppColors.textMutedOf(context),
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Wrap(
@@ -1155,15 +1226,19 @@ class _AutomationCard extends StatelessWidget {
 
           Row(
             children: [
-              const Icon(
+              Icon(
                 RemixIcons.chat_3_line,
                 size: 14,
-                color: AppColors.textSecondary,
+                color: AppColors.textSecondaryOf(context),
               ),
               const SizedBox(width: 6),
               Text(
                 '${a.messagesSent} sent · ${a.steps.length} steps',
-                style: AppTextStyles.t(12.5, c: AppColors.textSecondary),
+                style: AppTextStyles.of(
+                  context,
+                  12.5,
+                  c: AppColors.textSecondaryOf(context),
+                ),
               ),
               const Spacer(),
               if (isDraft)
@@ -1175,7 +1250,11 @@ class _AutomationCard extends StatelessWidget {
               else ...[
                 Text(
                   isActive ? 'Running' : 'Paused',
-                  style: AppTextStyles.t(12.5, c: AppColors.textMuted),
+                  style: AppTextStyles.of(
+                    context,
+                    12.5,
+                    c: AppColors.textMutedOf(context),
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Switch(
@@ -1185,7 +1264,7 @@ class _AutomationCard extends StatelessWidget {
                   trackColor: WidgetStateProperty.resolveWith(
                     (s) => s.contains(WidgetState.selected)
                         ? AppColors.success
-                        : AppColors.border,
+                        : AppColors.borderOf(context),
                   ),
                   trackOutlineColor: const WidgetStatePropertyAll(
                     Colors.transparent,
@@ -1200,20 +1279,24 @@ class _AutomationCard extends StatelessWidget {
   }
 
   PopupMenuItem<String> _menuItem(
+    BuildContext context,
     String value,
     IconData icon,
     String label, {
-    Color color = AppColors.textPrimary,
-  }) => PopupMenuItem(
-    value: value,
-    child: Row(
-      children: [
-        Icon(icon, size: 16, color: color),
-        const SizedBox(width: 10),
-        Text(label, style: AppTextStyles.t(13, c: color)),
-      ],
-    ),
-  );
+    Color? color,
+  }) {
+    final effectiveColor = color ?? AppColors.textOf(context);
+    return PopupMenuItem(
+      value: value,
+      child: Row(
+        children: [
+          Icon(icon, size: 16, color: effectiveColor),
+          const SizedBox(width: 10),
+          Text(label, style: AppTextStyles.of(context, 13, c: effectiveColor)),
+        ],
+      ),
+    );
+  }
 }
 
 class _FlowNode extends StatelessWidget {
@@ -1248,19 +1331,22 @@ class _KeywordChip extends StatelessWidget {
     return Container(
       padding: EdgeInsets.fromLTRB(9, 4, onRemove == null ? 9 : 5, 4),
       decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: .12),
+        color: AppColors.primaryOf(context).withValues(alpha: .12),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.primary.withValues(alpha: .25)),
+        border: Border.all(
+          color: AppColors.primaryOf(context).withValues(alpha: .25),
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
             label,
-            style: AppTextStyles.t(
+            style: AppTextStyles.of(
+              context,
               11.5,
               w: FontWeight.w600,
-              c: AppColors.primary,
+              c: AppColors.primaryOf(context),
             ),
           ),
           if (onRemove != null) ...[
@@ -1268,12 +1354,12 @@ class _KeywordChip extends StatelessWidget {
             InkWell(
               onTap: onRemove,
               borderRadius: BorderRadius.circular(6),
-              child: const Padding(
+              child: Padding(
                 padding: EdgeInsets.all(2),
                 child: Icon(
                   RemixIcons.close_line,
                   size: 13,
-                  color: AppColors.primary,
+                  color: AppColors.primaryOf(context),
                 ),
               ),
             ),
@@ -1313,7 +1399,11 @@ class _RecipeCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         recipe.title,
-                        style: AppTextStyles.t(14.5, w: FontWeight.w700),
+                        style: AppTextStyles.of(
+                          context,
+                          14.5,
+                          w: FontWeight.w700,
+                        ),
                       ),
                     ),
                     const StudioPill(
@@ -1326,9 +1416,10 @@ class _RecipeCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   recipe.description,
-                  style: AppTextStyles.t(
+                  style: AppTextStyles.of(
+                    context,
                     12.5,
-                    c: AppColors.textSecondary,
+                    c: AppColors.textSecondaryOf(context),
                     h: 1.45,
                   ),
                 ),
@@ -1369,15 +1460,7 @@ class _WhatsAppAutomationBanner extends StatelessWidget {
     return StudioCard(
       hoverable: false,
       padding: const EdgeInsets.all(26),
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          AppColors.waColor.withValues(alpha: .12),
-          const Color(0xFF0E1726),
-          const Color(0xFF070C15),
-        ],
-      ),
+
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1395,14 +1478,18 @@ class _WhatsAppAutomationBanner extends StatelessWidget {
                   children: [
                     Text(
                       'WhatsApp Automations Studio',
-                      style: AppTextStyles.t(17, w: FontWeight.w700),
+                      style: AppTextStyles.of(context, 17, w: FontWeight.w700),
                     ),
                     const SizedBox(height: 3),
                     Text(
                       isConnected
                           ? '${primaryWa?.displayPhoneNumber ?? "Connected"} · ${primaryWa?.name ?? "Linked Device"} · Active Session'
                           : 'Baileys Multi-Device Protocol · 10 Golden Anti-Ban Rules',
-                      style: AppTextStyles.t(12.5, c: AppColors.textMuted),
+                      style: AppTextStyles.of(
+                        context,
+                        12.5,
+                        c: AppColors.textMutedOf(context),
+                      ),
                     ),
                   ],
                 ),
@@ -1421,7 +1508,12 @@ class _WhatsAppAutomationBanner extends StatelessWidget {
             isConnected
                 ? 'Automate inbound keyword replies, send instant welcome menus, qualify leads with multi-step questions, deliver PDF brochures, and route inquiries to live specialists on WhatsApp.'
                 : 'Connect your WhatsApp phone or business number in under 15 seconds in the Channel tab to enable automated keyword flows, interactive welcome menus, lead capture, and instant auto-responders.',
-            style: AppTextStyles.t(13.5, c: AppColors.textSecondary, h: 1.5),
+            style: AppTextStyles.of(
+              context,
+              13.5,
+              c: AppColors.textSecondaryOf(context),
+              h: 1.5,
+            ),
           ),
           const SizedBox(height: 18),
           Wrap(
@@ -1494,9 +1586,10 @@ class _WaShieldPill extends StatelessWidget {
           const SizedBox(width: 7),
           Text(
             label,
-            style: AppTextStyles.t(
+            style: AppTextStyles.of(
+              context,
               12,
-              c: AppColors.textSecondary,
+              c: AppColors.textSecondaryOf(context),
               w: FontWeight.w500,
             ),
           ),
@@ -1687,11 +1780,13 @@ class _AutomationBuilderState extends State<_AutomationBuilder> {
                 top: 0,
                 right: 0,
                 child: IconButton.filled(
-                  style: IconButton.styleFrom(backgroundColor: AppColors.card),
+                  style: IconButton.styleFrom(
+                    backgroundColor: AppColors.cardOf(context),
+                  ),
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: const Icon(
+                  icon: Icon(
                     RemixIcons.close_line,
-                    color: AppColors.textPrimary,
+                    color: AppColors.textOf(context),
                   ),
                 ),
               ),
@@ -1718,8 +1813,9 @@ class _AutomationBuilderState extends State<_AutomationBuilder> {
           const _FieldLabel('Automation name'),
           TextField(
             controller: _name,
-            style: AppTextStyles.t(13.5),
-            decoration: AppInputDecorations.dec(
+            style: AppTextStyles.of(context, 13.5),
+            decoration: AppInputDecorations.of(
+              context,
               'e.g. Free guide lead magnet',
               icon: RemixIcons.edit_line,
             ),
@@ -1776,9 +1872,10 @@ class _AutomationBuilderState extends State<_AutomationBuilder> {
                 Expanded(
                   child: Text(
                     '10 Anti-Ban Safeguards Active: Outbound rate limiting (20/min), natural typing delay (1.0–1.8s), onWhatsApp validation, and official macOS·Chrome fingerprint.',
-                    style: AppTextStyles.t(
+                    style: AppTextStyles.of(
+                      context,
                       12,
-                      c: AppColors.textSecondary,
+                      c: AppColors.textSecondaryOf(context),
                       h: 1.4,
                     ),
                   ),
@@ -1831,9 +1928,10 @@ class _AutomationBuilderState extends State<_AutomationBuilder> {
                 Expanded(
                   child: TextField(
                     controller: _kw,
-                    style: AppTextStyles.t(13.5),
+                    style: AppTextStyles.of(context, 13.5),
                     onSubmitted: _addKeywords,
-                    decoration: AppInputDecorations.dec(
+                    decoration: AppInputDecorations.of(
+                      context,
                       'Type a keyword and press enter (comma separated)',
                       icon: RemixIcons.price_tag_3_line,
                     ),
@@ -1868,7 +1966,11 @@ class _AutomationBuilderState extends State<_AutomationBuilder> {
                 children: [
                   Text(
                     'Suggestions:',
-                    style: AppTextStyles.t(12, c: AppColors.textMuted),
+                    style: AppTextStyles.of(
+                      context,
+                      12,
+                      c: AppColors.textMutedOf(context),
+                    ),
                   ),
                   for (final s in const ['PRICE', 'INFO', 'LINK', 'GUIDE'])
                     _ChoicePill(
@@ -1938,7 +2040,7 @@ class _AutomationBuilderState extends State<_AutomationBuilder> {
                   '${_trigger.usesKeywords && _keywords.isNotEmpty ? ' → ${_keywords.join(', ')}' : ''}',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.t(13, w: FontWeight.w600),
+                  style: AppTextStyles.of(context, 13, w: FontWeight.w600),
                 ),
               ),
             ],
@@ -1956,7 +2058,7 @@ class _AutomationBuilderState extends State<_AutomationBuilder> {
                         Container(
                           width: 2,
                           height: 12,
-                          color: AppColors.border,
+                          color: AppColors.borderOf(context),
                         ),
                         Container(
                           width: 26,
@@ -1971,7 +2073,8 @@ class _AutomationBuilderState extends State<_AutomationBuilder> {
                           ),
                           child: Text(
                             '${i + 1}',
-                            style: AppTextStyles.t(
+                            style: AppTextStyles.of(
+                              context,
                               11.5,
                               w: FontWeight.w700,
                               c: _steps[i].type.color,
@@ -1979,7 +2082,10 @@ class _AutomationBuilderState extends State<_AutomationBuilder> {
                           ),
                         ),
                         Expanded(
-                          child: Container(width: 2, color: AppColors.border),
+                          child: Container(
+                            width: 2,
+                            color: AppColors.borderOf(context),
+                          ),
                         ),
                       ],
                     ),
@@ -2012,7 +2118,11 @@ class _AutomationBuilderState extends State<_AutomationBuilder> {
                   children: [
                     Text(
                       'Add a step',
-                      style: AppTextStyles.t(12, c: AppColors.textMuted),
+                      style: AppTextStyles.of(
+                        context,
+                        12,
+                        c: AppColors.textMutedOf(context),
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Wrap(
@@ -2102,9 +2212,9 @@ class _StepEditorState extends State<_StepEditor> {
         return Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: AppColors.surfaceVariant.withValues(alpha: .45),
+            color: AppColors.cardMutedOf(context).withValues(alpha: .45),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: AppColors.borderOf(context)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2116,7 +2226,11 @@ class _StepEditorState extends State<_StepEditor> {
                   Expanded(
                     child: Text(
                       s.type.label,
-                      style: AppTextStyles.t(13.5, w: FontWeight.w700),
+                      style: AppTextStyles.of(
+                        context,
+                        13.5,
+                        w: FontWeight.w700,
+                      ),
                     ),
                   ),
                   _IconAction(
@@ -2155,9 +2269,10 @@ class _StepEditorState extends State<_StepEditor> {
               minLines: 3,
               maxLines: 5,
               maxLength: 1000,
-              style: AppTextStyles.t(13.5, h: 1.4),
+              style: AppTextStyles.of(context, 13.5, h: 1.4),
               onChanged: (value) => _provider.updateStepText(s.id, value),
-              decoration: AppInputDecorations.dec(
+              decoration: AppInputDecorations.of(
+                context,
                 s.type == StepType.replyComment
                     ? 'Public reply under the comment...'
                     : 'Write the message your customer will receive...',
@@ -2174,7 +2289,11 @@ class _StepEditorState extends State<_StepEditor> {
                 const Spacer(),
                 Text(
                   '${_text.text.length}/1000',
-                  style: AppTextStyles.t(11.5, c: AppColors.textMuted),
+                  style: AppTextStyles.of(
+                    context,
+                    11.5,
+                    c: AppColors.textMutedOf(context),
+                  ),
                 ),
               ],
             ),
@@ -2190,9 +2309,10 @@ class _StepEditorState extends State<_StepEditor> {
               controller: _text,
               minLines: 2,
               maxLines: 4,
-              style: AppTextStyles.t(13.5, h: 1.4),
+              style: AppTextStyles.of(context, 13.5, h: 1.4),
               onChanged: (value) => _provider.updateStepText(s.id, value),
-              decoration: AppInputDecorations.dec(
+              decoration: AppInputDecorations.of(
+                context,
                 isWhatsApp
                     ? 'Prompt or menu description (e.g. Choose an option:)'
                     : 'Ask a question...',
@@ -2204,9 +2324,10 @@ class _StepEditorState extends State<_StepEditor> {
                 Expanded(
                   child: TextField(
                     controller: _option,
-                    style: AppTextStyles.t(13.5),
+                    style: AppTextStyles.of(context, 13.5),
                     onSubmitted: _addOption,
-                    decoration: AppInputDecorations.dec(
+                    decoration: AppInputDecorations.of(
+                      context,
                       isWhatsApp
                           ? 'Option / Button label (e.g. 📅 Book a Demo)'
                           : 'Button label (max 3)',
@@ -2235,7 +2356,8 @@ class _StepEditorState extends State<_StepEditor> {
                   Expanded(
                     child: Text(
                       'WhatsApp automatically renders 1-3 options as Quick Reply buttons, and 4-10 options as a Native List Menu (Bottom Sheet).',
-                      style: AppTextStyles.t(
+                      style: AppTextStyles.of(
+                        context,
                         11,
                         c: AppColors.waColor.withValues(alpha: 0.9),
                       ),
@@ -2275,7 +2397,11 @@ class _StepEditorState extends State<_StepEditor> {
           children: [
             Text(
               'Pause the flow before the next step.',
-              style: AppTextStyles.t(12.5, c: AppColors.textMuted),
+              style: AppTextStyles.of(
+                context,
+                12.5,
+                c: AppColors.textMutedOf(context),
+              ),
             ),
             const SizedBox(height: 10),
             Wrap(
@@ -2296,9 +2422,10 @@ class _StepEditorState extends State<_StepEditor> {
       case StepType.addTag:
         return TextField(
           controller: _text,
-          style: AppTextStyles.t(13.5),
+          style: AppTextStyles.of(context, 13.5),
           onChanged: (value) => _provider.updateStepText(s.id, value),
-          decoration: AppInputDecorations.dec(
+          decoration: AppInputDecorations.of(
+            context,
             'Tag name, e.g. Hot lead',
             icon: RemixIcons.price_tag_3_line,
           ),
@@ -2308,18 +2435,15 @@ class _StepEditorState extends State<_StepEditor> {
 }
 
 class _IconAction extends StatelessWidget {
-  const _IconAction({
-    required this.icon,
-    required this.onTap,
-    this.color = AppColors.textSecondary,
-  });
+  const _IconAction({required this.icon, required this.onTap, this.color});
 
   final IconData icon;
   final VoidCallback? onTap;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final effectiveColor = color ?? AppColors.textSecondaryOf(context);
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
@@ -2328,7 +2452,9 @@ class _IconAction extends StatelessWidget {
         child: Icon(
           icon,
           size: 17,
-          color: onTap == null ? color.withValues(alpha: .3) : color,
+          color: onTap == null
+              ? effectiveColor.withValues(alpha: .3)
+              : effectiveColor,
         ),
       ),
     );
@@ -2360,7 +2486,12 @@ class _AddStepChip extends StatelessWidget {
             const SizedBox(width: 7),
             Text(
               type.label,
-              style: AppTextStyles.t(12.5, w: FontWeight.w600, c: type.color),
+              style: AppTextStyles.of(
+                context,
+                12.5,
+                w: FontWeight.w600,
+                c: type.color,
+              ),
             ),
           ],
         ),
@@ -2397,9 +2528,9 @@ class _FixedPreviewPanel extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(0, 24, 24, 24),
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: AppColors.cardOf(context),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Column(
         children: [
@@ -2417,11 +2548,15 @@ class _FixedPreviewPanel extends StatelessWidget {
                   children: [
                     Text(
                       'Live preview',
-                      style: AppTextStyles.t(13, w: FontWeight.w700),
+                      style: AppTextStyles.of(context, 13, w: FontWeight.w700),
                     ),
                     Text(
                       'Updates as you edit your flow',
-                      style: AppTextStyles.t(10.5, c: AppColors.textMuted),
+                      style: AppTextStyles.of(
+                        context,
+                        10.5,
+                        c: AppColors.textMutedOf(context),
+                      ),
                     ),
                   ],
                 ),
@@ -2450,7 +2585,11 @@ class _FixedPreviewPanel extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             'Sample WhatsApp chat · Anti-Ban delay & rate-limit active',
-            style: AppTextStyles.t(10.5, c: AppColors.textMuted),
+            style: AppTextStyles.of(
+              context,
+              10.5,
+              c: AppColors.textMutedOf(context),
+            ),
           ),
         ],
       ),
@@ -2621,7 +2760,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                           number,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: AppTextStyles.t(
+                                          style: AppTextStyles.of(
+                                            context,
                                             14.5,
                                             w: FontWeight.w700,
                                             c: Colors.white,
@@ -2629,7 +2769,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                         ),
                                         Text(
                                           'online',
-                                          style: AppTextStyles.t(
+                                          style: AppTextStyles.of(
+                                            context,
                                             11.5,
                                             c: const Color(0xFF00A884),
                                             w: FontWeight.w500,
@@ -2702,7 +2843,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                               child: Text(
                                                 'Messages are end-to-end encrypted',
                                                 textAlign: TextAlign.center,
-                                                style: AppTextStyles.t(
+                                                style: AppTextStyles.of(
+                                                  context,
                                                   10.5,
                                                   c: const Color(0xFFFFD279),
                                                 ),
@@ -2730,7 +2872,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                         ),
                                         child: Text(
                                           'TODAY',
-                                          style: AppTextStyles.t(
+                                          style: AppTextStyles.of(
+                                            context,
                                             10,
                                             c: const Color(0xFF8696A0),
                                             w: FontWeight.w600,
@@ -2776,7 +2919,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                                                 .fallbackDefault
                                                         ? 'Hello, I have an inquiry'
                                                         : sample),
-                                              style: AppTextStyles.t(
+                                              style: AppTextStyles.of(
+                                                context,
                                                 13.5,
                                                 c: Colors.white,
                                               ),
@@ -2786,7 +2930,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                               alignment: Alignment.bottomRight,
                                               child: Text(
                                                 '09:41',
-                                                style: AppTextStyles.t(
+                                                style: AppTextStyles.of(
+                                                  context,
                                                   10,
                                                   c: const Color(0xFF8696A0),
                                                 ),
@@ -2824,7 +2969,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                                 const SizedBox(width: 5),
                                                 Text(
                                                   'typing...',
-                                                  style: AppTextStyles.t(
+                                                  style: AppTextStyles.of(
+                                                    context,
                                                     10.5,
                                                     c: const Color(0xFF00A884),
                                                     w: FontWeight.w500,
@@ -2871,7 +3017,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                               children: [
                                                 Text(
                                                   _fill(step.text),
-                                                  style: AppTextStyles.t(
+                                                  style: AppTextStyles.of(
+                                                    context,
                                                     13.5,
                                                     c: Colors.white,
                                                   ),
@@ -2886,7 +3033,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                                     const Spacer(),
                                                     Text(
                                                       '09:41',
-                                                      style: AppTextStyles.t(
+                                                      style: AppTextStyles.of(
+                                                        context,
                                                         10,
                                                         c: const Color(
                                                           0xFF8696A0,
@@ -2944,7 +3092,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                                 children: [
                                                   Text(
                                                     _fill(step.text),
-                                                    style: AppTextStyles.t(
+                                                    style: AppTextStyles.of(
+                                                      context,
                                                       13.5,
                                                       c: Colors.white,
                                                     ),
@@ -2959,7 +3108,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                                       const Spacer(),
                                                       Text(
                                                         '09:41',
-                                                        style: AppTextStyles.t(
+                                                        style: AppTextStyles.of(
+                                                          context,
                                                           10,
                                                           c: const Color(
                                                             0xFF8696A0,
@@ -3018,7 +3168,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                                     const SizedBox(width: 8),
                                                     Text(
                                                       opt,
-                                                      style: AppTextStyles.t(
+                                                      style: AppTextStyles.of(
+                                                        context,
                                                         12.5,
                                                         c: const Color(
                                                           0xFF00A884,
@@ -3064,7 +3215,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                                   const SizedBox(width: 8),
                                                   Text(
                                                     'Select (${step.options.length} options)',
-                                                    style: AppTextStyles.t(
+                                                    style: AppTextStyles.of(
+                                                      context,
                                                       12.5,
                                                       c: const Color(
                                                         0xFF00A884,
@@ -3114,7 +3266,8 @@ class _WhatsAppPhoneState extends State<_WhatsAppPhone> {
                                           Expanded(
                                             child: Text(
                                               'Message',
-                                              style: AppTextStyles.t(
+                                              style: AppTextStyles.of(
+                                                context,
                                                 13.5,
                                                 c: const Color(0xFF8696A0),
                                               ),
@@ -3232,7 +3385,12 @@ class _IosStatusBar extends StatelessWidget {
         children: [
           Text(
             '9:41',
-            style: AppTextStyles.t(17, w: FontWeight.w700, c: Colors.white),
+            style: AppTextStyles.of(
+              context,
+              17,
+              w: FontWeight.w700,
+              c: Colors.white,
+            ),
           ),
           const Spacer(),
           const Icon(
@@ -3309,7 +3467,8 @@ class _SectionCard extends StatelessWidget {
                 ),
                 child: Text(
                   '$number',
-                  style: AppTextStyles.t(
+                  style: AppTextStyles.of(
+                    context,
                     13,
                     w: FontWeight.w700,
                     c: Colors.white,
@@ -3321,11 +3480,18 @@ class _SectionCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: AppTextStyles.t(16, w: FontWeight.w700)),
+                    Text(
+                      title,
+                      style: AppTextStyles.of(context, 16, w: FontWeight.w700),
+                    ),
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: AppTextStyles.t(12.5, c: AppColors.textMuted),
+                      style: AppTextStyles.of(
+                        context,
+                        12.5,
+                        c: AppColors.textMutedOf(context),
+                      ),
                     ),
                   ],
                 ),
@@ -3351,10 +3517,11 @@ class _FieldLabel extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(
         text,
-        style: AppTextStyles.t(
+        style: AppTextStyles.of(
+          context,
           12,
           w: FontWeight.w600,
-          c: AppColors.textSecondary,
+          c: AppColors.textSecondaryOf(context),
         ),
       ),
     );
@@ -3381,19 +3548,24 @@ class _ChoicePill extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
         decoration: BoxDecoration(
           color: selected
-              ? AppColors.primary.withValues(alpha: .14)
-              : AppColors.surfaceVariant.withValues(alpha: .5),
+              ? AppColors.primaryOf(context).withValues(alpha: .14)
+              : AppColors.cardMutedOf(context).withValues(alpha: .5),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: selected ? AppColors.primary : AppColors.border,
+            color: selected
+                ? AppColors.primaryOf(context)
+                : AppColors.borderOf(context),
           ),
         ),
         child: Text(
           label,
-          style: AppTextStyles.t(
+          style: AppTextStyles.of(
+            context,
             12,
             w: FontWeight.w600,
-            c: selected ? AppColors.primary : AppColors.textSecondary,
+            c: selected
+                ? AppColors.primaryOf(context)
+                : AppColors.textSecondaryOf(context),
           ),
         ),
       ),
@@ -3433,9 +3605,11 @@ class _ChannelTile extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected
                 ? color.withValues(alpha: .10)
-                : AppColors.surfaceVariant.withValues(alpha: .45),
+                : AppColors.cardMutedOf(context).withValues(alpha: .45),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: selected ? color : AppColors.border),
+            border: Border.all(
+              color: selected ? color : AppColors.borderOf(context),
+            ),
           ),
           child: Row(
             children: [
@@ -3447,12 +3621,20 @@ class _ChannelTile extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: AppTextStyles.t(13.5, w: FontWeight.w700),
+                      style: AppTextStyles.of(
+                        context,
+                        13.5,
+                        w: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: AppTextStyles.t(11.5, c: AppColors.textMuted),
+                      style: AppTextStyles.of(
+                        context,
+                        11.5,
+                        c: AppColors.textMutedOf(context),
+                      ),
                     ),
                   ],
                 ),
@@ -3489,11 +3671,13 @@ class _TriggerTile extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: selected
-              ? AppColors.primary.withValues(alpha: .10)
-              : AppColors.surfaceVariant.withValues(alpha: .45),
+              ? AppColors.primaryOf(context).withValues(alpha: .10)
+              : AppColors.cardMutedOf(context).withValues(alpha: .45),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: selected ? AppColors.primary : AppColors.border,
+            color: selected
+                ? AppColors.primaryOf(context)
+                : AppColors.borderOf(context),
           ),
         ),
         child: Row(
@@ -3501,7 +3685,7 @@ class _TriggerTile extends StatelessWidget {
           children: [
             StudioIconBox(
               type.icon,
-              selected ? AppColors.primary : AppColors.waColor,
+              selected ? AppColors.primaryOf(context) : AppColors.waColor,
               size: 36,
             ),
             const SizedBox(width: 12),
@@ -3511,23 +3695,28 @@ class _TriggerTile extends StatelessWidget {
                 children: [
                   Text(
                     type.title,
-                    style: AppTextStyles.t(13.5, w: FontWeight.w700),
+                    style: AppTextStyles.of(context, 13.5, w: FontWeight.w700),
                   ),
                   const SizedBox(height: 3),
                   Text(
                     type.description,
-                    style: AppTextStyles.t(12, c: AppColors.textMuted, h: 1.4),
+                    style: AppTextStyles.of(
+                      context,
+                      12,
+                      c: AppColors.textMutedOf(context),
+                      h: 1.4,
+                    ),
                   ),
                 ],
               ),
             ),
             if (selected)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(left: 6),
                 child: Icon(
                   RemixIcons.checkbox_circle_fill,
                   size: 18,
-                  color: AppColors.primary,
+                  color: AppColors.primaryOf(context),
                 ),
               ),
           ],
@@ -3547,22 +3736,27 @@ class _InfoStrip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.surfaceVariant.withValues(alpha: .4),
+        color: AppColors.cardMutedOf(context).withValues(alpha: .4),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             RemixIcons.information_line,
             size: 16,
-            color: AppColors.textMuted,
+            color: AppColors.textMutedOf(context),
           ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               text,
-              style: AppTextStyles.t(12, c: AppColors.textMuted, h: 1.4),
+              style: AppTextStyles.of(
+                context,
+                12,
+                c: AppColors.textMutedOf(context),
+                h: 1.4,
+              ),
             ),
           ),
         ],

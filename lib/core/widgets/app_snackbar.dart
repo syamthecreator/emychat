@@ -58,17 +58,18 @@ class AppSnackBar {
     final messenger = ScaffoldMessenger.of(context);
     final screenWidth = MediaQuery.of(context).size.width;
     final isWide = screenWidth >= 600;
+    final primary = AppColors.primaryOf(context);
 
     final Color accentColor;
     final IconData icon;
 
     switch (type) {
       case _SnackBarType.success:
-        accentColor = AppColors.accent;
+        accentColor = AppColors.success;
         icon = RemixIcons.checkbox_circle_fill;
         break;
       case _SnackBarType.info:
-        accentColor = AppColors.primary;
+        accentColor = primary;
         icon = RemixIcons.information_line;
         break;
       case _SnackBarType.error:
@@ -82,7 +83,7 @@ class AppSnackBar {
       ..showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
-          backgroundColor: AppColors.surface,
+          backgroundColor: AppColors.cardOf(context),
           elevation: 0,
           duration: const Duration(seconds: 3),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
@@ -115,8 +116,8 @@ class AppSnackBar {
               Expanded(
                 child: Text(
                   message,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
+                  style: TextStyle(
+                    color: AppColors.textOf(context),
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     height: 1.35,
@@ -127,7 +128,7 @@ class AppSnackBar {
                 const SizedBox(width: 8),
                 TextButton(
                   style: TextButton.styleFrom(
-                    foregroundColor: AppColors.accent,
+                    foregroundColor: primary,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 8,
                       vertical: 6,

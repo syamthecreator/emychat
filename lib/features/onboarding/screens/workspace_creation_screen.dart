@@ -102,17 +102,17 @@ class _WorkspaceCreationView extends StatelessWidget {
                         height: 34,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8),
-                          color: AppColors.surface,
-                          border: Border.all(color: AppColors.border),
+                          color: AppColors.cardOf(context),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
                         padding: const EdgeInsets.all(6),
                         child: Image.asset(
                           AssetConstants.aLogo,
                           fit: BoxFit.contain,
                           errorBuilder: (context, error, stackTrace) =>
-                              const Icon(
+                              Icon(
                                 RemixIcons.apps_2_fill,
-                                color: AppColors.primary,
+                                color: AppColors.primaryOf(context),
                                 size: 18,
                               ),
                         ),
@@ -126,7 +126,7 @@ class _WorkspaceCreationView extends StatelessWidget {
                               style: AppTextStyles.t(
                                 20,
                                 w: FontWeight.w700,
-                                c: AppColors.textPrimary,
+                                c: AppColors.textOf(context),
                               ),
                             ),
                             TextSpan(
@@ -134,7 +134,7 @@ class _WorkspaceCreationView extends StatelessWidget {
                               style: AppTextStyles.t(
                                 20,
                                 w: FontWeight.w700,
-                                c: AppColors.primary,
+                                c: AppColors.primaryOf(context),
                               ),
                             ),
                           ],
@@ -154,9 +154,9 @@ class _WorkspaceCreationView extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.all(isMobile ? 20 : 32),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: AppColors.cardOf(context),
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: AppColors.borderOf(context)),
                     ),
                     child: Form(
                       key: formKey,
@@ -169,14 +169,14 @@ class _WorkspaceCreationView extends StatelessWidget {
                                 width: 40,
                                 height: 40,
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary.withValues(
+                                  color: AppColors.primaryOf(context).withValues(
                                     alpha: 0.15,
                                   ),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
-                                child: const Icon(
+                                child: Icon(
                                   RemixIcons.building_4_line,
-                                  color: AppColors.primary,
+                                  color: AppColors.primaryOf(context),
                                   size: 20,
                                 ),
                               ),
@@ -190,14 +190,14 @@ class _WorkspaceCreationView extends StatelessWidget {
                                       style: AppTextStyles.t(
                                         20,
                                         w: FontWeight.w700,
-                                        c: AppColors.textPrimary,
+                                        c: AppColors.textOf(context),
                                       ),
                                     ),
                                     Text(
                                       'A dedicated multi-tenant container for your team and automations.',
                                       style: AppTextStyles.t(
                                         12,
-                                        c: AppColors.textSecondary,
+                                        c: AppColors.textSecondaryOf(context),
                                       ),
                                     ),
                                   ],
@@ -207,7 +207,7 @@ class _WorkspaceCreationView extends StatelessWidget {
                           ),
 
                           const SizedBox(height: 24),
-                          const Divider(color: AppColors.divider),
+                          Divider(color: AppColors.dividerOf(context)),
                           const SizedBox(height: 20),
 
                           // Workspace Name
@@ -216,27 +216,27 @@ class _WorkspaceCreationView extends StatelessWidget {
                             style: AppTextStyles.t(
                               11,
                               w: FontWeight.w700,
-                              c: AppColors.textSecondary,
+                              c: AppColors.textSecondaryOf(context),
                               ls: 0.8,
                             ),
                           ),
                           const SizedBox(height: 8),
                           TextFormField(
                             controller: wsNameCtrl,
-                            cursorColor: AppColors.primary,
-                            style: const TextStyle(
-                              color: AppColors.textPrimary,
+                            cursorColor: AppColors.primaryOf(context),
+                            style: TextStyle(
+                              color: AppColors.textOf(context),
                               fontSize: 14,
                             ),
                             decoration: InputDecoration(
                               hintText: 'e.g. Acme Growth Fleet',
-                              prefixIcon: const Icon(
+                              prefixIcon: Icon(
                                 RemixIcons.community_line,
                                 size: 18,
-                                color: AppColors.textMuted,
+                                color: AppColors.textMutedOf(context),
                               ),
                               filled: true,
-                              fillColor: AppColors.surfaceVariant,
+                              fillColor: AppColors.cardMutedOf(context),
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 16,
                                 vertical: 14,
@@ -247,14 +247,14 @@ class _WorkspaceCreationView extends StatelessWidget {
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(
-                                  color: AppColors.border,
+                                borderSide: BorderSide(
+                                  color: AppColors.borderOf(context),
                                 ),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(
-                                  color: AppColors.primary,
+                                borderSide: BorderSide(
+                                  color: AppColors.primaryOf(context),
                                   width: 1.5,
                                 ),
                               ),
@@ -275,27 +275,27 @@ class _WorkspaceCreationView extends StatelessWidget {
                             style: AppTextStyles.t(
                               11,
                               w: FontWeight.w700,
-                              c: AppColors.textSecondary,
+                              c: AppColors.textSecondaryOf(context),
                               ls: 0.8,
                             ),
                           ),
                           const SizedBox(height: 8),
                           TextFormField(
                             controller: businessNameCtrl,
-                            cursorColor: AppColors.primary,
-                            style: const TextStyle(
-                              color: AppColors.textPrimary,
+                            cursorColor: AppColors.primaryOf(context),
+                            style: TextStyle(
+                              color: AppColors.textOf(context),
                               fontSize: 14,
                             ),
                             decoration: InputDecoration(
                               hintText: 'e.g. Acme Media Corp',
-                              prefixIcon: const Icon(
+                              prefixIcon: Icon(
                                 RemixIcons.store_2_line,
                                 size: 18,
-                                color: AppColors.textMuted,
+                                color: AppColors.textMutedOf(context),
                               ),
                               filled: true,
-                              fillColor: AppColors.surfaceVariant,
+                              fillColor: AppColors.cardMutedOf(context),
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 16,
                                 vertical: 14,
@@ -306,14 +306,14 @@ class _WorkspaceCreationView extends StatelessWidget {
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(
-                                  color: AppColors.border,
+                                borderSide: BorderSide(
+                                  color: AppColors.borderOf(context),
                                 ),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(
-                                  color: AppColors.primary,
+                                borderSide: BorderSide(
+                                  color: AppColors.primaryOf(context),
                                   width: 1.5,
                                 ),
                               ),
@@ -334,28 +334,28 @@ class _WorkspaceCreationView extends StatelessWidget {
                             style: AppTextStyles.t(
                               11,
                               w: FontWeight.w700,
-                              c: AppColors.textSecondary,
+                              c: AppColors.textSecondaryOf(context),
                               ls: 0.8,
                             ),
                           ),
                           const SizedBox(height: 8),
                           TextFormField(
                             controller: slugCtrl,
-                            cursorColor: AppColors.primary,
-                            style: const TextStyle(
-                              color: AppColors.textPrimary,
+                            cursorColor: AppColors.primaryOf(context),
+                            style: TextStyle(
+                              color: AppColors.textOf(context),
                               fontSize: 14,
                             ),
                             decoration: InputDecoration(
                               prefixText: 'emychat.app/',
-                              prefixStyle: const TextStyle(
-                                color: AppColors.primary,
+                              prefixStyle: TextStyle(
+                                color: AppColors.primaryOf(context),
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                               ),
                               hintText: 'acme-media',
                               filled: true,
-                              fillColor: AppColors.surfaceVariant,
+                              fillColor: AppColors.cardMutedOf(context),
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 16,
                                 vertical: 14,
@@ -366,14 +366,14 @@ class _WorkspaceCreationView extends StatelessWidget {
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(
-                                  color: AppColors.border,
+                                borderSide: BorderSide(
+                                  color: AppColors.borderOf(context),
                                 ),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(
-                                  color: AppColors.primary,
+                                borderSide: BorderSide(
+                                  color: AppColors.primaryOf(context),
                                   width: 1.5,
                                 ),
                               ),
@@ -394,7 +394,7 @@ class _WorkspaceCreationView extends StatelessWidget {
                             style: AppTextStyles.t(
                               11,
                               w: FontWeight.w700,
-                              c: AppColors.textSecondary,
+                              c: AppColors.textSecondaryOf(context),
                               ls: 0.8,
                             ),
                           ),
@@ -402,22 +402,22 @@ class _WorkspaceCreationView extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 14),
                             decoration: BoxDecoration(
-                              color: AppColors.surfaceVariant,
+                              color: AppColors.cardMutedOf(context),
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: AppColors.border),
+                              border: Border.all(color: AppColors.borderOf(context)),
                             ),
                             child: DropdownButtonHideUnderline(
                               child: DropdownButton<String>(
                                 value: selectedCategory,
                                 isExpanded: true,
-                                icon: const Icon(
+                                icon: Icon(
                                   RemixIcons.arrow_down_s_line,
                                   size: 18,
-                                  color: AppColors.textSecondary,
+                                  color: AppColors.textSecondaryOf(context),
                                 ),
-                                dropdownColor: AppColors.surfaceVariant,
-                                style: const TextStyle(
-                                  color: AppColors.textPrimary,
+                                dropdownColor: AppColors.cardMutedOf(context),
+                                style: TextStyle(
+                                  color: AppColors.textOf(context),
                                   fontSize: 14,
                                 ),
                                 items: categories.map((c) {
@@ -447,7 +447,7 @@ class _WorkspaceCreationView extends StatelessWidget {
                                       style: AppTextStyles.t(
                                         11,
                                         w: FontWeight.w700,
-                                        c: AppColors.textSecondary,
+                                        c: AppColors.textSecondaryOf(context),
                                         ls: 0.8,
                                       ),
                                     ),
@@ -457,25 +457,25 @@ class _WorkspaceCreationView extends StatelessWidget {
                                         horizontal: 12,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.surfaceVariant,
+                                        color: AppColors.cardMutedOf(context),
                                         borderRadius: BorderRadius.circular(12),
                                         border: Border.all(
-                                          color: AppColors.border,
+                                          color: AppColors.borderOf(context),
                                         ),
                                       ),
                                       child: DropdownButtonHideUnderline(
                                         child: DropdownButton<String>(
                                           value: selectedTimezone,
                                           isExpanded: true,
-                                          icon: const Icon(
+                                          icon: Icon(
                                             RemixIcons.arrow_down_s_line,
                                             size: 16,
-                                            color: AppColors.textSecondary,
+                                            color: AppColors.textSecondaryOf(context),
                                           ),
                                           dropdownColor:
-                                              AppColors.surfaceVariant,
-                                          style: const TextStyle(
-                                            color: AppColors.textPrimary,
+                                              AppColors.cardMutedOf(context),
+                                          style: TextStyle(
+                                            color: AppColors.textOf(context),
                                             fontSize: 13,
                                           ),
                                           items: timezones.map((tz) {
@@ -509,7 +509,7 @@ class _WorkspaceCreationView extends StatelessWidget {
                                       style: AppTextStyles.t(
                                         11,
                                         w: FontWeight.w700,
-                                        c: AppColors.textSecondary,
+                                        c: AppColors.textSecondaryOf(context),
                                         ls: 0.8,
                                       ),
                                     ),
@@ -519,25 +519,25 @@ class _WorkspaceCreationView extends StatelessWidget {
                                         horizontal: 12,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.surfaceVariant,
+                                        color: AppColors.cardMutedOf(context),
                                         borderRadius: BorderRadius.circular(12),
                                         border: Border.all(
-                                          color: AppColors.border,
+                                          color: AppColors.borderOf(context),
                                         ),
                                       ),
                                       child: DropdownButtonHideUnderline(
                                         child: DropdownButton<String>(
                                           value: selectedCountry,
                                           isExpanded: true,
-                                          icon: const Icon(
+                                          icon: Icon(
                                             RemixIcons.arrow_down_s_line,
                                             size: 16,
-                                            color: AppColors.textSecondary,
+                                            color: AppColors.textSecondaryOf(context),
                                           ),
                                           dropdownColor:
-                                              AppColors.surfaceVariant,
-                                          style: const TextStyle(
-                                            color: AppColors.textPrimary,
+                                              AppColors.cardMutedOf(context),
+                                          style: TextStyle(
+                                            color: AppColors.textOf(context),
                                             fontSize: 13,
                                           ),
                                           items: countries.map((c) {
@@ -571,18 +571,18 @@ class _WorkspaceCreationView extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: AppColors.surfaceVariant.withValues(
+                                color: AppColors.cardMutedOf(context).withValues(
                                   alpha: 0.5,
                                 ),
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: AppColors.border),
+                                border: Border.all(color: AppColors.borderOf(context)),
                               ),
                               child: Row(
                                 children: [
-                                  const Icon(
+                                  Icon(
                                     RemixIcons.shield_check_line,
                                     size: 16,
-                                    color: AppColors.primary,
+                                    color: AppColors.primaryOf(context),
                                   ),
                                   const SizedBox(width: 10),
                                   Expanded(
@@ -591,7 +591,7 @@ class _WorkspaceCreationView extends StatelessWidget {
                                       style: AppTextStyles.t(
                                         12,
                                         w: FontWeight.w500,
-                                        c: AppColors.textSecondary,
+                                        c: AppColors.textSecondaryOf(context),
                                       ),
                                     ),
                                   ),
@@ -606,11 +606,11 @@ class _WorkspaceCreationView extends StatelessWidget {
                             width: double.infinity,
                             height: 48,
                             child: wsController.isCreating
-                                ? const Center(
+                                ? Center(
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2.5,
                                       valueColor: AlwaysStoppedAnimation(
-                                        AppColors.primary,
+                                        AppColors.primaryOf(context),
                                       ),
                                     ),
                                   )

@@ -23,6 +23,7 @@ class OnboardingStepper extends StatelessWidget {
         child: Row(
           children: [
             _buildStepItem(
+              context,
               stepNumber: 1,
               title: 'Workspace',
               subtitle: 'Business profile',
@@ -30,8 +31,9 @@ class OnboardingStepper extends StatelessWidget {
               isCompleted: currentStep > 1,
               isMobile: isMobile,
             ),
-            _buildConnector(isCompleted: currentStep > 1),
+            _buildConnector(context, isCompleted: currentStep > 1),
             _buildStepItem(
+              context,
               stepNumber: 2,
               title: 'Subscription',
               subtitle: 'Plan & checkout',
@@ -39,8 +41,9 @@ class OnboardingStepper extends StatelessWidget {
               isCompleted: currentStep > 2,
               isMobile: isMobile,
             ),
-            _buildConnector(isCompleted: currentStep > 2),
+            _buildConnector(context, isCompleted: currentStep > 2),
             _buildStepItem(
+              context,
               stepNumber: 3,
               title: 'Ready',
               subtitle: 'Start automating',
@@ -54,7 +57,8 @@ class OnboardingStepper extends StatelessWidget {
     );
   }
 
-  Widget _buildStepItem({
+  Widget _buildStepItem(
+    BuildContext context, {
     required int stepNumber,
     required String title,
     required String subtitle,
@@ -62,6 +66,9 @@ class OnboardingStepper extends StatelessWidget {
     required bool isCompleted,
     required bool isMobile,
   }) {
+    final primary = AppColors.primaryOf(context);
+    final onPrimary = AppColors.onPrimaryOf(context);
+
     return Expanded(
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -72,20 +79,20 @@ class OnboardingStepper extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: isCompleted
-                  ? AppColors.primary
+                  ? primary
                   : isActive
-                      ? AppColors.surfaceVariant
-                      : AppColors.surface,
+                      ? AppColors.cardMutedOf(context)
+                      : AppColors.cardOf(context),
               border: Border.all(
                 color: isCompleted || isActive
-                    ? AppColors.primary
-                    : AppColors.border,
+                    ? primary
+                    : AppColors.borderOf(context),
                 width: isActive ? 2 : 1,
               ),
               boxShadow: isActive
                   ? [
                       BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.35),
+                        color: primary.withValues(alpha: 0.35),
                         blurRadius: 10,
                       ),
                     ]
@@ -93,17 +100,18 @@ class OnboardingStepper extends StatelessWidget {
             ),
             child: Center(
               child: isCompleted
-                  ? const Icon(
+                  ? Icon(
                       RemixIcons.check_line,
                       size: 16,
-                      color: AppColors.onPrimary,
+                      color: onPrimary,
                     )
                   : Text(
                       '$stepNumber',
-                      style: AppTextStyles.t(
+                      style: AppTextStyles.of(
+                        context,
                         13,
                         w: FontWeight.w700,
-                        c: isActive ? AppColors.primary : AppColors.textMuted,
+                        c: isActive ? primary : AppColors.textMutedOf(context),
                       ),
                     ),
             ),
@@ -119,24 +127,26 @@ class OnboardingStepper extends StatelessWidget {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.t(
+                    style: AppTextStyles.of(
+                      context,
                       13,
                       w: isActive || isCompleted
                           ? FontWeight.w600
                           : FontWeight.w500,
                       c: isActive || isCompleted
-                          ? AppColors.textPrimary
-                          : AppColors.textSecondary,
+                          ? AppColors.textOf(context)
+                          : AppColors.textSecondaryOf(context),
                     ),
                   ),
                   Text(
                     subtitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.t(
+                    style: AppTextStyles.of(
+                      context,
                       10,
                       w: FontWeight.w400,
-                      c: AppColors.textMuted,
+                      c: AppColors.textMutedOf(context),
                     ),
                   ),
                 ],
@@ -148,13 +158,14 @@ class OnboardingStepper extends StatelessWidget {
     );
   }
 
-  Widget _buildConnector({required bool isCompleted}) {
+  Widget _buildConnector(BuildContext context, {required bool isCompleted}) {
     return Container(
       width: 24,
       height: 2,
       margin: const EdgeInsets.symmetric(horizontal: 4),
-      color: isCompleted ? AppColors.primary : AppColors.border,
+      color: isCompleted
+          ? AppColors.primaryOf(context)
+          : AppColors.borderOf(context),
     );
   }
 }
-

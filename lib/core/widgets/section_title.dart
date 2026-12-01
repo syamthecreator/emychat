@@ -19,13 +19,17 @@ class SectionTitle extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: AppTextStyles.t(16, w: FontWeight.w700, ls: -.2),
+                style: AppTextStyles.of(context, 16, w: FontWeight.w700, ls: -.2),
               ),
               if (subtitle != null) ...[
                 const SizedBox(height: 3),
                 Text(
                   subtitle!,
-                  style: AppTextStyles.t(12.5, c: AppColors.textSecondary),
+                  style: AppTextStyles.of(
+                    context,
+                    12.5,
+                    c: AppColors.textSecondaryOf(context),
+                  ),
                 ),
               ],
             ],

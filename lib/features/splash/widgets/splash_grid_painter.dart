@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
 
 class SplashGridPainter extends CustomPainter {
-  const SplashGridPainter();
+  const SplashGridPainter({this.isDark = true});
+
+  final bool isDark;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final lineColor = isDark ? AppColors.darkDivider : AppColors.lightBorder;
     final paint = Paint()
-      ..color = AppColors.divider.withValues(alpha: 0.45)
+      ..color = lineColor.withValues(alpha: isDark ? 0.45 : 0.35)
       ..strokeWidth = 1;
 
     const step = 32.0;
@@ -21,5 +24,6 @@ class SplashGridPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant SplashGridPainter oldDelegate) =>
+      oldDelegate.isDark != isDark;
 }

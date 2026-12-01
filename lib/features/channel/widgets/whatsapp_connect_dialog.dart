@@ -61,12 +61,12 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
       child: Container(
         width: 600,
         decoration: BoxDecoration(
-          color: const Color(0xFF0D1420),
+          color: AppColors.cardOf(context),
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: AppColors.borderOf(context)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: .6),
+              color: AppColors.shadowOf(context, darkAlpha: 0.6, lightAlpha: 0.16),
               blurRadius: 32,
               offset: const Offset(0, 16),
             ),
@@ -93,21 +93,21 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
                       children: [
                         Text(
                           'Link WhatsApp Account',
-                          style: AppTextStyles.t(18, w: FontWeight.w700),
+                          style: AppTextStyles.of(context, 18, w: FontWeight.w700),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           'WhatsApp Web Linked Device · Multi-Device Protocol',
-                          style: AppTextStyles.t(12.5, c: AppColors.textMuted),
+                          style: AppTextStyles.of(context, 12.5, c: AppColors.textMutedOf(context)),
                         ),
                       ],
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(
+                    icon: Icon(
                       RemixIcons.close_line,
                       size: 20,
-                      color: AppColors.textSecondary,
+                      color: AppColors.textSecondaryOf(context),
                     ),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
@@ -115,7 +115,7 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
               ),
             ),
 
-            const Divider(color: AppColors.border, height: 1),
+            Divider(color: AppColors.borderSubtleOf(context), height: 1),
 
             if (isConnected) ...[
               // Connected Success View
@@ -142,14 +142,14 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
                     const SizedBox(height: 20),
                     Text(
                       'WhatsApp Connected!',
-                      style: AppTextStyles.t(20, w: FontWeight.w700),
+                      style: AppTextStyles.of(context, 20, w: FontWeight.w700),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       provider.connectedChannel != null
                           ? 'Linked as ${provider.connectedChannel!.displayName} (${provider.connectedChannel!.displayPhoneNumber})'
                           : 'Your device session is now active and ready for automation.',
-                      style: AppTextStyles.t(13.5, c: AppColors.textSecondary),
+                      style: AppTextStyles.of(context, 13.5, c: AppColors.textSecondaryOf(context)),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 16),
@@ -168,9 +168,9 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceVariant.withValues(alpha: .5),
+                    color: AppColors.inputOf(context).withValues(alpha: .5),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: AppColors.borderOf(context)),
                   ),
                   child: Row(
                     children: [
@@ -210,12 +210,12 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
                   horizontal: 24,
                   vertical: 14,
                 ),
-                decoration: const BoxDecoration(
-                  color: Color(0xFF090E17),
+                decoration: BoxDecoration(
+                  color: AppColors.cardMutedOf(context),
                   borderRadius: BorderRadius.vertical(
                     bottom: Radius.circular(24),
                   ),
-                  border: Border(top: BorderSide(color: AppColors.border)),
+                  border: Border(top: BorderSide(color: AppColors.borderSubtleOf(context))),
                 ),
                 child: Row(
                   children: [
@@ -228,7 +228,7 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
                     Expanded(
                       child: Text(
                         '10 Anti-Ban Rules Enforced · Real macOS Chrome Fingerprint · No bulk scraping',
-                        style: AppTextStyles.t(11.5, c: AppColors.textMuted),
+                        style: AppTextStyles.of(context, 11.5, c: AppColors.textMutedOf(context)),
                       ),
                     ),
                   ],
@@ -269,15 +269,15 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
             Icon(
               icon,
               size: 15,
-              color: active ? AppColors.waColor : AppColors.textSecondary,
+              color: active ? AppColors.waColor : AppColors.textSecondaryOf(context),
             ),
             const SizedBox(width: 8),
             Text(
               label,
-              style: AppTextStyles.t(
+              style: AppTextStyles.of(context, 
                 12.5,
                 w: active ? FontWeight.w700 : FontWeight.w500,
-                c: active ? AppColors.waColor : AppColors.textSecondary,
+                c: active ? AppColors.waColor : AppColors.textSecondaryOf(context),
               ),
             ),
           ],
@@ -398,13 +398,13 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
             children: [
               Text(
                 'How to scan with phone:',
-                style: AppTextStyles.t(14, w: FontWeight.w700),
+                style: AppTextStyles.of(context, 14, w: FontWeight.w700),
               ),
               const SizedBox(height: 14),
-              _instructionStep('1', 'Open WhatsApp on your phone'),
-              _instructionStep('2', 'Tap Settings (iOS) or Menu ⋮ (Android)'),
-              _instructionStep('3', 'Tap Linked Devices > Link a Device'),
-              _instructionStep('4', 'Point camera at the QR code to scan'),
+              _instructionStep(context, '1', 'Open WhatsApp on your phone'),
+              _instructionStep(context, '2', 'Tap Settings (iOS) or Menu ⋮ (Android)'),
+              _instructionStep(context, '3', 'Tap Linked Devices > Link a Device'),
+              _instructionStep(context, '4', 'Point camera at the QR code to scan'),
               const SizedBox(height: 14),
               Row(
                 children: [
@@ -433,12 +433,12 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
       children: [
         Text(
           'Link with phone number instead:',
-          style: AppTextStyles.t(14, w: FontWeight.w700),
+          style: AppTextStyles.of(context, 14, w: FontWeight.w700),
         ),
         const SizedBox(height: 6),
         Text(
           'Enter your WhatsApp number including country code to receive an 8-digit pairing code.',
-          style: AppTextStyles.t(12.5, c: AppColors.textSecondary),
+          style: AppTextStyles.of(context, 12.5, c: AppColors.textSecondaryOf(context)),
         ),
         const SizedBox(height: 16),
         Row(
@@ -446,24 +446,24 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
             Expanded(
               child: TextField(
                 controller: provider.phoneController,
-                style: AppTextStyles.t(14),
+                style: AppTextStyles.of(context, 14),
                 decoration: InputDecoration(
                   hintText: 'e.g. +91 98765 43210',
-                  hintStyle: AppTextStyles.t(13, c: AppColors.textMuted),
+                  hintStyle: AppTextStyles.of(context, 13, c: AppColors.textMutedOf(context)),
                   filled: true,
-                  fillColor: AppColors.surfaceVariant.withValues(alpha: .5),
-                  prefixIcon: const Icon(
+                  fillColor: AppColors.inputOf(context).withValues(alpha: .5),
+                  prefixIcon: Icon(
                     RemixIcons.phone_line,
                     size: 18,
-                    color: AppColors.textMuted,
+                    color: AppColors.textMutedOf(context),
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: AppColors.border),
+                    borderSide: BorderSide(color: AppColors.inputBorderOf(context)),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: AppColors.border),
+                    borderSide: BorderSide(color: AppColors.inputBorderOf(context)),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -514,7 +514,7 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
                     const SizedBox(width: 6),
                     Text(
                       'Your 8-Digit Pairing Code (Valid for 10 min):',
-                      style: AppTextStyles.t(
+                      style: AppTextStyles.of(context, 
                         12,
                         c: AppColors.waColor,
                         w: FontWeight.w600,
@@ -566,7 +566,7 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
                 const SizedBox(height: 12),
                 Text(
                   'A notification has been sent to your phone. Tap it or open WhatsApp > Linked Devices > Link with phone number instead, and enter this code.',
-                  style: AppTextStyles.t(12, c: AppColors.textSecondary),
+                  style: AppTextStyles.of(context, 12, c: AppColors.textSecondaryOf(context)),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -577,7 +577,7 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
     );
   }
 
-  Widget _instructionStep(String number, String text) {
+  Widget _instructionStep(BuildContext context, String number, String text) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
@@ -605,7 +605,7 @@ class _WhatsAppConnectDialogContent extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: AppTextStyles.t(12.5, c: AppColors.textSecondary, h: 1.3),
+              style: AppTextStyles.of(context, 12.5, c: AppColors.textSecondaryOf(context), h: 1.3),
             ),
           ),
         ],

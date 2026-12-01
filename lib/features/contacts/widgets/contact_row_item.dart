@@ -22,13 +22,13 @@ class ContactRowItem extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 16,
-                  backgroundColor: AppColors.surfaceMuted,
+                  backgroundColor: AppColors.cardMutedOf(context),
                   child: Text(
                     contact.name.isNotEmpty
                         ? contact.name.substring(0, 1).toUpperCase()
                         : '?',
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
+                    style: TextStyle(
+                      color: AppColors.textOf(context),
                       fontWeight: FontWeight.w600,
                       fontSize: 12,
                     ),
@@ -41,8 +41,8 @@ class ContactRowItem extends StatelessWidget {
                     children: [
                       Text(
                         contact.name,
-                        style: const TextStyle(
-                          color: AppColors.textPrimary,
+                        style: TextStyle(
+                          color: AppColors.textOf(context),
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                         ),
@@ -50,8 +50,8 @@ class ContactRowItem extends StatelessWidget {
                       ),
                       Text(
                         contact.handle,
-                        style: const TextStyle(
-                          color: AppColors.textMuted,
+                        style: TextStyle(
+                          color: AppColors.textMutedOf(context),
                           fontSize: 11.5,
                         ),
                         overflow: TextOverflow.ellipsis,
@@ -64,7 +64,7 @@ class ContactRowItem extends StatelessWidget {
           ),
 
           // Channel icon and label
-          const Expanded(
+          Expanded(
             flex: 2,
             child: Row(
               children: [
@@ -77,7 +77,7 @@ class ContactRowItem extends StatelessWidget {
                 Text(
                   'WhatsApp',
                   style: TextStyle(
-                    color: AppColors.textSecondary,
+                    color: AppColors.textSecondaryOf(context),
                     fontSize: 12.5,
                   ),
                 ),
@@ -90,8 +90,8 @@ class ContactRowItem extends StatelessWidget {
             flex: 2,
             child: Text(
               contact.lastActive,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
+              style: TextStyle(
+                color: AppColors.textSecondaryOf(context),
                 fontSize: 12,
               ),
             ),
@@ -112,9 +112,9 @@ class ContactRowItem extends StatelessWidget {
 
           // Quick action icon
           IconButton(
-            icon: const Icon(
+            icon: Icon(
               RemixIcons.more_2_line,
-              color: AppColors.textMuted,
+              color: AppColors.textMutedOf(context),
               size: 16,
             ),
             onPressed: () {},

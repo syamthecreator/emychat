@@ -11,12 +11,15 @@ class PublicFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final isMobile = screenWidth < 768;
+    final footerBg = AppColors.sidebarOf(context);
+    final footerBorder = AppColors.borderSubtleOf(context);
+    final mutedText = AppColors.textSecondaryOf(context);
 
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
-        color: AppColors.midnightNavy,
-        border: Border(top: BorderSide(color: AppColors.darkBorderSubtle)),
+      decoration: BoxDecoration(
+        color: footerBg,
+        border: Border(top: BorderSide(color: footerBorder)),
       ),
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 48,
@@ -43,18 +46,18 @@ class PublicFooter extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: 48),
-              const Divider(color: AppColors.darkBorderSubtle),
+              Divider(color: footerBorder),
               const SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      '© 2026 EmyChat Inc. All rights reserved. Ultra Premium Midnight Sapphire automation.',
+                      '© 2026 EmyChat Inc. All rights reserved.',
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
-                        color: AppColors.silver,
+                        color: mutedText,
                       ),
                     ),
                   ),
@@ -77,12 +80,12 @@ class PublicFooter extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Text(
+                      Text(
                         'All Systems Operational',
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
-                          color: AppColors.silver,
+                          color: mutedText,
                         ),
                       ),
                     ],
@@ -129,14 +132,14 @@ class PublicFooter extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             RichText(
-              text: const TextSpan(
+              text: TextSpan(
                 children: [
                   TextSpan(
                     text: 'emy',
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.crispWhite,
+                      color: AppColors.textOf(context),
                       letterSpacing: -0.3,
                     ),
                   ),
@@ -145,7 +148,7 @@ class PublicFooter extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.silver,
+                      color: AppColors.textSecondaryOf(context),
                       letterSpacing: -0.3,
                     ),
                   ),
@@ -155,12 +158,12 @@ class PublicFooter extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 14),
-        const Text(
+        Text(
           'Unified WhatsApp conversational automation platform. Manage high-converting customer journeys and intelligent AI workflows at scale.',
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w400,
-            color: AppColors.silver,
+            color: AppColors.textSecondaryOf(context),
             height: 1.5,
           ),
         ),
@@ -195,12 +198,12 @@ class PublicFooter extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'PRODUCT',
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
-            color: AppColors.arcticBlue,
+            color: AppColors.primaryOf(context),
             letterSpacing: 0.8,
           ),
         ),
@@ -235,12 +238,12 @@ class PublicFooter extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'CHANNELS',
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
-            color: AppColors.arcticBlue,
+            color: AppColors.primaryOf(context),
             letterSpacing: 0.8,
           ),
         ),
@@ -267,12 +270,12 @@ class PublicFooter extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'COMPANY & TRUST',
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
-            color: AppColors.arcticBlue,
+            color: AppColors.primaryOf(context),
             letterSpacing: 0.8,
           ),
         ),
@@ -303,10 +306,10 @@ class _FooterLink extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 2),
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w400,
-              color: AppColors.silver,
+              color: AppColors.textSecondaryOf(context),
             ),
           ),
         ),
@@ -330,14 +333,14 @@ class _SocialIcon extends StatelessWidget {
         width: 32,
         height: 32,
         decoration: BoxDecoration(
-          color: AppColors.darkCard,
+          color: AppColors.cardOf(context),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AppColors.darkBorderSubtle),
+          border: Border.all(color: AppColors.borderSubtleOf(context)),
         ),
         child: Icon(
           icon,
           size: 15,
-          color: AppColors.silver,
+          color: AppColors.textSecondaryOf(context),
         ),
       ),
     );

@@ -17,29 +17,30 @@ class GhostButton extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(14),
-        hoverColor: Colors.white.withValues(alpha: .06),
-        splashColor: AppColors.primary.withValues(alpha: .10),
+        hoverColor: AppColors.cardMutedOf(context),
+        splashColor: AppColors.primaryOf(context).withValues(alpha: .10),
         child: Ink(
           height: 44,
           padding: const EdgeInsets.symmetric(horizontal: 16),
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: .02),
+            color: AppColors.cardOf(context),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: AppColors.borderOf(context)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[
-                Icon(icon, size: 18, color: AppColors.textSecondary),
+                Icon(icon, size: 18, color: AppColors.textSecondaryOf(context)),
                 const SizedBox(width: 8),
               ],
               Text(
                 label,
-                style: AppTextStyles.t(
+                style: AppTextStyles.of(
+                  context,
                   14,
                   w: FontWeight.w600,
-                  c: AppColors.textPrimary,
+                  c: AppColors.textOf(context),
                 ),
               ),
             ],
@@ -96,34 +97,36 @@ class _StudioChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final primary = AppColors.primaryOf(context);
     return Material(
       color: Colors.transparent,
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(20),
-        hoverColor: AppColors.primary.withValues(alpha: .06),
-        splashColor: AppColors.primary.withValues(alpha: .12),
+        hoverColor: primary.withValues(alpha: .06),
+        splashColor: primary.withValues(alpha: .12),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
             color: isSelected
-                ? AppColors.primary.withValues(alpha: .16)
+                ? primary.withValues(alpha: .14)
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: isSelected
-                  ? AppColors.primary.withValues(alpha: .55)
-                  : AppColors.border,
+                  ? primary.withValues(alpha: .55)
+                  : AppColors.borderOf(context),
             ),
           ),
           child: Text(
             label,
-            style: AppTextStyles.t(
+            style: AppTextStyles.of(
+              context,
               13,
               w: FontWeight.w600,
-              c: isSelected ? AppColors.primary : AppColors.textSecondary,
+              c: isSelected ? primary : AppColors.textSecondaryOf(context),
             ),
           ),
         ),

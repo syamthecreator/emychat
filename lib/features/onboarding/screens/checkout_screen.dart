@@ -88,17 +88,17 @@ class _CheckoutView extends StatelessWidget {
                         height: 34,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8),
-                          color: AppColors.surface,
-                          border: Border.all(color: AppColors.border),
+                          color: AppColors.cardOf(context),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
                         padding: const EdgeInsets.all(6),
                         child: Image.asset(
                           AssetConstants.aLogo,
                           fit: BoxFit.contain,
                           errorBuilder: (context, error, stackTrace) =>
-                              const Icon(
+                              Icon(
                                 RemixIcons.apps_2_fill,
-                                color: AppColors.primary,
+                                color: AppColors.primaryOf(context),
                                 size: 18,
                               ),
                         ),
@@ -112,7 +112,7 @@ class _CheckoutView extends StatelessWidget {
                               style: AppTextStyles.t(
                                 20,
                                 w: FontWeight.w700,
-                                c: AppColors.textPrimary,
+                                c: AppColors.textOf(context),
                               ),
                             ),
                             TextSpan(
@@ -120,7 +120,7 @@ class _CheckoutView extends StatelessWidget {
                               style: AppTextStyles.t(
                                 20,
                                 w: FontWeight.w700,
-                                c: AppColors.primary,
+                                c: AppColors.primaryOf(context),
                               ),
                             ),
                           ],
@@ -228,9 +228,9 @@ class _CheckoutView extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(26),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.cardOf(context),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -243,7 +243,7 @@ class _CheckoutView extends StatelessWidget {
                 style: AppTextStyles.t(
                   11,
                   w: FontWeight.w700,
-                  c: AppColors.primary,
+                  c: AppColors.primaryOf(context),
                   ls: 1.0,
                 ),
               ),
@@ -254,7 +254,7 @@ class _CheckoutView extends StatelessWidget {
                   style: AppTextStyles.t(
                     12,
                     w: FontWeight.w600,
-                    c: AppColors.primary,
+                    c: AppColors.primaryOf(context),
                   ),
                 ),
               ),
@@ -267,12 +267,12 @@ class _CheckoutView extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.15),
+                  color: AppColors.primaryOf(context).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
+                child: Icon(
                   RemixIcons.sparkling_line,
-                  color: AppColors.primary,
+                  color: AppColors.primaryOf(context),
                   size: 22,
                 ),
               ),
@@ -286,14 +286,14 @@ class _CheckoutView extends StatelessWidget {
                       style: AppTextStyles.t(
                         18,
                         w: FontWeight.w700,
-                        c: AppColors.textPrimary,
+                        c: AppColors.textOf(context),
                       ),
                     ),
                     Text(
                       isYearly
                           ? 'Annual Billing (Save 20%)'
                           : 'Monthly Billing',
-                      style: AppTextStyles.t(12, c: AppColors.textSecondary),
+                      style: AppTextStyles.t(12, c: AppColors.textSecondaryOf(context)),
                     ),
                   ],
                 ),
@@ -305,15 +305,15 @@ class _CheckoutView extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: AppColors.surfaceVariant,
+                color: AppColors.cardMutedOf(context),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     RemixIcons.building_4_line,
                     size: 14,
-                    color: AppColors.textMuted,
+                    color: AppColors.textMutedOf(context),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -322,7 +322,7 @@ class _CheckoutView extends StatelessWidget {
                       style: AppTextStyles.t(
                         12,
                         w: FontWeight.w500,
-                        c: AppColors.textSecondary,
+                        c: AppColors.textSecondaryOf(context),
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -332,7 +332,7 @@ class _CheckoutView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
           ],
-          const Divider(color: AppColors.divider),
+          Divider(color: AppColors.dividerOf(context)),
           const SizedBox(height: 14),
           _PriceRow(
             label: 'Plan Subtotal',
@@ -349,7 +349,7 @@ class _CheckoutView extends StatelessWidget {
               isDiscount: true,
             ),
           const SizedBox(height: 10),
-          const Divider(color: AppColors.divider),
+          Divider(color: AppColors.dividerOf(context)),
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -360,7 +360,7 @@ class _CheckoutView extends StatelessWidget {
                   style: AppTextStyles.t(
                     16,
                     w: FontWeight.w700,
-                    c: AppColors.textPrimary,
+                    c: AppColors.textOf(context),
                   ),
                 ),
               ),
@@ -370,7 +370,7 @@ class _CheckoutView extends StatelessWidget {
                 style: AppTextStyles.t(
                   24,
                   w: FontWeight.w800,
-                  c: AppColors.primary,
+                  c: AppColors.primaryOf(context),
                 ),
               ),
             ],
@@ -379,7 +379,7 @@ class _CheckoutView extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AppColors.surfaceVariant.withValues(alpha: 0.6),
+              color: AppColors.cardMutedOf(context).withValues(alpha: 0.6),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
@@ -396,7 +396,7 @@ class _CheckoutView extends StatelessWidget {
                     style: AppTextStyles.t(
                       11,
                       w: FontWeight.w400,
-                      c: AppColors.textSecondary,
+                      c: AppColors.textSecondaryOf(context),
                     ),
                   ),
                 ),
@@ -412,9 +412,9 @@ class _CheckoutView extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(26),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.cardOf(context),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -427,19 +427,19 @@ class _CheckoutView extends StatelessWidget {
                 style: AppTextStyles.t(
                   11,
                   w: FontWeight.w700,
-                  c: AppColors.primary,
+                  c: AppColors.primaryOf(context),
                   ls: 1.0,
                 ),
               ),
               Row(
-                children: const [
+                children: [
                   Icon(
                     RemixIcons.bank_card_line,
                     size: 18,
-                    color: AppColors.primary,
+                    color: AppColors.primaryOf(context),
                   ),
-                  SizedBox(width: 6),
-                  Icon(
+                  const SizedBox(width: 6),
+                  const Icon(
                     RemixIcons.shield_check_line,
                     size: 18,
                     color: AppColors.success,
@@ -456,31 +456,31 @@ class _CheckoutView extends StatelessWidget {
             style: AppTextStyles.t(
               11,
               w: FontWeight.w700,
-              c: AppColors.textSecondary,
+              c: AppColors.textSecondaryOf(context),
               ls: 0.8,
             ),
           ),
           const SizedBox(height: 8),
           TextField(
             controller: checkout.cardNumberCtrl,
-            cursorColor: AppColors.primary,
-            style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
+            cursorColor: AppColors.primaryOf(context),
+            style: TextStyle(color: AppColors.textOf(context), fontSize: 14),
             decoration: InputDecoration(
-              prefixIcon: const Icon(
+              prefixIcon: Icon(
                 RemixIcons.bank_card_2_line,
                 size: 18,
-                color: AppColors.textMuted,
+                color: AppColors.textMutedOf(context),
               ),
-              suffixIcon: const Padding(
+              suffixIcon: Padding(
                 padding: EdgeInsets.all(12),
                 child: Icon(
                   RemixIcons.visa_line,
                   size: 24,
-                  color: AppColors.textPrimary,
+                  color: AppColors.textOf(context),
                 ),
               ),
               filled: true,
-              fillColor: AppColors.surfaceVariant,
+              fillColor: AppColors.cardMutedOf(context),
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
                 vertical: 14,
@@ -491,12 +491,12 @@ class _CheckoutView extends StatelessWidget {
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: AppColors.border),
+                borderSide: BorderSide(color: AppColors.borderOf(context)),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(
-                  color: AppColors.primary,
+                borderSide: BorderSide(
+                  color: AppColors.primaryOf(context),
                   width: 1.5,
                 ),
               ),
@@ -517,27 +517,27 @@ class _CheckoutView extends StatelessWidget {
                       style: AppTextStyles.t(
                         11,
                         w: FontWeight.w700,
-                        c: AppColors.textSecondary,
+                        c: AppColors.textSecondaryOf(context),
                         ls: 0.8,
                       ),
                     ),
                     const SizedBox(height: 8),
                     TextField(
                       controller: checkout.expiryCtrl,
-                      cursorColor: AppColors.primary,
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
+                      cursorColor: AppColors.primaryOf(context),
+                      style: TextStyle(
+                        color: AppColors.textOf(context),
                         fontSize: 14,
                       ),
                       decoration: InputDecoration(
                         hintText: 'MM/YY',
-                        prefixIcon: const Icon(
+                        prefixIcon: Icon(
                           RemixIcons.calendar_line,
                           size: 18,
-                          color: AppColors.textMuted,
+                          color: AppColors.textMutedOf(context),
                         ),
                         filled: true,
-                        fillColor: AppColors.surfaceVariant,
+                        fillColor: AppColors.cardMutedOf(context),
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 14,
@@ -548,12 +548,12 @@ class _CheckoutView extends StatelessWidget {
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: AppColors.border),
+                          borderSide: BorderSide(color: AppColors.borderOf(context)),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(
-                            color: AppColors.primary,
+                          borderSide: BorderSide(
+                            color: AppColors.primaryOf(context),
                             width: 1.5,
                           ),
                         ),
@@ -572,27 +572,27 @@ class _CheckoutView extends StatelessWidget {
                       style: AppTextStyles.t(
                         11,
                         w: FontWeight.w700,
-                        c: AppColors.textSecondary,
+                        c: AppColors.textSecondaryOf(context),
                         ls: 0.8,
                       ),
                     ),
                     const SizedBox(height: 8),
                     TextField(
                       controller: checkout.cvcCtrl,
-                      cursorColor: AppColors.primary,
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
+                      cursorColor: AppColors.primaryOf(context),
+                      style: TextStyle(
+                        color: AppColors.textOf(context),
                         fontSize: 14,
                       ),
                       decoration: InputDecoration(
                         hintText: '123',
-                        prefixIcon: const Icon(
+                        prefixIcon: Icon(
                           RemixIcons.lock_password_line,
                           size: 18,
-                          color: AppColors.textMuted,
+                          color: AppColors.textMutedOf(context),
                         ),
                         filled: true,
-                        fillColor: AppColors.surfaceVariant,
+                        fillColor: AppColors.cardMutedOf(context),
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 14,
@@ -603,12 +603,12 @@ class _CheckoutView extends StatelessWidget {
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: AppColors.border),
+                          borderSide: BorderSide(color: AppColors.borderOf(context)),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(
-                            color: AppColors.primary,
+                          borderSide: BorderSide(
+                            color: AppColors.primaryOf(context),
                             width: 1.5,
                           ),
                         ),
@@ -628,24 +628,24 @@ class _CheckoutView extends StatelessWidget {
             style: AppTextStyles.t(
               11,
               w: FontWeight.w700,
-              c: AppColors.textSecondary,
+              c: AppColors.textSecondaryOf(context),
               ls: 0.8,
             ),
           ),
           const SizedBox(height: 8),
           TextField(
             controller: checkout.cardholderCtrl,
-            cursorColor: AppColors.primary,
-            style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
+            cursorColor: AppColors.primaryOf(context),
+            style: TextStyle(color: AppColors.textOf(context), fontSize: 14),
             decoration: InputDecoration(
               hintText: 'Name on card',
-              prefixIcon: const Icon(
+              prefixIcon: Icon(
                 RemixIcons.user_3_line,
                 size: 18,
-                color: AppColors.textMuted,
+                color: AppColors.textMutedOf(context),
               ),
               filled: true,
-              fillColor: AppColors.surfaceVariant,
+              fillColor: AppColors.cardMutedOf(context),
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
                 vertical: 14,
@@ -656,12 +656,12 @@ class _CheckoutView extends StatelessWidget {
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: AppColors.border),
+                borderSide: BorderSide(color: AppColors.borderOf(context)),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(
-                  color: AppColors.primary,
+                borderSide: BorderSide(
+                  color: AppColors.primaryOf(context),
                   width: 1.5,
                 ),
               ),
@@ -675,10 +675,10 @@ class _CheckoutView extends StatelessWidget {
             width: double.infinity,
             height: 48,
             child: checkout.isSimulatingPayment
-                ? const Center(
+                ? Center(
                     child: CircularProgressIndicator(
                       strokeWidth: 2.5,
-                      valueColor: AlwaysStoppedAnimation(AppColors.primary),
+                      valueColor: AlwaysStoppedAnimation(AppColors.primaryOf(context)),
                     ),
                   )
                 : GradientButton(
@@ -717,7 +717,7 @@ class _PriceRow extends StatelessWidget {
               style: AppTextStyles.t(
                 13,
                 w: FontWeight.w400,
-                c: isDiscount ? AppColors.success : AppColors.textSecondary,
+                c: isDiscount ? AppColors.success : AppColors.textSecondaryOf(context),
               ),
             ),
           ),
@@ -727,7 +727,7 @@ class _PriceRow extends StatelessWidget {
             style: AppTextStyles.t(
               13,
               w: FontWeight.w600,
-              c: isDiscount ? AppColors.success : AppColors.textPrimary,
+              c: isDiscount ? AppColors.success : AppColors.textOf(context),
             ),
           ),
         ],

@@ -128,13 +128,15 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    final isDark = AppColors.isDark(context);
+    final primary = AppColors.primaryOf(context);
     return Scaffold(
       backgroundColor: AppColors.bg(context),
       body: Stack(
         fit: StackFit.expand,
         children: [
           // 1. Grid Background
-          const CustomPaint(painter: _SplashGridPainter()),
+          CustomPaint(painter: _SplashGridPainter(isDark: isDark)),
 
           // 2. Ambient Dual Radial Glow
           Positioned(
@@ -219,10 +221,11 @@ class _SplashScreenState extends State<SplashScreen>
                           errorBuilder: (context, error, stackTrace) {
                             return Text(
                               'emychat',
-                              style: AppTextStyles.t(
+                              style: AppTextStyles.of(
+                                context,
                                 38,
                                 w: FontWeight.w800,
-                                c: AppColors.textPrimary,
+                                c: AppColors.textOf(context),
                               ),
                             );
                           },
@@ -253,13 +256,13 @@ class _SplashScreenState extends State<SplashScreen>
                               ),
                             ],
                           ),
-                          child: const Text(
+                          child: Text(
                             'MESSAGING AUTOMATION',
                             style: TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 2.2,
-                              color: AppColors.paletteNeonCyan,
+                              color: primary,
                             ),
                           ),
                         ),
@@ -281,7 +284,7 @@ class _SplashScreenState extends State<SplashScreen>
                         width: 220,
                         height: 4,
                         decoration: BoxDecoration(
-                          color: AppColors.surfaceVariant,
+                          color: AppColors.cardMutedOf(context),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: AnimatedBuilder(
@@ -324,9 +327,10 @@ class _SplashScreenState extends State<SplashScreen>
                             child: Text(
                               statusText,
                               key: ValueKey(statusText),
-                              style: AppTextStyles.t(
+                              style: AppTextStyles.of(
+                                context,
                                 12.5,
-                                c: AppColors.textSecondary,
+                                c: AppColors.textSecondaryOf(context),
                                 w: FontWeight.w500,
                               ),
                             ),
@@ -352,7 +356,7 @@ class _SplashScreenState extends State<SplashScreen>
                   fontSize: 10,
                   letterSpacing: 1.6,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textMuted.withValues(alpha: 0.6),
+                  color: AppColors.textMutedOf(context).withValues(alpha: 0.7),
                 ),
               ),
             ),
@@ -364,12 +368,14 @@ class _SplashScreenState extends State<SplashScreen>
 }
 
 class _SplashGridPainter extends CustomPainter {
-  const _SplashGridPainter();
+  const _SplashGridPainter({this.isDark = true});
+  final bool isDark;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final lineColor = isDark ? AppColors.darkDivider : AppColors.lightBorder;
     final paint = Paint()
-      ..color = AppColors.divider.withValues(alpha: 0.45)
+      ..color = lineColor.withValues(alpha: isDark ? 0.45 : 0.35)
       ..strokeWidth = 1;
 
     const step = 32.0;
@@ -383,5 +389,5 @@ class _SplashGridPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _SplashGridPainter oldDelegate) => oldDelegate.isDark != isDark;
 }

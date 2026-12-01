@@ -34,7 +34,7 @@ class StatusBadge extends StatelessWidget {
   final Color? customColor;
   final bool isSmall;
 
-  Color get _color {
+  Color _colorOf(BuildContext context) {
     if (customColor != null) return customColor!;
     return switch (type) {
       StatusType.active ||
@@ -44,17 +44,17 @@ class StatusBadge extends StatelessWidget {
       StatusType.warning ||
       StatusType.reconnectRequired => AppColors.warning,
       StatusType.error => AppColors.error,
-      StatusType.highlight => AppColors.arcticBlue,
+      StatusType.highlight => AppColors.primaryOf(context),
       StatusType.disconnected ||
       StatusType.closed ||
       StatusType.resolved ||
-      StatusType.neutral => AppColors.textMuted,
+      StatusType.neutral => AppColors.textMutedOf(context),
     };
   }
 
   @override
   Widget build(BuildContext context) {
-    final color = _color;
+    final color = _colorOf(context);
 
     return Container(
       padding: EdgeInsets.symmetric(

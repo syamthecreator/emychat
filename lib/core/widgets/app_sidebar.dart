@@ -254,12 +254,12 @@ class AppSidebar extends StatelessWidget {
                           message: '$userName ($userEmail)',
                           child: CircleAvatar(
                             radius: 14,
-                            backgroundColor: AppColors.sapphireBlue
-                                .withValues(alpha: 0.2),
+                            backgroundColor: AppColors.primaryOf(context)
+                                .withValues(alpha: 0.18),
                             child: Text(
                               userInitials,
-                              style: const TextStyle(
-                                color: AppColors.arcticBlue,
+                              style: TextStyle(
+                                color: AppColors.primaryOf(context),
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -522,14 +522,14 @@ class _ActionItem extends StatelessWidget {
     required this.label,
     required this.compact,
     required this.onTap,
-    this.color = AppColors.textSecondary,
+    this.color,
   });
 
   final IconData icon;
   final String label;
   final bool compact;
   final VoidCallback onTap;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -538,7 +538,7 @@ class _ActionItem extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),
-        hoverColor: AppColors.surfaceMuted,
+        hoverColor: AppColors.cardMutedOf(context),
         child: Container(
           height: 36,
           padding: EdgeInsets.symmetric(horizontal: compact ? 0 : 10),
@@ -547,7 +547,7 @@ class _ActionItem extends StatelessWidget {
                 ? MainAxisAlignment.center
                 : MainAxisAlignment.start,
             children: [
-              Icon(icon, size: 16, color: color),
+              Icon(icon, size: 16, color: color ?? AppColors.textSecondaryOf(context)),
               if (!compact) ...[
                 const SizedBox(width: 10),
                 Expanded(
@@ -556,7 +556,7 @@ class _ActionItem extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: color,
+                      color: color ?? AppColors.textSecondaryOf(context),
                       fontSize: 12.5,
                       fontWeight: FontWeight.w500,
                     ),

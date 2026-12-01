@@ -58,10 +58,10 @@ class ChannelScreen extends StatelessWidget {
       showDialog(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          backgroundColor: AppColors.card,
+          backgroundColor: AppColors.cardOf(context),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: AppColors.border),
+            side: BorderSide(color: AppColors.borderOf(context)),
           ),
           title: Row(
             children: [
@@ -74,7 +74,7 @@ class ChannelScreen extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Disconnect WhatsApp',
-                  style: AppTextStyles.t(18, w: FontWeight.w700),
+                  style: AppTextStyles.of(context, 18, w: FontWeight.w700),
                 ),
               ),
             ],
@@ -82,14 +82,23 @@ class ChannelScreen extends StatelessWidget {
           content: Text(
             'Are you sure you want to disconnect $name? '
             'This will gracefully unlink the session from your WhatsApp account.',
-            style: AppTextStyles.t(14, c: AppColors.textSecondary, h: 1.5),
+            style: AppTextStyles.of(
+              context,
+              14,
+              c: AppColors.textSecondaryOf(context),
+              h: 1.5,
+            ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
               child: Text(
                 'Cancel',
-                style: AppTextStyles.t(14, c: AppColors.textSecondary),
+                style: AppTextStyles.of(
+                  context,
+                  14,
+                  c: AppColors.textSecondaryOf(context),
+                ),
               ),
             ),
             GradientButton(
@@ -167,10 +176,12 @@ class ChannelScreen extends StatelessWidget {
 
         // 3. Main Connected Channel Cards (Real values only)
         if (channelController.isLoading && !channelController.hasLoadedOnce)
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 40),
             child: Center(
-              child: CircularProgressIndicator(color: AppColors.primary),
+              child: CircularProgressIndicator(
+                color: AppColors.primaryOf(context),
+              ),
             ),
           )
         else
@@ -232,15 +243,7 @@ class _ChannelHeroBanner extends StatelessWidget {
     return StudioCard(
       hoverable: false,
       padding: const EdgeInsets.all(26),
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          AppColors.primary.withValues(alpha: .14),
-          const Color(0xFF0E1726),
-          const Color(0xFF070C15),
-        ],
-      ),
+
       child: LayoutBuilder(
         builder: (context, c) {
           final isWide = c.maxWidth > 880;
@@ -257,14 +260,14 @@ class _ChannelHeroBanner extends StatelessWidget {
                         : 'No Channels Connected',
                     color: waConnected
                         ? AppColors.waColor
-                        : AppColors.textMuted,
+                        : AppColors.textMutedOf(context),
                     icon: waConnected
                         ? RemixIcons.checkbox_circle_line
                         : RemixIcons.links_line,
                   ),
-                  const StudioPill(
+                  StudioPill(
                     'WhatsApp Web Protocol',
-                    color: AppColors.accent,
+                    color: AppColors.primaryOf(context),
                     icon: RemixIcons.cloud_line,
                   ),
                 ],
@@ -272,14 +275,20 @@ class _ChannelHeroBanner extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 'WhatsApp Channel Management',
-                style: AppTextStyles.t(28, w: FontWeight.w700, ls: -.8),
+                style: AppTextStyles.of(
+                  context,
+                  28,
+                  w: FontWeight.w700,
+                  ls: -.8,
+                ),
               ),
               const SizedBox(height: 8),
               Text(
                 'Connect and manage your WhatsApp accounts via QR Code multi-device protocol to automate conversations, customer journeys, and support in real time.',
-                style: AppTextStyles.t(
+                style: AppTextStyles.of(
+                  context,
                   14.5,
-                  c: AppColors.textSecondary,
+                  c: AppColors.textSecondaryOf(context),
                   h: 1.5,
                 ),
               ),
@@ -307,9 +316,15 @@ class _ChannelHeroBanner extends StatelessWidget {
             width: 320,
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .03),
+              color: AppColors.isDark(context)
+                  ? Colors.white.withValues(alpha: .03)
+                  : AppColors.cardMutedOf(context),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.white.withValues(alpha: .08)),
+              border: Border.all(
+                color: AppColors.isDark(context)
+                    ? Colors.white.withValues(alpha: .08)
+                    : AppColors.borderSubtleOf(context),
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -319,7 +334,7 @@ class _ChannelHeroBanner extends StatelessWidget {
                   children: [
                     Text(
                       'Live Channel Status',
-                      style: AppTextStyles.t(14, w: FontWeight.w700),
+                      style: AppTextStyles.of(context, 14, w: FontWeight.w700),
                     ),
                     Container(
                       width: 8,
@@ -327,7 +342,7 @@ class _ChannelHeroBanner extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: waConnected
                             ? AppColors.success
-                            : AppColors.textMuted,
+                            : AppColors.textMutedOf(context),
                         shape: BoxShape.circle,
                         boxShadow: waConnected
                             ? [
@@ -351,9 +366,9 @@ class _ChannelHeroBanner extends StatelessWidget {
                   value: waConnected ? waHandle : 'Disconnected',
                 ),
                 const SizedBox(height: 10),
-                const _StatusMiniRow(
+                _StatusMiniRow(
                   icon: RemixIcons.shield_check_line,
-                  color: AppColors.primary,
+                  color: AppColors.primaryOf(context),
                   label: 'Auth Method',
                   value: 'Multi-Device QR Code',
                 ),
@@ -406,13 +421,20 @@ class _StatusMiniRow extends StatelessWidget {
       children: [
         Icon(icon, size: 16, color: color),
         const SizedBox(width: 8),
-        Text(label, style: AppTextStyles.t(12.5, c: AppColors.textSecondary)),
+        Text(
+          label,
+          style: AppTextStyles.of(
+            context,
+            12.5,
+            c: AppColors.textSecondaryOf(context),
+          ),
+        ),
         const Spacer(),
         Text(
           value,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: AppTextStyles.t(12.5, w: FontWeight.w600),
+          style: AppTextStyles.of(context, 12.5, w: FontWeight.w600),
         ),
       ],
     );
@@ -445,15 +467,7 @@ class _WhatsAppChannelCard extends StatelessWidget {
     return StudioCard(
       hoverable: true,
       padding: const EdgeInsets.all(28),
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          AppColors.waColor.withValues(alpha: .08),
-          const Color(0xFF0E1726),
-          const Color(0xFF070C15),
-        ],
-      ),
+
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -494,7 +508,11 @@ class _WhatsAppChannelCard extends StatelessWidget {
                             channel.displayName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.t(18, w: FontWeight.w700),
+                            style: AppTextStyles.of(
+                              context,
+                              18,
+                              w: FontWeight.w700,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -512,7 +530,11 @@ class _WhatsAppChannelCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       channel.displayPhoneNumber,
-                      style: AppTextStyles.t(13, c: AppColors.textSecondary),
+                      style: AppTextStyles.of(
+                        context,
+                        13,
+                        c: AppColors.textSecondaryOf(context),
+                      ),
                     ),
                   ],
                 ),
@@ -535,9 +557,15 @@ class _WhatsAppChannelCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .02),
+              color: AppColors.isDark(context)
+                  ? Colors.white.withValues(alpha: .02)
+                  : AppColors.cardMutedOf(context),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withValues(alpha: .06)),
+              border: Border.all(
+                color: AppColors.isDark(context)
+                    ? Colors.white.withValues(alpha: .06)
+                    : AppColors.borderSubtleOf(context),
+              ),
             ),
             child: Row(
               children: [
@@ -551,7 +579,9 @@ class _WhatsAppChannelCard extends StatelessWidget {
                 Container(
                   width: 1,
                   height: 36,
-                  color: Colors.white.withValues(alpha: .08),
+                  color: AppColors.isDark(context)
+                      ? Colors.white.withValues(alpha: .08)
+                      : AppColors.borderSubtleOf(context),
                   margin: const EdgeInsets.symmetric(horizontal: 14),
                 ),
                 Expanded(
@@ -568,19 +598,25 @@ class _WhatsAppChannelCard extends StatelessWidget {
           const SizedBox(height: 20),
 
           // Feature Badges
-          const Wrap(
+          Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               StudioPill('Anti-Ban Protection', color: AppColors.waColor),
-              StudioPill('Interactive Menus', color: AppColors.primary),
-              StudioPill('Full Media Support', color: AppColors.accent),
+              StudioPill(
+                'Interactive Menus',
+                color: AppColors.primaryOf(context),
+              ),
+              StudioPill(
+                'Full Media Support',
+                color: AppColors.primaryOf(context),
+              ),
               StudioPill('Zero Fees', color: AppColors.success),
             ],
           ),
 
           const SizedBox(height: 20),
-          const Divider(color: AppColors.border, height: 1),
+          Divider(color: AppColors.borderSubtleOf(context), height: 1),
           const SizedBox(height: 16),
 
           // Action row
@@ -622,15 +658,7 @@ class _EmptyWhatsAppChannelCard extends StatelessWidget {
     return StudioCard(
       hoverable: false,
       padding: const EdgeInsets.all(28),
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          AppColors.waColor.withValues(alpha: .06),
-          const Color(0xFF0E1726),
-          const Color(0xFF070C15),
-        ],
-      ),
+
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -648,12 +676,16 @@ class _EmptyWhatsAppChannelCard extends StatelessWidget {
                   children: [
                     Text(
                       'WhatsApp (Linked Device)',
-                      style: AppTextStyles.t(17, w: FontWeight.w700),
+                      style: AppTextStyles.of(context, 17, w: FontWeight.w700),
                     ),
                     const SizedBox(height: 3),
                     Text(
                       'Multi-Device QR Code · Instant Connection',
-                      style: AppTextStyles.t(12.5, c: AppColors.textMuted),
+                      style: AppTextStyles.of(
+                        context,
+                        12.5,
+                        c: AppColors.textMutedOf(context),
+                      ),
                     ),
                   ],
                 ),
@@ -668,7 +700,12 @@ class _EmptyWhatsAppChannelCard extends StatelessWidget {
           const SizedBox(height: 18),
           Text(
             'Link your physical WhatsApp or WhatsApp Business app in 15 seconds. Keep your phone number with zero Meta developer setup hurdles.',
-            style: AppTextStyles.t(13.5, c: AppColors.textSecondary, h: 1.45),
+            style: AppTextStyles.of(
+              context,
+              13.5,
+              c: AppColors.textSecondaryOf(context),
+              h: 1.45,
+            ),
           ),
           const SizedBox(height: 20),
           GradientButton(
@@ -702,7 +739,14 @@ class _IdCopyItem extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: AppTextStyles.t(11.5, c: AppColors.textMuted)),
+        Text(
+          label,
+          style: AppTextStyles.of(
+            context,
+            11.5,
+            c: AppColors.textMutedOf(context),
+          ),
+        ),
         const SizedBox(height: 4),
         Row(
           children: [
@@ -711,18 +755,18 @@ class _IdCopyItem extends StatelessWidget {
                 value,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.t(12.5, w: FontWeight.w600),
+                style: AppTextStyles.of(context, 12.5, w: FontWeight.w600),
               ),
             ),
             InkWell(
               onTap: onCopy,
               borderRadius: BorderRadius.circular(6),
-              child: const Padding(
+              child: Padding(
                 padding: EdgeInsets.all(4),
                 child: Icon(
                   RemixIcons.file_copy_line,
                   size: 14,
-                  color: AppColors.textSecondary,
+                  color: AppColors.textSecondaryOf(context),
                 ),
               ),
             ),

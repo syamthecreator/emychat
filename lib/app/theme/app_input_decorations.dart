@@ -27,4 +27,36 @@ abstract final class AppInputDecorations {
       borderSide: const BorderSide(color: AppColors.primary),
     ),
   );
+
+  static InputDecoration of(
+    BuildContext context,
+    String hint, {
+    IconData? icon,
+  }) => InputDecoration(
+    isDense: true,
+    filled: true,
+    fillColor: AppColors.inputOf(context),
+    hintText: hint,
+    hintStyle: AppTextStyles.of(
+      context,
+      13.5,
+      c: AppColors.textMutedOf(context),
+    ),
+    prefixIcon: icon == null
+        ? null
+        : Icon(icon, size: 18, color: AppColors.textMutedOf(context)),
+    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: AppColors.inputBorderOf(context)),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: AppColors.inputBorderOf(context)),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: AppColors.primaryOf(context), width: 1.5),
+    ),
+  );
 }

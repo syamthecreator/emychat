@@ -148,6 +148,24 @@ abstract final class AppColors {
   static Color textMutedOf(BuildContext context) =>
       isDark(context) ? textMuted : lightTextMuted;
 
+  static Color primaryOf(BuildContext context) =>
+      Theme.of(context).colorScheme.primary;
+
+  static Color onPrimaryOf(BuildContext context) =>
+      Theme.of(context).colorScheme.onPrimary;
+
+  static Color inputBorderOf(BuildContext context) =>
+      isDark(context) ? darkInputBorder : lightInputBorder;
+
+  static Color dividerOf(BuildContext context) =>
+      isDark(context) ? darkDivider : lightBorderSubtle;
+
+  static Color shadowOf(
+    BuildContext context, {
+    double darkAlpha = 0.45,
+    double lightAlpha = 0.08,
+  }) => Colors.black.withValues(alpha: isDark(context) ? darkAlpha : lightAlpha);
+
   // ═══════════════════════════════════════════════════════════════════════════
   // 8. GRADIENTS
   // ═══════════════════════════════════════════════════════════════════════════

@@ -16,4 +16,19 @@ abstract final class AppTextStyles {
     letterSpacing: ls,
     height: h,
   );
+
+  static TextStyle of(
+    BuildContext context,
+    double size, {
+    FontWeight w = FontWeight.w500,
+    Color? c,
+    double? ls,
+    double? h,
+  }) => TextStyle(
+    fontSize: size,
+    fontWeight: w,
+    color: c ?? AppColors.textOf(context),
+    letterSpacing: ls,
+    height: h,
+  );
 }

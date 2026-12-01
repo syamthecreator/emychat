@@ -24,7 +24,7 @@ class AuthScreen extends StatefulWidget {
 
 class _AuthScreenState extends State<AuthScreen> {
   // Pre-filled with requested default credentials for immediate one-tap login
-  final _usernameCtrl = TextEditingController(text: "syamthecreator");
+  final _usernameCtrl = TextEditingController(text: "syamthecreator@gmail.com");
   final _passwordCtrl = TextEditingController(text: "1234567890");
 
   final _otpCtrl = TextEditingController();
@@ -105,10 +105,10 @@ class _AuthScreenState extends State<AuthScreen> {
     if (ok) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: AppColors.surfaceVariant,
+          backgroundColor: AppColors.cardMutedOf(context),
           content: Text(
             auth.successMessage ?? 'Verification code sent to your email.',
-            style: const TextStyle(color: AppColors.textPrimary),
+            style: TextStyle(color: AppColors.textOf(context)),
           ),
         ),
       );
@@ -133,10 +133,10 @@ class _AuthScreenState extends State<AuthScreen> {
     if (ok) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: AppColors.surfaceVariant,
+          backgroundColor: AppColors.cardMutedOf(context),
           content: Text(
             auth.successMessage ?? 'Code verified successfully.',
-            style: const TextStyle(color: AppColors.textPrimary),
+            style: TextStyle(color: AppColors.textOf(context)),
           ),
         ),
       );
@@ -168,10 +168,10 @@ class _AuthScreenState extends State<AuthScreen> {
       _passwordCtrl.clear();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: AppColors.surfaceVariant,
+          backgroundColor: AppColors.cardMutedOf(context),
           content: Text(
             auth.successMessage ?? 'Password reset successfully!',
-            style: const TextStyle(color: AppColors.textPrimary),
+            style: TextStyle(color: AppColors.textOf(context)),
           ),
         ),
       );
@@ -194,7 +194,7 @@ class _AuthScreenState extends State<AuthScreen> {
     icon: Icon(
       hidden ? RemixIcons.eye_line : RemixIcons.eye_off_line,
       size: 20,
-      color: AppColors.textSecondary,
+      color: AppColors.textSecondaryOf(context),
     ),
   );
 
@@ -214,9 +214,12 @@ class _AuthScreenState extends State<AuthScreen> {
                     constraints: const BoxConstraints(maxWidth: 1000),
                     height: isWide ? 590 : null,
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: AppColors.cardOf(context),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.border, width: 1),
+                      border: Border.all(
+                        color: AppColors.borderOf(context),
+                        width: 1,
+                      ),
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: isWide
@@ -323,10 +326,11 @@ class _AuthScreenState extends State<AuthScreen> {
           children: [
             Text(
               "Don't have an account?",
-              style: AppTextStyles.t(
+              style: AppTextStyles.of(
+                context,
                 13,
                 w: FontWeight.w400,
-                c: AppColors.textSecondary,
+                c: AppColors.textSecondaryOf(context),
               ),
             ),
             const SizedBox(width: 6),
@@ -334,27 +338,15 @@ class _AuthScreenState extends State<AuthScreen> {
               onTap: () => Navigator.of(context).pushNamed(AppRouter.pricing),
               child: Text(
                 'Get Started',
-                style: AppTextStyles.t(
+                style: AppTextStyles.of(
+                  context,
                   13,
                   w: FontWeight.w700,
-                  c: AppColors.primary,
+                  c: AppColors.primaryOf(context),
                 ),
               ),
             ),
           ],
-        ),
-        const SizedBox(height: 12),
-        Center(
-          child: TextButton.icon(
-            onPressed: () =>
-                Navigator.of(context).pushReplacementNamed(AppRouter.landing),
-            icon: const Icon(RemixIcons.arrow_left_line, size: 14),
-            label: const Text('Back to Home'),
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.textMuted,
-              textStyle: AppTextStyles.t(12),
-            ),
-          ),
         ),
       ],
     );
@@ -435,7 +427,10 @@ class _AuthScreenState extends State<AuthScreen> {
               auth.canResend
                   ? 'Didn\'t receive code?'
                   : 'Resend in ${auth.timeText}',
-              style: const TextStyle(fontSize: 13, color: AppColors.textMuted),
+              style: TextStyle(
+                fontSize: 13,
+                color: AppColors.textMutedOf(context),
+              ),
             ),
             if (auth.canResend)
               AuthTextLink(label: 'Resend OTP', onTap: auth.resendOtp),
@@ -530,56 +525,20 @@ class _LogoPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surfaceMuted,
-        border: Border(right: BorderSide(color: AppColors.border)),
+      decoration: BoxDecoration(
+        color: AppColors.cardMutedOf(context),
+        border: Border(right: BorderSide(color: AppColors.borderOf(context))),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 40),
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // Official brand logo
-            Image.asset(
-              AssetConstants.emychatLogo,
-              fit: BoxFit.contain,
-              width: 240,
-              errorBuilder: (context, error, stackTrace) {
-                return RichText(
-                  text: const TextSpan(
-                    style: TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
-                    children: [TextSpan(text: 'emychat')],
-                  ),
-                );
-              },
-            ),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 10,
-                vertical: 3.5,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: AppColors.borderSubtle),
-              ),
-              child: const Text(
-                'MESSAGING AUTOMATION',
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.5,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            ),
-          ],
-        ),
+      clipBehavior: Clip.antiAlias,
+      child: Image.asset(
+        AppColors.isDark(context)
+            ? AssetConstants.authSideImage
+            : AssetConstants.authSideImageLight,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        height: double.infinity,
+        errorBuilder: (context, error, stackTrace) =>
+            Container(color: AppColors.cardMutedOf(context)),
       ),
     );
   }

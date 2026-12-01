@@ -8,11 +8,10 @@ class AuthBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(color: AppColors.background, child: child);
+    return Container(color: AppColors.bg(context), child: child);
   }
 }
 
-//
 class AuthHeader extends StatelessWidget {
   const AuthHeader({
     super.key,
@@ -31,9 +30,9 @@ class AuthHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const subStyle = TextStyle(
+    final subStyle = TextStyle(
       fontSize: 13.5,
-      color: AppColors.textSecondary,
+      color: AppColors.textSecondaryOf(context),
       height: 1.4,
     );
     return Row(
@@ -45,17 +44,17 @@ class AuthHeader extends StatelessWidget {
           decoration: BoxDecoration(
             color: green
                 ? AppColors.mint.withValues(alpha: 0.12)
-                : AppColors.surfaceMuted,
+                : AppColors.cardMutedOf(context),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: green
                   ? AppColors.mint.withValues(alpha: 0.25)
-                  : AppColors.border,
+                  : AppColors.borderOf(context),
             ),
           ),
           child: Icon(
             icon,
-            color: green ? AppColors.mint : AppColors.textPrimary,
+            color: green ? AppColors.success : AppColors.textOf(context),
             size: 20,
           ),
         ),
@@ -66,10 +65,10 @@ class AuthHeader extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: AppColors.textOf(context),
                   letterSpacing: -0.3,
                 ),
               ),
@@ -95,10 +94,10 @@ class AuthFieldLabel extends StatelessWidget {
     padding: const EdgeInsets.only(bottom: 6),
     child: Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 12.5,
         fontWeight: FontWeight.w500,
-        color: AppColors.textSecondary,
+        color: AppColors.textSecondaryOf(context),
       ),
     ),
   );
@@ -149,6 +148,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final primary = AppColors.primaryOf(context);
     return ListenableBuilder(
       listenable: _focusNode,
       builder: (context, _) {
@@ -156,11 +156,11 @@ class _AuthTextFieldState extends State<AuthTextField> {
         return Container(
           height: 42,
           decoration: BoxDecoration(
-            color: AppColors.inputFill,
+            color: AppColors.inputOf(context),
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
-              color: isFocused ? AppColors.accentPrimary : AppColors.inputBorder,
-              width: 1,
+              color: isFocused ? primary : AppColors.inputBorderOf(context),
+              width: isFocused ? 1.5 : 1,
             ),
           ),
           child: Row(
@@ -171,9 +171,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
                   child: Icon(
                     widget.prefixIcon,
                     size: 16,
-                    color: isFocused
-                        ? AppColors.accentPrimary
-                        : AppColors.textMuted,
+                    color: isFocused ? primary : AppColors.textMutedOf(context),
                   ),
                 ),
               ] else
@@ -189,19 +187,22 @@ class _AuthTextFieldState extends State<AuthTextField> {
                   textInputAction: widget.textInputAction,
                   onSubmitted: widget.onSubmitted,
                   maxLength: widget.maxLength,
-                  cursorColor: AppColors.accentPrimary,
+                  cursorColor: primary,
                   style: TextStyle(
                     fontSize: 13.5,
-                    color: AppColors.textPrimary,
+                    color: AppColors.textOf(context),
                     letterSpacing: widget.letterSpacing,
                   ),
                   decoration: InputDecoration(
                     border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    filled: false,
                     isDense: true,
                     counterText: '',
                     hintText: widget.hint,
-                    hintStyle: const TextStyle(
-                      color: AppColors.textMuted,
+                    hintStyle: TextStyle(
+                      color: AppColors.textMutedOf(context),
                       fontSize: 13,
                     ),
                   ),
@@ -240,12 +241,15 @@ class AuthButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final primary = AppColors.primaryOf(context);
+    final onPrimary = AppColors.onPrimaryOf(context);
+
     final text = Text(
       loading ? (loadingLabel ?? label) : label,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: const TextStyle(
-        color: AppColors.onPrimary,
+      style: TextStyle(
+        color: onPrimary,
         fontSize: 14,
         fontWeight: FontWeight.w600,
         letterSpacing: -0.1,
@@ -253,25 +257,26 @@ class AuthButton extends StatelessWidget {
     );
 
     final leading = loading
-        ? const SizedBox(
+        ? SizedBox(
             width: 16,
             height: 16,
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: AppColors.onPrimary,
+              color: onPrimary,
             ),
           )
-        : Icon(icon, color: AppColors.onPrimary, size: 17);
+        : Icon(icon, color: onPrimary, size: 17);
 
     return SizedBox(
       width: double.infinity,
       height: 42,
       child: Material(
-        color: AppColors.primary,
+        color: primary,
         borderRadius: BorderRadius.circular(8),
         child: InkWell(
           borderRadius: BorderRadius.circular(8),
-          hoverColor: Colors.white.withValues(alpha: 0.12),
+          hoverColor: (AppColors.isDark(context) ? Colors.white : Colors.black)
+              .withValues(alpha: 0.12),
           onTap: loading ? null : onPressed,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -303,6 +308,7 @@ class AuthTextLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final primary = AppColors.primaryOf(context);
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(6),
@@ -312,15 +318,15 @@ class AuthTextLink extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[
-              Icon(icon, size: 15, color: AppColors.textSecondary),
+              Icon(icon, size: 15, color: AppColors.textSecondaryOf(context)),
               const SizedBox(width: 5),
             ],
             Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: AppColors.accentPrimary,
+                color: primary,
               ),
             ),
           ],
@@ -339,22 +345,21 @@ class AuthDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(child: Divider(color: AppColors.border, thickness: 1)),
+        Expanded(child: Divider(color: AppColors.borderOf(context), thickness: 1)),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14),
           child: Text(
             label.toUpperCase(),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: AppColors.textMuted,
+              color: AppColors.textMutedOf(context),
               letterSpacing: 0.8,
             ),
           ),
         ),
-        const Expanded(child: Divider(color: AppColors.border, thickness: 1)),
+        Expanded(child: Divider(color: AppColors.borderOf(context), thickness: 1)),
       ],
     );
   }
 }
-

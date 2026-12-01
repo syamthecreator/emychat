@@ -58,17 +58,17 @@ class OnboardingCompleteScreen extends StatelessWidget {
                         height: 34,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8),
-                          color: AppColors.surface,
-                          border: Border.all(color: AppColors.border),
+                          color: AppColors.cardOf(context),
+                          border: Border.all(color: AppColors.borderOf(context)),
                         ),
                         padding: const EdgeInsets.all(6),
                         child: Image.asset(
                           AssetConstants.aLogo,
                           fit: BoxFit.contain,
                           errorBuilder: (context, error, stackTrace) =>
-                              const Icon(
+                              Icon(
                                 RemixIcons.apps_2_fill,
-                                color: AppColors.primary,
+                                color: AppColors.primaryOf(context),
                                 size: 18,
                               ),
                         ),
@@ -82,7 +82,7 @@ class OnboardingCompleteScreen extends StatelessWidget {
                               style: AppTextStyles.t(
                                 20,
                                 w: FontWeight.w700,
-                                c: AppColors.textPrimary,
+                                c: AppColors.textOf(context),
                               ),
                             ),
                             TextSpan(
@@ -90,7 +90,7 @@ class OnboardingCompleteScreen extends StatelessWidget {
                               style: AppTextStyles.t(
                                 20,
                                 w: FontWeight.w700,
-                                c: AppColors.primary,
+                                c: AppColors.primaryOf(context),
                               ),
                             ),
                           ],
@@ -110,9 +110,9 @@ class OnboardingCompleteScreen extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.all(isMobile ? 20 : 32),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: AppColors.cardOf(context),
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: AppColors.borderOf(context)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,7 +150,7 @@ class OnboardingCompleteScreen extends StatelessWidget {
                                     style: AppTextStyles.t(
                                       22,
                                       w: FontWeight.w800,
-                                      c: AppColors.textPrimary,
+                                      c: AppColors.textOf(context),
                                     ),
                                   ),
                                   const SizedBox(height: 4),
@@ -160,7 +160,7 @@ class OnboardingCompleteScreen extends StatelessWidget {
                                         : 'Subscription activated & workspace configured.',
                                     style: AppTextStyles.t(
                                       13,
-                                      c: AppColors.textSecondary,
+                                      c: AppColors.textSecondaryOf(context),
                                     ),
                                   ),
                                 ],
@@ -170,7 +170,7 @@ class OnboardingCompleteScreen extends StatelessWidget {
                         ),
 
                         const SizedBox(height: 24),
-                        const Divider(color: AppColors.divider),
+                        Divider(color: AppColors.dividerOf(context)),
                         const SizedBox(height: 20),
 
                         Text(
@@ -178,7 +178,7 @@ class OnboardingCompleteScreen extends StatelessWidget {
                           style: AppTextStyles.t(
                             11,
                             w: FontWeight.w700,
-                            c: AppColors.primary,
+                            c: AppColors.primaryOf(context),
                             ls: 1.0,
                           ),
                         ),
@@ -188,7 +188,7 @@ class OnboardingCompleteScreen extends StatelessWidget {
                           style: AppTextStyles.t(
                             13,
                             w: FontWeight.w400,
-                            c: AppColors.textSecondary,
+                            c: AppColors.textSecondaryOf(context),
                           ),
                         ),
 
@@ -236,7 +236,7 @@ class OnboardingCompleteScreen extends StatelessWidget {
                           title: '4. Configure WhatsApp Automation',
                           subtitle: 'Create keyword triggers, welcome flows & quick replies',
                           icon: RemixIcons.magic_line,
-                          accentColor: AppColors.primary,
+                          accentColor: AppColors.primaryOf(context),
                           actionLabel: 'Create Rule',
                           onAction: () => _goToDashboard(
                             context,
@@ -277,9 +277,9 @@ class OnboardingCompleteScreen extends StatelessWidget {
                               child: OutlinedButton(
                                 onPressed: () => _goToDashboard(context),
                                 style: OutlinedButton.styleFrom(
-                                  foregroundColor: AppColors.textSecondary,
-                                  side: const BorderSide(
-                                    color: AppColors.border,
+                                  foregroundColor: AppColors.textSecondaryOf(context),
+                                  side: BorderSide(
+                                    color: AppColors.borderOf(context),
                                   ),
                                   padding: const EdgeInsets.symmetric(
                                     vertical: 14,
@@ -337,12 +337,12 @@ class _ChecklistTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surfaceVariant.withValues(alpha: 0.6),
+        color: AppColors.cardMutedOf(context).withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: isCompleted
               ? AppColors.success.withValues(alpha: 0.3)
-              : AppColors.border,
+              : AppColors.borderOf(context),
         ),
       ),
       child: Row(
@@ -354,9 +354,9 @@ class _ChecklistTile extends StatelessWidget {
               shape: BoxShape.circle,
               color: isCompleted
                   ? AppColors.success.withValues(alpha: 0.15)
-                  : AppColors.surface,
+                  : AppColors.cardOf(context),
               border: Border.all(
-                color: isCompleted ? AppColors.success : AppColors.border,
+                color: isCompleted ? AppColors.success : AppColors.borderOf(context),
               ),
             ),
             child: Icon(
@@ -364,7 +364,7 @@ class _ChecklistTile extends StatelessWidget {
               size: 16,
               color: isCompleted
                   ? AppColors.success
-                  : accentColor ?? AppColors.textMuted,
+                  : accentColor ?? AppColors.textMutedOf(context),
             ),
           ),
           const SizedBox(width: 14),
@@ -378,8 +378,8 @@ class _ChecklistTile extends StatelessWidget {
                     14,
                     w: FontWeight.w600,
                     c: isCompleted
-                        ? AppColors.textPrimary
-                        : AppColors.textPrimary,
+                        ? AppColors.textOf(context)
+                        : AppColors.textOf(context),
                   ),
                 ),
                 Text(
@@ -387,7 +387,7 @@ class _ChecklistTile extends StatelessWidget {
                   style: AppTextStyles.t(
                     12,
                     w: FontWeight.w400,
-                    c: AppColors.textSecondary,
+                    c: AppColors.textSecondaryOf(context),
                   ),
                 ),
               ],
@@ -398,7 +398,7 @@ class _ChecklistTile extends StatelessWidget {
             TextButton(
               onPressed: onAction,
               style: TextButton.styleFrom(
-                foregroundColor: accentColor ?? AppColors.primary,
+                foregroundColor: accentColor ?? AppColors.primaryOf(context),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
                   vertical: 6,
@@ -409,7 +409,7 @@ class _ChecklistTile extends StatelessWidget {
                 style: AppTextStyles.t(
                   12,
                   w: FontWeight.w600,
-                  c: accentColor ?? AppColors.primary,
+                  c: accentColor ?? AppColors.primaryOf(context),
                 ),
               ),
             ),

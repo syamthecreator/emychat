@@ -29,13 +29,13 @@ class AnalyticsScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Column(
+                    Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           'Analytics & Performance',
                           style: TextStyle(
-                            color: AppColors.textPrimary,
+                            color: AppColors.textOf(context),
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
                             letterSpacing: -0.4,
@@ -45,7 +45,7 @@ class AnalyticsScreen extends StatelessWidget {
                         Text(
                           'Real-time metrics for delivery latency, volume, and AI auto-resolution.',
                           style: TextStyle(
-                            color: AppColors.textSecondary,
+                            color: AppColors.textSecondaryOf(context),
                             fontSize: 13,
                           ),
                         ),
@@ -56,15 +56,15 @@ class AnalyticsScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(3),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceMuted,
+                        color: AppColors.cardMutedOf(context),
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AppColors.border),
+                        border: Border.all(color: AppColors.borderOf(context)),
                       ),
                       child: Row(
                         children: [
-                          _buildRangeOption(analyticsProvider, '7 Days', '7d'),
-                          _buildRangeOption(analyticsProvider, '30 Days', '30d'),
-                          _buildRangeOption(analyticsProvider, '90 Days', '90d'),
+                          _buildRangeOption(context, analyticsProvider, '7 Days', '7d'),
+                          _buildRangeOption(context, analyticsProvider, '30 Days', '30d'),
+                          _buildRangeOption(context, analyticsProvider, '90 Days', '90d'),
                         ],
                       ),
                     ),
@@ -132,7 +132,7 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildRangeOption(AnalyticsProvider provider, String label, String key) {
+  Widget _buildRangeOption(BuildContext context, AnalyticsProvider provider, String label, String key) {
     final isSelected = provider.selectedRange == key;
     return InkWell(
       onTap: () => provider.setSelectedRange(key),
@@ -140,13 +140,13 @@ class AnalyticsScreen extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.surface : Colors.transparent,
+          color: isSelected ? AppColors.cardOf(context) : Colors.transparent,
           borderRadius: BorderRadius.circular(6),
         ),
         child: Text(
           label,
           style: TextStyle(
-            color: isSelected ? AppColors.textPrimary : AppColors.textSecondary,
+            color: isSelected ? AppColors.textOf(context) : AppColors.textSecondaryOf(context),
             fontSize: 11.5,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
           ),

@@ -60,9 +60,12 @@ class _RegisterScreenContent extends StatelessWidget {
                     child: Container(
                       constraints: const BoxConstraints(maxWidth: 1000),
                       decoration: BoxDecoration(
-                        color: AppColors.surface,
+                        color: AppColors.cardOf(context),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.border, width: 1),
+                        border: Border.all(
+                          color: AppColors.borderOf(context),
+                          width: 1,
+                        ),
                       ),
                       clipBehavior: Clip.antiAlias,
                       child: isWide
@@ -147,10 +150,10 @@ class _RegisterScreenContent extends StatelessWidget {
     } else if (auth.isVerifyingEmail) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: AppColors.surfaceVariant,
+          backgroundColor: AppColors.cardMutedOf(context),
           content: Text(
             auth.successMessage ?? 'Verification code sent to your email.',
-            style: const TextStyle(color: AppColors.textPrimary),
+            style: TextStyle(color: AppColors.textOf(context)),
           ),
         ),
       );
@@ -194,10 +197,10 @@ class _RegisterScreenContent extends StatelessWidget {
     if (ok) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: AppColors.surfaceVariant,
+          backgroundColor: AppColors.cardMutedOf(context),
           content: Text(
             auth.successMessage ?? 'New verification code sent to your email.',
-            style: const TextStyle(color: AppColors.textPrimary),
+            style: TextStyle(color: AppColors.textOf(context)),
           ),
         ),
       );
@@ -213,15 +216,16 @@ class _RegisterScreenContent extends StatelessWidget {
 
   // ───────────────────────── UI HELPERS ─────────────────────────
 
-  Widget _eyeButton(bool hidden, VoidCallback onTap) => IconButton(
-    onPressed: onTap,
-    splashRadius: 18,
-    icon: Icon(
-      hidden ? RemixIcons.eye_line : RemixIcons.eye_off_line,
-      size: 20,
-      color: AppColors.textSecondary,
-    ),
-  );
+  Widget _eyeButton(BuildContext context, bool hidden, VoidCallback onTap) =>
+      IconButton(
+        onPressed: onTap,
+        splashRadius: 18,
+        icon: Icon(
+          hidden ? RemixIcons.eye_line : RemixIcons.eye_off_line,
+          size: 20,
+          color: AppColors.textSecondaryOf(context),
+        ),
+      );
 
   Widget _fieldError(String? message) {
     if (message == null) return const SizedBox.shrink();
@@ -234,7 +238,11 @@ class _RegisterScreenContent extends StatelessWidget {
     );
   }
 
-  Widget _strengthBar(RegisterFormProvider form, double strength) {
+  Widget _strengthBar(
+    BuildContext context,
+    RegisterFormProvider form,
+    double strength,
+  ) {
     final color = form.passwordStrengthColor(strength);
     final filled = strength <= 0 ? 0 : (strength * 4).ceil().clamp(1, 4);
     return Padding(
@@ -250,7 +258,7 @@ class _RegisterScreenContent extends StatelessWidget {
                     height: 3.5,
                     margin: EdgeInsets.only(right: i == 3 ? 0 : 5),
                     decoration: BoxDecoration(
-                      color: i < filled ? color : AppColors.border,
+                      color: i < filled ? color : AppColors.borderOf(context),
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -276,15 +284,15 @@ class _RegisterScreenContent extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.cardOf(context),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(color: AppColors.borderSubtleOf(context)),
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             RemixIcons.sparkling_line,
-            color: AppColors.accentPrimary,
+            color: AppColors.primaryOf(context),
             size: 18,
           ),
           const SizedBox(width: 12),
@@ -297,7 +305,7 @@ class _RegisterScreenContent extends StatelessWidget {
                   style: AppTextStyles.t(
                     13,
                     w: FontWeight.w700,
-                    c: AppColors.textPrimary,
+                    c: AppColors.textOf(context),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -308,7 +316,7 @@ class _RegisterScreenContent extends StatelessWidget {
                   style: AppTextStyles.t(
                     11,
                     w: FontWeight.w400,
-                    c: AppColors.textSecondary,
+                    c: AppColors.textSecondaryOf(context),
                   ),
                 ),
               ],
@@ -417,10 +425,14 @@ class _RegisterScreenContent extends StatelessWidget {
           obscureText: form.obscurePassword,
           autofillHints: const [AutofillHints.newPassword],
           textInputAction: TextInputAction.next,
-          suffix: _eyeButton(form.obscurePassword, form.toggleObscurePassword),
+          suffix: _eyeButton(
+            context,
+            form.obscurePassword,
+            form.toggleObscurePassword,
+          ),
         ),
         if (form.passwordCtrl.text.isNotEmpty)
-          _strengthBar(form, passwordStrength),
+          _strengthBar(context, form, passwordStrength),
         _fieldError(form.passwordError),
         const SizedBox(height: 14),
 
@@ -434,6 +446,7 @@ class _RegisterScreenContent extends StatelessWidget {
           textInputAction: TextInputAction.done,
           onSubmitted: (_) => _handleRegister(context, form),
           suffix: _eyeButton(
+            context,
             form.obscureConfirmPassword,
             form.toggleObscureConfirmPassword,
           ),
@@ -453,13 +466,16 @@ class _RegisterScreenContent extends StatelessWidget {
                 child: Checkbox(
                   value: form.acceptTerms,
                   onChanged: (v) => form.setAcceptTerms(v ?? false),
-                  activeColor: AppColors.primary,
-                  checkColor: AppColors.onPrimary,
+                  activeColor: AppColors.primaryOf(context),
+                  checkColor: AppColors.onPrimaryOf(context),
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  side: const BorderSide(color: AppColors.border, width: 1.5),
+                  side: BorderSide(
+                    color: AppColors.borderOf(context),
+                    width: 1.5,
+                  ),
                 ),
               ),
               const SizedBox(width: 10),
@@ -469,7 +485,7 @@ class _RegisterScreenContent extends StatelessWidget {
                     style: AppTextStyles.t(
                       12,
                       w: FontWeight.w400,
-                      c: AppColors.textSecondary,
+                      c: AppColors.textSecondaryOf(context),
                     ),
                     children: [
                       const TextSpan(text: 'I agree to the '),
@@ -478,7 +494,7 @@ class _RegisterScreenContent extends StatelessWidget {
                         style: AppTextStyles.t(
                           12,
                           w: FontWeight.w600,
-                          c: AppColors.accentPrimary,
+                          c: AppColors.primaryOf(context),
                         ),
                       ),
                       const TextSpan(text: ' and '),
@@ -487,7 +503,7 @@ class _RegisterScreenContent extends StatelessWidget {
                         style: AppTextStyles.t(
                           12,
                           w: FontWeight.w600,
-                          c: AppColors.accentPrimary,
+                          c: AppColors.primaryOf(context),
                         ),
                       ),
                     ],
@@ -520,7 +536,7 @@ class _RegisterScreenContent extends StatelessWidget {
               style: AppTextStyles.t(
                 13,
                 w: FontWeight.w400,
-                c: AppColors.textSecondary,
+                c: AppColors.textSecondaryOf(context),
               ),
             ),
             const SizedBox(width: 6),
@@ -532,7 +548,7 @@ class _RegisterScreenContent extends StatelessWidget {
                 style: AppTextStyles.t(
                   13,
                   w: FontWeight.w700,
-                  c: AppColors.primary,
+                  c: AppColors.primaryOf(context),
                 ),
               ),
             ),
@@ -560,16 +576,16 @@ class _RegisterScreenContent extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
-            color: AppColors.surfaceMuted,
+            color: AppColors.cardMutedOf(context),
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: AppColors.borderOf(context)),
           ),
           child: Row(
             children: [
-              const Icon(
+              Icon(
                 RemixIcons.information_line,
                 size: 18,
-                color: AppColors.accentPrimary,
+                color: AppColors.primaryOf(context),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -578,7 +594,7 @@ class _RegisterScreenContent extends StatelessWidget {
                   style: AppTextStyles.t(
                     13,
                     w: FontWeight.w500,
-                    c: AppColors.textPrimary,
+                    c: AppColors.textOf(context),
                   ),
                 ),
               ),
@@ -606,7 +622,10 @@ class _RegisterScreenContent extends StatelessWidget {
               auth.canResend
                   ? "Didn't receive code?"
                   : 'Resend in ${auth.timeText}',
-              style: const TextStyle(fontSize: 13, color: AppColors.textMuted),
+              style: TextStyle(
+                fontSize: 13,
+                color: AppColors.textMutedOf(context),
+              ),
             ),
             if (auth.canResend)
               AuthTextLink(
@@ -642,6 +661,7 @@ class _RegisterScreenContent extends StatelessWidget {
 }
 
 /// Left brand panel, same look as the login screen's panel.
+/// Left image panel (logo + badge removed).
 class _RegisterLogoPanel extends StatelessWidget {
   const _RegisterLogoPanel({this.footer, this.compact = false});
 
@@ -652,66 +672,28 @@ class _RegisterLogoPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surfaceMuted,
+        color: AppColors.cardMutedOf(context),
         border: compact
-            ? const Border(bottom: BorderSide(color: AppColors.border))
-            : const Border(right: BorderSide(color: AppColors.border)),
+            ? Border(bottom: BorderSide(color: AppColors.borderOf(context)))
+            : Border(right: BorderSide(color: AppColors.borderOf(context))),
       ),
-      padding: EdgeInsets.symmetric(
-        horizontal: compact ? 24 : 36,
-        vertical: compact ? 20 : 40,
-      ),
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Image.asset(
-              AssetConstants.emychatLogo,
-              fit: BoxFit.contain,
-              width: compact ? 180 : 240,
-              errorBuilder: (context, error, stackTrace) {
-                return RichText(
-                  text: const TextSpan(
-                    style: TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
-                    children: [TextSpan(text: 'emychat')],
-                  ),
-                );
-              },
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              AppColors.isDark(context)
+                  ? AssetConstants.authSideImage
+                  : AssetConstants.authSideImageLight,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) =>
+                  Container(color: AppColors.cardMutedOf(context)),
             ),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 10,
-                vertical: 3.5,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: AppColors.borderSubtle),
-              ),
-              child: const Text(
-                'MESSAGING AUTOMATION',
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.5,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            ),
-            if (footer != null) ...[
-              const SizedBox(height: 36),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 320),
-                child: footer!,
-              ),
-            ],
-          ],
-        ),
+          ),
+          if (footer != null)
+            Positioned(left: 24, right: 24, bottom: 24, child: footer!),
+        ],
       ),
     );
   }
